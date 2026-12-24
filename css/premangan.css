@@ -68,16 +68,19 @@
 .pm-fac-card {
   background: var(--pf-surface);
   border: 1px solid var(--pf-border);
-  border-radius: 20px;
+  border-radius: 22px;
   overflow: hidden;
   height: 100%;
-  box-shadow: var(--pf-shadow-sm);
-  transition: transform 0.3s var(--pf-ease), box-shadow 0.3s, border-color 0.3s;
+  box-shadow: var(--pf-shadow-md);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transform: perspective(900px) translateZ(0);
+  transition: transform 0.35s var(--pf-ease), box-shadow 0.35s, border-color 0.35s;
 }
 
 .pm-fac-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--pf-shadow-md);
+  transform: perspective(900px) translateY(-8px) rotateX(2deg);
+  box-shadow: var(--pf-shadow-lg);
   border-color: var(--pf-gold);
 }
 
@@ -100,7 +103,10 @@
 
 /* Gallery */
 .pm-gallery-section {
-  background: linear-gradient(145deg, #0b132b 0%, #102046 100%);
+  background:
+    radial-gradient(ellipse 65% 55% at 15% 20%, rgba(245, 196, 81, 0.16), transparent 60%),
+    radial-gradient(ellipse 65% 55% at 85% 80%, rgba(45, 212, 191, 0.16), transparent 60%),
+    linear-gradient(145deg, #0b132b 0%, #11244f 55%, #0c1f3a 100%);
   color: #f8fafc;
 }
 
@@ -150,12 +156,16 @@
   display: flex;
   flex-direction: column;
   box-shadow: var(--pf-shadow-md);
-  transition: transform 0.3s var(--pf-ease), border-color 0.3s;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transform: perspective(1000px) translateZ(0);
+  transition: transform 0.35s var(--pf-ease), border-color 0.35s, box-shadow 0.35s;
 }
 
 .pm-plan-card:hover {
-  transform: translateY(-6px);
+  transform: perspective(1000px) translateY(-8px) rotateX(2deg);
   border-color: var(--pf-gold);
+  box-shadow: var(--pf-shadow-lg);
 }
 
 .pm-plan-card.popular {
@@ -287,6 +297,105 @@
   color: var(--pf-text);
 }
 
+.pm-google-qr-card {
+  max-width: 210px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 12px;
+  border: 2px solid rgba(245, 196, 81, 0.55);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+  transition: transform 0.3s var(--pf-ease), box-shadow 0.3s;
+}
+
+.pm-google-qr-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22);
+}
+
+.pm-google-qr-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+
+.pm-google-qr-cap {
+  margin-top: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #334155;
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* Connect With Us — Restored Glowing Social Grid */
+.pm-social-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 65% 55% at 15% 15%, rgba(56, 189, 248, 0.22), transparent 60%),
+    radial-gradient(ellipse 65% 55% at 85% 85%, rgba(245, 196, 81, 0.2), transparent 60%),
+    linear-gradient(145deg, #0b1636 0%, #152b61 55%, #0f2447 100%);
+  color: #ffffff;
+}
+
+.pm-social-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 28px 22px;
+  height: 100%;
+  border-radius: 22px;
+  text-decoration: none;
+  color: #f8fafc !important;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transform: perspective(900px) translateZ(0);
+  transition: transform 0.32s var(--pf-ease), border-color 0.32s, box-shadow 0.32s, background 0.32s;
+}
+
+.pm-social-card p {
+  color: #cbd5e1;
+  flex-grow: 1;
+}
+
+.pm-social-ico {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.55rem;
+  color: #ffffff;
+  margin-bottom: 14px;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3);
+}
+
+.pm-soc-fb .pm-social-ico { background: linear-gradient(135deg, #1877f2, #0d4ea6); }
+.pm-soc-ig .pm-social-ico { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); }
+.pm-soc-tw .pm-social-ico { background: linear-gradient(135deg, #1da1f2, #0c7abf); }
+.pm-soc-wa .pm-social-ico { background: linear-gradient(135deg, #25d366, #128c7e); }
+.pm-soc-em .pm-social-ico { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+.pm-soc-gm .pm-social-ico { background: linear-gradient(135deg, #4285f4, #34a853); }
+
+.pm-soc-cta {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffd66b;
+  letter-spacing: 0.02em;
+}
+
+.pm-social-card:hover {
+  transform: perspective(900px) translateY(-8px) rotateX(2deg);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(245, 196, 81, 0.65);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.36);
+}
+
 /* Testimonials Carousel */
 #testimonials-fixed {
   overflow-x: clip;
@@ -387,14 +496,85 @@
   box-shadow: var(--pf-shadow-md);
 }
 
-/* Premangan Igatpuri Showcase */
+/* Premangan Igatpuri Showcase + Animated Nature Scenery */
 .pm-igatpuri {
-  background: linear-gradient(135deg, #0b2429 0%, #0f3a42 52%, #0c1f3d 100%);
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 75% 55% at 20% 15%, rgba(45, 212, 191, 0.28), transparent 60%),
+    radial-gradient(ellipse 65% 55% at 85% 20%, rgba(253, 224, 71, 0.2), transparent 60%),
+    linear-gradient(160deg, #0b2e35 0%, #0e4749 48%, #0a203e 100%);
   color: #f8fafc;
-  border-radius: 28px;
-  padding: clamp(26px, 4vw, 48px);
-  border: 1px solid rgba(45, 212, 191, 0.25);
-  box-shadow: var(--pf-shadow-lg);
+  border-radius: 30px;
+  padding: clamp(28px, 4.5vw, 52px);
+  border: 1px solid rgba(45, 212, 191, 0.36);
+  box-shadow: 0 32px 75px rgba(10, 32, 62, 0.38);
+}
+
+.pm-scenery {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.pm-cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  filter: blur(2px);
+  animation: pmCloudDrift 34s linear infinite;
+}
+
+.pm-cloud-1 { width: 170px; height: 42px; top: 12%; left: -180px; }
+.pm-cloud-2 { width: 220px; height: 48px; top: 24%; left: -240px; animation-duration: 46s; animation-delay: -16s; opacity: 0.7; }
+.pm-cloud-3 { width: 130px; height: 34px; top: 8%; left: -150px; animation-duration: 38s; animation-delay: -26s; opacity: 0.55; }
+
+@keyframes pmCloudDrift {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(100vw + 340px)); }
+}
+
+.pm-mountain {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 46%;
+}
+
+.pm-mountain-back {
+  background: rgba(15, 118, 110, 0.24);
+  clip-path: polygon(0 100%, 0 68%, 18% 28%, 35% 60%, 54% 18%, 74% 58%, 90% 26%, 100% 52%, 100% 100%);
+}
+
+.pm-mountain-front {
+  background: rgba(6, 78, 59, 0.32);
+  height: 32%;
+  clip-path: polygon(0 100%, 0 74%, 14% 44%, 30% 72%, 48% 36%, 68% 68%, 85% 40%, 100% 66%, 100% 100%);
+}
+
+.pm-leaves {
+  position: absolute;
+  inset: 0;
+}
+
+.pm-leaf {
+  position: absolute;
+  top: -20px;
+  width: 12px;
+  height: 12px;
+  border-radius: 0 75% 0 75%;
+  background: linear-gradient(135deg, rgba(110, 231, 183, 0.7), rgba(253, 224, 71, 0.55));
+  animation: pmLeafFall linear infinite;
+}
+
+@keyframes pmLeafFall {
+  0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.75; }
+  85% { opacity: 0.65; }
+  100% { transform: translateY(520px) translateX(80px) rotate(360deg); opacity: 0; }
 }
 
 .pm-iga-gallery {

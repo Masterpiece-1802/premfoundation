@@ -276,10 +276,29 @@
     });
   }
 
+  function initFallingLeaves() {
+    const wrap = document.getElementById('pmFallingLeaves');
+    if (!wrap) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const count = 14;
+    for (let i = 0; i < count; i++) {
+      const leaf = document.createElement('span');
+      leaf.className = 'pm-leaf';
+      const size = 9 + (i % 5) * 2;
+      leaf.style.left = `${(i * 7.3) % 100}%`;
+      leaf.style.width = `${size}px`;
+      leaf.style.height = `${size}px`;
+      leaf.style.animationDuration = `${8 + (i % 6) * 2.1}s`;
+      leaf.style.animationDelay = `-${(i * 1.3) % 9}s`;
+      wrap.appendChild(leaf);
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initGallery();
     initTestimonials();
     initAdmissionPayment();
     initIgatpuriDonation();
+    initFallingLeaves();
   });
 })();

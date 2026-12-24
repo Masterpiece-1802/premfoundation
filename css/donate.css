@@ -6,9 +6,10 @@
   position: relative;
   padding: calc(var(--pf-nav-height) + clamp(42px, 6vw, 76px)) 0 clamp(56px, 7vw, 90px);
   background:
-    radial-gradient(ellipse 80% 60% at 15% 10%, rgba(212, 175, 55, 0.24), transparent 60%),
-    radial-gradient(ellipse 70% 55% at 85% 90%, rgba(37, 99, 235, 0.28), transparent 60%),
-    linear-gradient(145deg, #0b1636 0%, #102454 52%, #0a142d 100%);
+    radial-gradient(ellipse 80% 60% at 15% 10%, rgba(245, 196, 81, 0.34), transparent 60%),
+    radial-gradient(ellipse 70% 55% at 85% 90%, rgba(56, 189, 248, 0.32), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 50% 55%, rgba(20, 184, 166, 0.24), transparent 65%),
+    linear-gradient(145deg, #0b1636 0%, #163274 52%, #0c2642 100%);
   color: #f8fafc;
   overflow: hidden;
 }
@@ -57,11 +58,12 @@
   gap: 7px;
   padding: 7px 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   color: #f8fafc;
   font-size: 0.82rem;
   font-weight: 600;
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 
@@ -100,11 +102,108 @@
 .donate-widget {
   background: var(--pf-surface);
   color: var(--pf-text);
-  border-radius: 26px;
+  border-radius: 28px;
   padding: clamp(24px, 3vw, 34px);
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.36);
+  box-shadow: 0 34px 80px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(245, 196, 81, 0.22);
   border: 1px solid var(--pf-border);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
   position: relative;
+  transform: perspective(1000px) translateZ(0);
+  transition: transform 0.35s var(--pf-ease), box-shadow 0.35s;
+}
+
+.donate-widget:hover {
+  transform: perspective(1000px) translateY(-4px) rotateX(1deg);
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(245, 196, 81, 0.38);
+}
+
+.donate-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--pf-emerald-soft);
+  color: var(--pf-emerald);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.donate-tax-calc {
+  background: linear-gradient(135deg, var(--pf-gold-soft), var(--pf-emerald-soft));
+  border: 1px solid rgba(200, 150, 30, 0.32);
+  border-radius: 14px;
+  padding: 11px 14px;
+  margin-bottom: 14px;
+}
+
+.donate-tax-disclaimer {
+  font-size: 0.71rem;
+  color: var(--pf-text-muted);
+  margin-top: 3px;
+}
+
+.occasion-pills {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+@media (min-width: 480px) {
+  .occasion-pills {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.occasion-pill {
+  padding: 8px 6px;
+  border-radius: 10px;
+  border: 1px solid var(--pf-border-strong);
+  background: var(--pf-surface-2);
+  color: var(--pf-text-secondary);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s var(--pf-ease);
+  font-family: var(--pf-font-sans);
+}
+
+.occasion-pill:hover {
+  border-color: var(--pf-gold);
+  color: var(--pf-text);
+  transform: translateY(-1px);
+}
+
+.occasion-pill.active {
+  background: linear-gradient(135deg, rgba(30, 64, 175, 0.14), rgba(245, 196, 81, 0.24));
+  border-color: var(--pf-gold);
+  color: var(--pf-text);
+  box-shadow: 0 4px 14px rgba(245, 196, 81, 0.22);
+}
+
+.occasion-pill i {
+  font-size: 0.92rem;
+  color: var(--pf-gold);
+}
+
+.donate-cta-glow {
+  box-shadow: 0 12px 28px rgba(245, 196, 81, 0.38);
+  animation: pfSoftPulse 3s ease-in-out infinite;
+}
+
+@keyframes pfSoftPulse {
+  0%, 100% { box-shadow: 0 12px 28px rgba(245, 196, 81, 0.34); }
+  50% { box-shadow: 0 16px 38px rgba(245, 196, 81, 0.56); }
 }
 
 .donate-widget::before {
@@ -299,18 +398,21 @@
   height: 100%;
   background: var(--pf-surface);
   border: 1px solid var(--pf-border);
-  border-radius: 20px;
+  border-radius: 22px;
   padding: 24px;
   display: flex;
   flex-direction: column;
   position: relative;
   overflow: hidden;
-  transition: transform 0.3s var(--pf-ease), box-shadow 0.3s var(--pf-ease), border-color 0.3s;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transform: perspective(900px) translateZ(0);
+  transition: transform 0.35s var(--pf-ease), box-shadow 0.35s var(--pf-ease), border-color 0.3s;
 }
 
 .campaign-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--pf-shadow-md);
+  transform: perspective(900px) translateY(-8px) rotateX(2deg);
+  box-shadow: var(--pf-shadow-lg);
   border-color: var(--pf-gold);
 }
 
@@ -627,11 +729,12 @@
   inset: 0;
   background: rgba(4, 8, 20, 0.78);
   backdrop-filter: blur(8px);
-  z-index: 2000;
+  z-index: 2050;
   align-items: center;
   justify-content: center;
   padding: 16px;
   overflow-y: auto;
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .pf-modal-overlay.active {

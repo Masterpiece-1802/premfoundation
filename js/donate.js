@@ -197,14 +197,36 @@
     const customInput = document.getElementById('custom-amount');
     const impactBox = document.getElementById('impactPreviewText');
     const impactIcon = document.getElementById('impactPreviewIcon');
+    const taxOut = document.getElementById('taxDeductionAmount');
     const chips = document.querySelectorAll('.amount-chip');
+    const occasionPills = document.querySelectorAll('.occasion-pill');
+    const dedWrap = document.getElementById('dedicationInputWrap');
+    const dedInput = document.getElementById('dedication-name');
+    let selectedOccasion = 'General Support';
 
     function updateImpact(val) {
-      const amt = parseFloat(val) || 0;
+      const amt = Math.max(0, parseFloat(val) || 0);
       const info = getImpactText(amt);
       if (impactBox) impactBox.textContent = info.text;
       if (impactIcon) impactIcon.className = info.icon;
+      if (taxOut) {
+        const relief = Math.round(amt * 0.5);
+        taxOut.textContent = `₹${relief.toLocaleString('en-IN')}`;
+      }
     }
+
+    occasionPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        occasionPills.forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        selectedOccasion = pill.getAttribute('data-occasion') || 'General Support';
+        if (dedWrap) {
+          const isGeneral = selectedOccasion === 'General Support';
+          dedWrap.classList.toggle('d-none', isGeneral);
+          if (!isGeneral && dedInput) dedInput.focus();
+        }
+      });
+    });
 
     chips.forEach((chip) => {
       chip.addEventListener('click', () => {
@@ -238,10 +260,16 @@
           window.pfToast('Minimum donation amount is ₹100.', 'fas fa-exclamation-circle');
           return;
         }
+        const honoree = (dedInput && dedInput.value.trim()) || '';
+        const baseType = amt >= 50000 ? 'Premangan Room Naming' : 'Custom Donation';
+        const fullType =
+          selectedOccasion !== 'General Support'
+            ? `${baseType} — ${selectedOccasion}${honoree ? ` (${honoree})` : ''}`
+            : baseType;
         openDonationModal({
           amount: amt,
           title: amt >= 50000 ? 'Name a Room at Premangan' : 'Complete Your Donation',
-          type: amt >= 50000 ? 'Premangan Room Naming' : 'Custom Donation',
+          type: fullType,
           isPremanganRoom: amt >= 50000
         });
       });

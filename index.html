@@ -54,8 +54,8 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/css/theme.css" />
-    <link rel="stylesheet" href="/css/home.css" />
+    <link rel="stylesheet" href="/css/theme.css?v=20261225b" />
+    <link rel="stylesheet" href="/css/home.css?v=20261225b" />
     <link rel="preload" href="/images/hero-bg.jpeg" as="image" />
     <script type="application/ld+json">
 {
@@ -168,7 +168,7 @@
           "name": "Premangan Old Age Home",
           "telephone": "+91-99705-59373",
           "email": "premfoundation2012@gmail.com",
-          "hasMap": "https://maps.app.goo.gl/szsKKdUbtcscyevG7",
+          "hasMap": "https://maps.app.goo.gl/ZSuQ7YScUSrQsuwGA",
           "address": {
             "@type": "PostalAddress",
             "streetAddress": "Sanit Bunglow, Near Bhujbal Farm Road, Behind Deccan Petrol Pump, Sunderban Colony, Lekha Nagar",
@@ -184,7 +184,7 @@
         "https://www.instagram.com/premangan_nashik",
         "https://www.linkedin.com/company/premfoundation",
         "https://twitter.com/PremanganNashik",
-        "https://maps.app.goo.gl/szsKKdUbtcscyevG7"
+        "https://maps.app.goo.gl/ZSuQ7YScUSrQsuwGA"
       ]
     },
     {
@@ -377,8 +377,11 @@
     <main id="main-content">
       <!-- Hero Section -->
       <section class="pf-home-hero">
-        <div class="pf-ambient-orb" style="width:360px;height:360px;top:-60px;left:-60px;background:rgba(240,192,72,0.38)"></div>
-        <div class="pf-ambient-orb" style="width:420px;height:420px;bottom:-90px;right:-80px;background:rgba(59,130,246,0.35);animation-delay:-5s"></div>
+        <div class="pf-ambient-orb" style="width:380px;height:380px;top:-60px;left:-60px;background:rgba(245,196,81,0.44)"></div>
+        <div class="pf-ambient-orb" style="width:440px;height:440px;bottom:-90px;right:-80px;background:rgba(59,130,246,0.42);animation-delay:-5s"></div>
+        <div class="pf-ambient-orb" style="width:260px;height:260px;top:38%;right:14%;background:rgba(20,184,166,0.32);animation-delay:-9s"></div>
+        <div class="pf-3d-ring" style="width:340px;height:340px;top:14%;left:6%;opacity:0.45"></div>
+        <div class="pf-3d-ring" style="width:260px;height:260px;bottom:10%;right:8%;opacity:0.4;animation-direction:reverse"></div>
 
         <div class="container text-center pf-home-hero-inner">
           <div class="pf-hero-eyebrow" data-reveal>
@@ -404,10 +407,9 @@
               <i class="fas fa-compass"></i>
               <span data-i18n="home.btn_explore">Explore Our Journey</span>
             </a>
-            <a href="https://maps.app.goo.gl/szsKKdUbtcscyevG7" target="_blank" rel="noopener noreferrer" class="pf-google-pill">
-              <i class="fab fa-google" style="color:#4285f4"></i>
-              <span class="pf-google-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
-              <span>4.9/5 Premangan</span>
+            <a href="/premangan" class="pf-btn pf-btn-ghost-light">
+              <i class="fas fa-home"></i>
+              <span data-i18n="home.btn_premangan">Explore Premangan</span>
             </a>
           </div>
 
@@ -512,9 +514,11 @@
                 </div>
 
                 <div class="pf-gallery-box">
-                  <div class="pf-gallery-stage" id="homeGalleryStage"></div>
-                  <button type="button" class="pf-slider-arrow prev" id="homeGalleryPrev" aria-label="Previous media"><i class="fas fa-chevron-left"></i></button>
-                  <button type="button" class="pf-slider-arrow next" id="homeGalleryNext" aria-label="Next media"><i class="fas fa-chevron-right"></i></button>
+                  <div class="pf-gallery-stage-wrap">
+                    <div class="pf-gallery-stage" id="homeGalleryStage"></div>
+                    <button type="button" class="pf-slider-arrow prev" id="homeGalleryPrev" aria-label="Previous media"><i class="fas fa-chevron-left"></i></button>
+                    <button type="button" class="pf-slider-arrow next" id="homeGalleryNext" aria-label="Next media"><i class="fas fa-chevron-right"></i></button>
+                  </div>
                   <div class="pf-thumb-bar">
                     <div class="pf-thumb-strip" id="homeThumbStrip"></div>
                   </div>
@@ -525,43 +529,8 @@
         </div>
       </section>
 
-      <!-- Premangan 4.9/5 Google Rating Spotlight -->
-      <section class="pf-section">
-        <div class="container">
-          <div class="pf-rating-banner" data-reveal>
-            <div class="row g-4 align-items-center position-relative" style="z-index:1">
-              <div class="col-lg-3 text-center">
-                <div class="pf-big-rating">4.9<span style="font-size:1.5rem;color:var(--pf-text-muted)">/5</span></div>
-                <div class="pf-google-stars fs-5 my-2 justify-content-center">
-                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-                </div>
-                <div class="small fw-bold" style="color:var(--pf-text-muted)">
-                  <i class="fab fa-google me-1" style="color:#4285f4"></i>
-                  <span data-i18n="common.google_rating">4.9/5 Stars on Google</span>
-                </div>
-              </div>
-              <div class="col-lg-6 text-center text-lg-start">
-                <span class="pf-eyebrow mb-2"><i class="fas fa-home"></i> <span data-i18n="home.rating_eyebrow">Trusted by Families</span></span>
-                <h2 class="h3 fw-bold mb-2" data-i18n="home.rating_title">Premangan Old Age Home — Rated 4.9/5 on Google</h2>
-                <p class="mb-0" style="color:var(--pf-text-secondary)" data-i18n="home.rating_sub">
-                  A warm, secure, and dignified home for senior citizens in Nashik — loved and recommended by residents and their families.
-                </p>
-              </div>
-              <div class="col-lg-3 d-flex flex-column gap-2">
-                <a href="https://maps.app.goo.gl/szsKKdUbtcscyevG7" target="_blank" rel="noopener noreferrer" class="pf-btn pf-btn-primary w-100">
-                  <i class="fab fa-google"></i> <span data-i18n="common.view_google">View on Google</span>
-                </a>
-                <a href="/premangan" class="pf-btn pf-btn-outline w-100">
-                  <span data-i18n="home.rating_btn_page">Explore Premangan</span> <i class="fas fa-arrow-right"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <!-- Impact & Achievements -->
-      <section id="impact" class="pf-section pf-section-alt">
+      <section id="impact" class="pf-section">
         <div class="container">
           <div class="text-center mb-5" data-reveal>
             <span class="pf-eyebrow"><i class="fas fa-chart-line"></i> <span data-i18n="home.impact_eyebrow">Our Impact</span></span>
@@ -707,7 +676,7 @@
               <a href="https://www.instagram.com/premangan_nashik" target="_blank" rel="noopener noreferrer" class="prem-social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
               <a href="https://www.linkedin.com/company/premfoundation" target="_blank" rel="noopener noreferrer" class="prem-social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
               <a href="https://twitter.com/PremanganNashik" target="_blank" rel="noopener noreferrer" class="prem-social-icon" aria-label="X / Twitter"><i class="fab fa-twitter"></i></a>
-              <a href="https://maps.app.goo.gl/szsKKdUbtcscyevG7" target="_blank" rel="noopener noreferrer" class="prem-social-icon" aria-label="Google Reviews"><i class="fab fa-google"></i></a>
+              <a href="https://maps.app.goo.gl/ZSuQ7YScUSrQsuwGA" target="_blank" rel="noopener noreferrer" class="prem-social-icon" aria-label="Google Maps"><i class="fab fa-google"></i></a>
             </div>
           </div>
 
@@ -806,9 +775,9 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
-    <script src="/js/core.js"></script>
-    <script src="/js/i18n.js"></script>
-    <script src="/js/i18n-pages.js"></script>
-    <script src="/js/index.js"></script>
+    <script src="/js/core.js?v=20261225b"></script>
+    <script src="/js/i18n.js?v=20261225b"></script>
+    <script src="/js/i18n-pages.js?v=20261225b"></script>
+    <script src="/js/index.js?v=20261225b"></script>
   </body>
 </html>

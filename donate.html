@@ -52,8 +52,8 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/css/theme.css" />
-    <link rel="stylesheet" href="/css/donate.css" />
+    <link rel="stylesheet" href="/css/theme.css?v=20261225b" />
+    <link rel="stylesheet" href="/css/donate.css?v=20261225b" />
     <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
     <script type="application/ld+json">
 {
@@ -166,7 +166,7 @@
           "name": "Premangan Old Age Home",
           "telephone": "+91-99705-59373",
           "email": "premfoundation2012@gmail.com",
-          "hasMap": "https://maps.app.goo.gl/szsKKdUbtcscyevG7",
+          "hasMap": "https://maps.app.goo.gl/ZSuQ7YScUSrQsuwGA",
           "address": {
             "@type": "PostalAddress",
             "streetAddress": "Sanit Bunglow, Near Bhujbal Farm Road, Behind Deccan Petrol Pump, Sunderban Colony, Lekha Nagar",
@@ -182,7 +182,7 @@
         "https://www.instagram.com/premangan_nashik",
         "https://www.linkedin.com/company/premfoundation",
         "https://twitter.com/PremanganNashik",
-        "https://maps.app.goo.gl/szsKKdUbtcscyevG7"
+        "https://maps.app.goo.gl/ZSuQ7YScUSrQsuwGA"
       ]
     },
     {
@@ -397,7 +397,9 @@
     <main id="main-content">
       <!-- Captivating Hero + Instant Donation Widget -->
       <section class="donate-hero">
-        <div class="pf-ambient-orb" style="width:360px;height:360px;top:-80px;right:-60px;background:rgba(240,192,72,0.34)"></div>
+        <div class="pf-ambient-orb" style="width:380px;height:380px;top:-80px;right:-60px;background:rgba(245,196,81,0.42)"></div>
+        <div class="pf-ambient-orb" style="width:320px;height:320px;bottom:-80px;left:-60px;background:rgba(20,184,166,0.34);animation-delay:-6s"></div>
+        <div class="pf-3d-ring" style="width:360px;height:360px;top:12%;left:4%;opacity:0.4"></div>
         <div class="container donate-hero-inner">
           <div class="row g-4 g-lg-5 align-items-center">
             <div class="col-lg-7" data-reveal="left">
@@ -427,16 +429,21 @@
                   <span data-i18n="home.stat_lives">Lives Impacted</span>
                 </div>
                 <div class="donate-mini-stat">
-                  <strong>4.9★</strong>
-                  <span data-i18n="pm.google_reviews_label">Google Reviews</span>
+                  <strong>50%</strong>
+                  <span data-i18n="donate.stat_80g">80G Tax Relief</span>
                 </div>
               </div>
             </div>
 
             <div class="col-lg-5" data-reveal="right">
               <div class="donate-widget">
-                <h2 data-i18n="donate.widget_title">Make a Donation Now</h2>
-                <p class="small mb-0" style="color:var(--pf-text-muted)" data-i18n="donate.widget_sub">Pick an amount or enter your own (minimum ₹100)</p>
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                  <div>
+                    <h2 data-i18n="donate.widget_title">Make a Donation Now</h2>
+                    <p class="small mb-0" style="color:var(--pf-text-muted)" data-i18n="donate.widget_sub">Pick an amount or enter your own (minimum ₹100)</p>
+                  </div>
+                  <span class="donate-live-badge"><i class="fas fa-bolt"></i> <span data-i18n="donate.instant_badge">Instant 80G</span></span>
+                </div>
 
                 <form id="custom-donation-form">
                   <div class="amount-chips" role="group" aria-label="Preset donation amounts">
@@ -459,7 +466,30 @@
                     <input type="number" id="custom-amount" class="form-control" min="100" value="1000" placeholder="Enter amount" required />
                   </div>
 
-                  <button type="submit" class="pf-btn pf-btn-gold w-100" style="padding:14px 20px;font-size:1rem">
+                  <!-- Live 80G Tax Savings Calculator -->
+                  <div class="donate-tax-calc" aria-live="polite">
+                    <div class="d-flex justify-content-between align-items-center gap-2">
+                      <span class="small fw-semibold"><i class="fas fa-calculator me-1" style="color:var(--pf-gold)"></i><span data-i18n="donate.tax_calc_label">Eligible 80G Deduction (50%)</span></span>
+                      <strong id="taxDeductionAmount" style="color:var(--pf-emerald);font-size:1.05rem">₹500</strong>
+                    </div>
+                    <div class="donate-tax-disclaimer" data-i18n="donate.tax_calc_note">Estimated deduction under Section 80G • Subject to Income Tax Act rules</div>
+                  </div>
+
+                  <!-- Creative Occasion / Dedication Selector -->
+                  <div class="mb-3">
+                    <label class="form-label small fw-bold mb-2" data-i18n="donate.occasion_label">Dedicate Your Gift (Optional)</label>
+                    <div class="occasion-pills" role="group" aria-label="Gift dedication occasion">
+                      <button type="button" class="occasion-pill active" data-occasion="General Support"><i class="fas fa-heart"></i> <span data-i18n="donate.occ_general">General</span></button>
+                      <button type="button" class="occasion-pill" data-occasion="In Honor of Birthday"><i class="fas fa-birthday-cake"></i> <span data-i18n="donate.occ_birthday">Birthday</span></button>
+                      <button type="button" class="occasion-pill" data-occasion="Wedding / Anniversary"><i class="fas fa-ring"></i> <span data-i18n="donate.occ_anniv">Anniversary</span></button>
+                      <button type="button" class="occasion-pill" data-occasion="In Loving Memory"><i class="fas fa-dove"></i> <span data-i18n="donate.occ_memory">In Memory</span></button>
+                    </div>
+                    <div id="dedicationInputWrap" class="mt-2 d-none">
+                      <input type="text" id="dedication-name" class="form-control form-control-sm" placeholder="Enter honoree name (e.g., Shri Ramesh Patil)" data-i18n-placeholder="donate.occ_placeholder" />
+                    </div>
+                  </div>
+
+                  <button type="submit" class="pf-btn pf-btn-gold w-100 donate-cta-glow" style="padding:14px 20px;font-size:1rem">
                     <i class="fas fa-lock"></i>
                     <span data-i18n="donate.btn_proceed">Proceed to Secure Donation</span>
                   </button>
@@ -920,13 +950,13 @@
                       <div class="col-md-6">
                         <label for="dq-type" class="form-label"><span data-i18n="donate.q_type">Query Topic</span> <span class="text-danger">*</span></label>
                         <select id="dq-type" name="Query Topic" class="form-select" required>
-                          <option value="" selected disabled>Select topic</option>
-                          <option value="80G Receipt Request">80G Receipt Request</option>
-                          <option value="Bank / UPI Transfer Confirmation">Bank / UPI Transfer Confirmation</option>
-                          <option value="Room Naming at Premangan Igatpuri">Room Naming at Premangan Igatpuri</option>
-                          <option value="CSR Partnership">CSR Partnership Inquiry</option>
-                          <option value="PAN / Receipt Correction">PAN / Receipt Correction</option>
-                          <option value="Other Donation Query">Other Donation Query</option>
+                          <option value="" selected disabled data-i18n="donate.q_opt_select">Select topic</option>
+                          <option value="80G Receipt Request" data-i18n="donate.q_opt_80g">80G Receipt Request</option>
+                          <option value="Bank / UPI Transfer Confirmation" data-i18n="donate.q_opt_bank">Bank / UPI Transfer Confirmation</option>
+                          <option value="Room Naming at Premangan Igatpuri" data-i18n="donate.q_opt_room">Room Naming at Premangan Igatpuri</option>
+                          <option value="CSR Partnership" data-i18n="donate.q_opt_csr">CSR Partnership Inquiry</option>
+                          <option value="PAN / Receipt Correction" data-i18n="donate.q_opt_pan">PAN / Receipt Correction</option>
+                          <option value="Other Donation Query" data-i18n="donate.q_opt_other">Other Donation Query</option>
                         </select>
                       </div>
                     </div>
@@ -963,20 +993,20 @@
             <div class="col-lg-8" data-reveal>
               <div class="accordion pf-accordion" id="donateFaq">
                 <div class="accordion-item">
-                  <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#df1">How can I donate to Prem Foundation?</button></h3>
-                  <div id="df1" class="accordion-collapse collapse show" data-bs-parent="#donateFaq"><div class="accordion-body">You can donate securely online via Razorpay (UPI, credit/debit cards, net banking), scan our UPI QR code, or transfer directly to our Bank of Baroda account (42890100000864, IFSC: BARB0TRINAS).</div></div>
+                  <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#df1" data-i18n="donate.fq1">How can I donate to Prem Foundation?</button></h3>
+                  <div id="df1" class="accordion-collapse collapse show" data-bs-parent="#donateFaq"><div class="accordion-body" data-i18n="donate.fa1">You can donate securely online via Razorpay (UPI, credit/debit cards, net banking), scan our UPI QR code, or transfer directly to our Bank of Baroda account (42890100000864, IFSC: BARB0TRINAS).</div></div>
                 </div>
                 <div class="accordion-item">
-                  <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#df2">Are donations eligible for 80G tax exemption?</button></h3>
-                  <div id="df2" class="accordion-collapse collapse" data-bs-parent="#donateFaq"><div class="accordion-body">Yes! Prem Foundation holds perpetual 80G certification (AACTP1680MF20218). Donations qualify for 50% tax deduction under Section 80G of the Income Tax Act, 1961.</div></div>
+                  <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#df2" data-i18n="donate.fq2">Are donations eligible for 80G tax exemption?</button></h3>
+                  <div id="df2" class="accordion-collapse collapse" data-bs-parent="#donateFaq"><div class="accordion-body" data-i18n="donate.fa2">Yes! Prem Foundation holds perpetual 80G certification (AACTP1680MF20218). Donations qualify for 50% tax deduction under Section 80G of the Income Tax Act, 1961.</div></div>
                 </div>
                 <div class="accordion-item">
-                  <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#df3">How do I get a receipt for a direct bank or UPI transfer?</button></h3>
-                  <div id="df3" class="accordion-collapse collapse" data-bs-parent="#donateFaq"><div class="accordion-body">Submit your transaction UTR/reference, amount, and PAN details through the Donation Query Form above or email premfoundation2012@gmail.com. Our team will email your official receipt.</div></div>
+                  <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#df3" data-i18n="donate.fq3">How do I get a receipt for a direct bank or UPI transfer?</button></h3>
+                  <div id="df3" class="accordion-collapse collapse" data-bs-parent="#donateFaq"><div class="accordion-body" data-i18n="donate.fa3">Submit your transaction UTR/reference, amount, and PAN details through the Donation Query Form above or email premfoundation2012@gmail.com. Our team will email your official receipt.</div></div>
                 </div>
                 <div class="accordion-item">
-                  <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#df4">Can companies collaborate under CSR?</button></h3>
-                  <div id="df4" class="accordion-collapse collapse" data-bs-parent="#donateFaq"><div class="accordion-body">Yes, Prem Foundation is CSR-1 approved (CSR00000768) and welcomes corporate partnerships across elderly care, rural livelihoods, education, and environment projects.</div></div>
+                  <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#df4" data-i18n="donate.fq4">Can companies collaborate under CSR?</button></h3>
+                  <div id="df4" class="accordion-collapse collapse" data-bs-parent="#donateFaq"><div class="accordion-body" data-i18n="donate.fa4">Yes, Prem Foundation is CSR-1 approved (CSR00000768) and welcomes corporate partnerships across elderly care, rural livelihoods, education, and environment projects.</div></div>
                 </div>
               </div>
             </div>
@@ -1059,7 +1089,7 @@
               <a href="https://www.instagram.com/premangan_nashik" target="_blank" rel="noopener noreferrer" class="prem-social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
               <a href="https://www.linkedin.com/company/premfoundation" target="_blank" rel="noopener noreferrer" class="prem-social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
               <a href="https://twitter.com/PremanganNashik" target="_blank" rel="noopener noreferrer" class="prem-social-icon" aria-label="X / Twitter"><i class="fab fa-twitter"></i></a>
-              <a href="https://maps.app.goo.gl/szsKKdUbtcscyevG7" target="_blank" rel="noopener noreferrer" class="prem-social-icon" aria-label="Google Reviews"><i class="fab fa-google"></i></a>
+              <a href="https://maps.app.goo.gl/ZSuQ7YScUSrQsuwGA" target="_blank" rel="noopener noreferrer" class="prem-social-icon" aria-label="Google Maps"><i class="fab fa-google"></i></a>
             </div>
           </div>
 
@@ -1128,10 +1158,10 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="/js/core.js"></script>
-    <script src="/js/i18n.js"></script>
-    <script src="/js/i18n-pages.js"></script>
-    <script src="/js/forms.js"></script>
-    <script src="/js/donate.js"></script>
+    <script src="/js/core.js?v=20261225b"></script>
+    <script src="/js/i18n.js?v=20261225b"></script>
+    <script src="/js/i18n-pages.js?v=20261225b"></script>
+    <script src="/js/forms.js?v=20261225b"></script>
+    <script src="/js/donate.js?v=20261225b"></script>
   </body>
 </html>

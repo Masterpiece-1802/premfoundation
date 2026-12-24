@@ -1,179 +1,300 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XH1EG1VFN7"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-XH1EG1VFN7');
-</script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-    <link rel="icon" href="images/logo.jpg" type="image/jpg">
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes" />
+    <script>(function(){try{var t=localStorage.getItem('pf-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-bs-theme',t);var l=localStorage.getItem('pf-lang');if(l==='en'||l==='hi'||l==='mr'){document.documentElement.setAttribute('lang',l);}}catch(e){}})();</script>
+    
     <title>Thank You | Prem Foundation</title>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- jsPDF for PDF generation -->
+    <meta name="title" content="Thank You | Prem Foundation" />
+    <meta name="description" content="Thank you for supporting Prem Foundation. View and download your donation or admission invoice receipt." />
+    <meta name="keywords" content="Prem Foundation receipt, donation invoice, thank you" />
+    <meta name="author" content="Prem Foundation" />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <!-- Favicon & PWA -->
+    <link rel="icon" type="image/png" href="/images/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+    <link rel="shortcut icon" href="/images/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Prem Foundation" />
+    <link rel="manifest" href="/images/site.webmanifest" />
+    <meta name="theme-color" content="#faf8f4" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://premfoundation.co.in/thank-you" />
+    <meta property="og:title" content="Thank You | Prem Foundation" />
+    <meta property="og:description" content="Thank you for supporting Prem Foundation. View and download your donation or admission invoice receipt." />
+    <meta property="og:image" content="https://premfoundation.co.in/images/hero-bg.jpeg" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content="Prem Foundation" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://premfoundation.co.in/thank-you" />
+    <meta name="twitter:title" content="Thank You | Prem Foundation" />
+    <meta name="twitter:description" content="Thank you for supporting Prem Foundation. View and download your donation or admission invoice receipt." />
+    <meta name="twitter:image" content="https://premfoundation.co.in/images/hero-bg.jpeg" />
+
+    <!-- Geo Tags -->
+    <meta name="geo.region" content="IN-MH" />
+    <meta name="geo.placename" content="Nashik" />
+    <meta name="geo.position" content="20.012767;73.791526" />
+    <meta name="ICBM" content="20.012767, 73.791526" />
+
+    <!-- Fonts & Styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/theme.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/thank-you.css">
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XH1EG1VFN7"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XH1EG1VFN7');</script>
+  </head>
+  <body>
+    <a href="#main-content" class="pf-skip-link">Skip to content</a>
+    <header>
+      <nav class="pf-navbar" aria-label="Primary navigation">
+        <div class="pf-nav-inner">
+          <a class="pf-brand" href="/">
+            <span class="pf-brand-logo-wrap">
+              <img src="/images/logo.jpg" alt="Prem Foundation Logo" width="44" height="44" />
+            </span>
+            <span class="pf-brand-text">
+              <span class="pf-brand-name" data-i18n="brand.name">Prem Foundation</span>
+              <span class="pf-brand-sub" data-i18n="brand.sub">Nashik • Since 2012</span>
+            </span>
+          </a>
 
-  <link rel="icon" type="image/png" href="/images/favicon-96x96.png" sizes="96x96" />
-<link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
-<link rel="shortcut icon" href="/images/favicon.ico" />
-<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
-<meta name="apple-mobile-web-app-title" content="MyWebSite" />
-<link rel="manifest" href="/images/site.webmanifest" />
+          <div class="pf-nav-menu-wrap" id="pfNavMenuWrap">
+            <ul class="pf-nav-menu">
+              <li class="pf-nav-item">
+                <a class="pf-nav-link" href="/" data-i18n="nav.home">Home</a>
+              </li>
+              <li class="pf-nav-item pf-dropdown">
+                <button type="button" class="pf-nav-link" aria-haspopup="true">
+                  <span data-i18n="nav.about">About Us</span>
+                  <i class="fas fa-chevron-down pf-nav-chevron"></i>
+                </button>
+                <ul class="pf-dropdown-menu">
+                  <li><a class="pf-dropdown-link" href="/about"><i class="fas fa-book-open"></i><span data-i18n="nav.story">Our Story</span></a></li>
+                  <li><a class="pf-dropdown-link" href="/team"><i class="fas fa-users"></i><span data-i18n="nav.team">Our Team</span></a></li>
+                </ul>
+              </li>
+              <li class="pf-nav-item pf-dropdown">
+                <button type="button" class="pf-nav-link" aria-haspopup="true">
+                  <span data-i18n="nav.projects">Projects</span>
+                  <i class="fas fa-chevron-down pf-nav-chevron"></i>
+                </button>
+                <ul class="pf-dropdown-menu">
+                  <li><a class="pf-dropdown-link" href="/projects"><i class="fas fa-th-large"></i><span data-i18n="nav.initiatives">All Initiatives</span></a></li>
+                  <li><a class="pf-dropdown-link" href="/updates"><i class="fas fa-bolt"></i><span data-i18n="nav.updates">Recent Updates</span></a></li>
+                  <li><a class="pf-dropdown-link" href="/premangan"><i class="fas fa-home"></i><span data-i18n="nav.premangan">Premangan Old Age Home</span></a></li>
+                </ul>
+              </li>
+              <li class="pf-nav-item">
+                <a class="pf-nav-link" href="/volunteer" data-i18n="nav.volunteer">Volunteer</a>
+              </li>
+              <li class="pf-nav-item">
+                <a class="pf-nav-link" href="/contact" data-i18n="nav.contact">Contact</a>
+              </li>
+              <li class="pf-nav-item pf-mobile-donate-item">
+                <a class="pf-nav-donate" href="/donate">
+                  <i class="fas fa-hand-holding-heart"></i>
+                  <span data-i18n="nav.donate">Donate</span>
+                </a>
+              </li>
+            </ul>
+          </div>
 
-
-</head>
-<body>
-    <!-- Thank You Section -->
-    <section class="thank-you-section py-5">
-        <div class="container text-center">
-            <div class="confirmation-card">
-                <div class="confirmation-header">
-                    <div class="confirmation-icon">
-                        <i class="fas fa-check-circle"></i>
-                    </div>
-                    <h1 class="display-5 fw-bold mb-2" id="thankYouTitle">Thank You!</h1>
-                    <p class="mb-0" id="thankYouSubtitle">Your support means the world to us</p>
-                </div>
-                <div class="confirmation-body">
-                    <div id="donationConfirmation">
-                        <div class="confirmation-detail">
-                            <span>Transaction ID:</span>
-                            <strong id="paymentId">N/A</strong>
-                        </div>
-                        <div class="confirmation-detail">
-                            <span>Date & Time:</span>
-                            <strong id="paymentDate">Loading...</strong>
-                        </div>
-                        <div class="confirmation-detail">
-                            <span>Amount:</span>
-                            <strong id="paymentAmount">₹0</strong>
-                        </div>
-                        <div class="confirmation-detail">
-                            <span>Payment Mode:</span>
-                            <strong id="paymentMode">Online Payment</strong>
-                        </div>
-                        <div class="confirmation-detail" id="donationTypeRow">
-                            <span>Donation Type:</span>
-                            <strong id="donationType">General Donation</strong>
-                        </div>
-                        <div class="confirmation-detail" id="roomNameRow" style="display:none;">
-                            <span>Room Name:</span>
-                            <strong id="roomName">Not specified</strong>
-                        </div>
-                        <div class="confirmation-detail" id="residentNameRow" style="display:none;">
-                            <span>Resident Name:</span>
-                            <strong id="residentName">Not specified</strong>
-                        </div>
-                        <div class="confirmation-detail" id="panNumberRow" style="display:none;">
-                            <span>PAN Number:</span>
-                            <strong id="panNumber">Not provided</strong>
-                        </div>
-                    </div>
-                    
-                    <!-- Invoice Preview -->
-                    <div class="invoice-preview">
-                        <div class="invoice-header">
-                            <div>
-                                <div class="invoice-title">Tax Invoice</div>
-                                <div>Prem Foundation</div>
-                            </div>
-                            <div class="invoice-meta">
-                                <div>Invoice #<span id="invoiceNumber">PF-0000</span></div>
-                                <div id="invoiceDate">Date: Loading...</div>
-                                <div id="invoiceTime">Time: Loading...</div>
-                                <div>Payment Mode: <span id="invoicePaymentMode">Online</span></div>
-                            </div>
-                        </div>
-                        
-                        <div class="row mb-4">
-                            <div class="col-md-6">
-                                <h5>Prem Foundation</h5>
-                                <p>4th Floor, Sitaram Chambers<br>
-                                Peth Naka, Nashik - 422003<br>
-                                80G No: AACTP1680MF20218</p>
-                            </div>
-                            <div class="col-md-6 text-md-end">
-                                <h5 id="invoiceCustomerName">Customer</h5>
-                                <p id="invoiceCustomerDetails">Details not available</p>
-                            </div>
-                        </div>
-                        
-                        <table class="invoice-table">
-                            <thead>
-                                <tr>
-                                    <th>Description</th>
-                                    <th class="text-end">Amount (₹)</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>
-                                        <div id="invoiceDescription">Donation</div>
-                                        <div class="amount-in-words" id="amountInWords">Zero rupees only</div>
-                                    </td>
-                                    <td class="text-end" id="invoiceAmount">0.00</td>
-                                </tr>
-                                
-                                <tr class="invoice-total">
-                                    <td>Total Amount</td>
-                                    <td class="text-end" id="invoiceTotal">0.00</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        
-                        <div class="invoice-footer">
-                            <p>Thank you for your generous contribution.</p>
-                            <p>For any queries, please contact premfoundation2012@gmail.com or call +91 9970559373</p>
-                        </div>
-                        
-                        <div class="online-generated">
-                            This is a computer generated invoice. No signature required.
-                        </div>
-                    </div>
-                    
-                    <div class="action-buttons">
-                        <a href="index.html" class="btn btn-outline-prem action-btn">
-                            <i class="fas fa-home me-2"></i> Return Home
-                        </a>
-                        <button id="downloadInvoiceBtn" class="btn btn-prem action-btn">
-                            <i class="fas fa-file-pdf me-2"></i> Download Invoice
-                        </button>
-                        <a href="donate.html" class="btn btn-prem action-btn" id="donateAgainBtn" style="display:none;">
-                            <i class="fas fa-donate me-2"></i> Donate Again
-                        </a>
-                        <a href="premangan.html" class="btn btn-prem action-btn" id="premanganBtn" style="display:none;">
-                            <i class="fas fa-home me-2"></i> Visit Premangan
-                        </a>
-                    </div>
-                    
-                    <div class="mt-4 text-prem-light">
-                        <p>For any questions, please contact us at <a href="mailto:premfoundation2012@gmail.com" class="text-prem">premfoundation2012@gmail.com</a></p>
-                    </div>
-                </div>
+          <div class="pf-nav-controls">
+            <div class="pf-lang-switch" role="group" aria-label="Language switcher">
+              <button type="button" class="pf-lang-btn active" data-lang-btn="en" aria-pressed="true" title="English">EN</button>
+              <button type="button" class="pf-lang-btn" data-lang-btn="hi" aria-pressed="false" title="हिन्दी">हिं</button>
+              <button type="button" class="pf-lang-btn" data-lang-btn="mr" aria-pressed="false" title="मराठी">मरा</button>
             </div>
+            <button type="button" class="pf-theme-toggle" data-theme-toggle aria-label="Switch theme" title="Toggle theme">
+              <i class="fas fa-moon"></i>
+            </button>
+            <a class="pf-nav-donate pf-nav-donate-desktop" href="/donate">
+              <i class="fas fa-hand-holding-heart"></i>
+              <span data-i18n="nav.donate">Donate</span>
+            </a>
+            <button type="button" class="pf-nav-burger" data-nav-burger aria-label="Toggle menu" aria-expanded="false" aria-controls="pfNavMenuWrap">
+              <i class="fas fa-bars"></i>
+            </button>
+          </div>
         </div>
-    </section>
+      </nav>
+    </header>
 
-    <!-- Bootstrap JS -->
+    <main id="main-content" class="pf-section" style="padding-top:calc(var(--pf-nav-height) + 40px)">
+      <div class="container">
+        <div class="pf-invoice-shell">
+          <div class="pf-invoice-head">
+            <div class="mb-2" style="font-size:3.2rem"><i class="fas fa-check-circle"></i></div>
+            <h1 class="display-6 fw-bold mb-1" id="thankYouTitle" data-i18n="ty.title">Thank You!</h1>
+            <p class="mb-0 opacity-90" id="thankYouSubtitle" data-i18n="ty.subtitle">Your support means the world to us</p>
+          </div>
+          <div class="p-4 p-md-5">
+            <div id="donationConfirmation" class="mb-4">
+              <div class="pf-invoice-detail"><span style="color:var(--pf-text-muted)">Transaction ID</span><strong id="paymentId">N/A</strong></div>
+              <div class="pf-invoice-detail"><span style="color:var(--pf-text-muted)">Date &amp; Time</span><strong id="paymentDate">Loading...</strong></div>
+              <div class="pf-invoice-detail"><span style="color:var(--pf-text-muted)">Amount</span><strong id="paymentAmount" style="color:var(--pf-emerald)">₹0</strong></div>
+              <div class="pf-invoice-detail"><span style="color:var(--pf-text-muted)">Payment Mode</span><strong id="paymentMode">Online Payment</strong></div>
+              <div class="pf-invoice-detail" id="donationTypeRow"><span style="color:var(--pf-text-muted)">Purpose</span><strong id="donationType">General Donation</strong></div>
+              <div class="pf-invoice-detail" id="roomNameRow" style="display:none"><span style="color:var(--pf-text-muted)">Room Name</span><strong id="roomName">Not specified</strong></div>
+              <div class="pf-invoice-detail" id="residentNameRow" style="display:none"><span style="color:var(--pf-text-muted)">Resident Name</span><strong id="residentName">Not specified</strong></div>
+              <div class="pf-invoice-detail" id="panNumberRow" style="display:none"><span style="color:var(--pf-text-muted)">PAN Number</span><strong id="panNumber">Not provided</strong></div>
+            </div>
+
+            <div class="pf-invoice-preview">
+              <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3 pb-3 border-bottom" style="border-color:var(--pf-border)!important">
+                <div>
+                  <div class="h5 fw-bold mb-0" style="color:var(--pf-gold)">TAX INVOICE / RECEIPT</div>
+                  <div class="small fw-semibold">Prem Foundation</div>
+                </div>
+                <div class="small text-md-end" style="color:var(--pf-text-muted)">
+                  <div>Invoice #<strong id="invoiceNumber">PF-0000</strong></div>
+                  <div id="invoiceDate">Date: Loading...</div>
+                  <div id="invoiceTime">Time: Loading...</div>
+                  <div>Mode: <span id="invoicePaymentMode">Online</span></div>
+                </div>
+              </div>
+              <div class="row g-3 mb-3 small">
+                <div class="col-md-6">
+                  <strong>Prem Foundation</strong><br />
+                  4th Floor, Sitaram Chambers, Peth Naka, Nashik - 422003<br />
+                  80G No: AACTP1680MF20218
+                </div>
+                <div class="col-md-6 text-md-end">
+                  <strong id="invoiceCustomerName">Donor</strong>
+                  <div id="invoiceCustomerDetails" style="color:var(--pf-text-muted)"></div>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-sm mb-2" style="color:var(--pf-text)">
+                  <thead><tr><th>Description</th><th class="text-end">Amount (₹)</th></tr></thead>
+                  <tbody>
+                    <tr><td><div id="invoiceDescription" class="fw-semibold">Donation</div><div class="small" style="color:var(--pf-text-muted)" id="amountInWords">Zero Rupees Only</div></td><td class="text-end" id="invoiceAmount">0.00</td></tr>
+                    <tr><td class="fw-bold">Total Amount</td><td class="text-end fw-bold" id="invoiceTotal">0.00</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="small text-center pt-2" style="color:var(--pf-text-muted)">This is a computer-generated invoice. No signature required.</div>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+              <a href="/" class="pf-btn pf-btn-outline"><i class="fas fa-home"></i> <span data-i18n="ty.home">Return Home</span></a>
+              <button id="downloadInvoiceBtn" type="button" class="pf-btn pf-btn-gold"><i class="fas fa-file-pdf"></i> <span data-i18n="ty.download">Download Invoice</span></button>
+              <a href="/donate" class="pf-btn pf-btn-primary" id="donateAgainBtn" style="display:none"><i class="fas fa-donate"></i> <span data-i18n="ty.donate_again">Donate Again</span></a>
+              <a href="/premangan" class="pf-btn pf-btn-primary" id="premanganBtn" style="display:none"><i class="fas fa-home"></i> <span data-i18n="ty.visit_pm">Visit Premangan</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="prem-footer">
+      <div class="prem-container">
+        <div class="prem-footer-main">
+          <div class="prem-footer-brand">
+            <div class="prem-logo-wrapper">
+              <img src="/images/logo.jpg" alt="Prem Foundation" class="prem-logo" width="58" height="58" loading="lazy" />
+            </div>
+            <p class="prem-tagline" data-i18n="footer.tagline">Committed to dignity, care, and community service since 2012.</p>
+            <div class="prem-social-proof">
+              <div class="prem-trust-badge">
+                <i class="fas fa-certificate"></i>
+                <span data-i18n="footer.badge_exp">34+ Years Leadership Experience</span>
+              </div>
+              <div class="prem-trust-badge">
+                <i class="fas fa-calendar-check"></i>
+                <span data-i18n="footer.badge_since">14+ Years of Service (Since 2012)</span>
+              </div>
+              <div class="prem-trust-badge">
+                <i class="fas fa-heart"></i>
+                <span data-i18n="footer.badge_lives">10,000+ Lives Impacted</span>
+              </div>
+            </div>
+            <div class="prem-social-row">
+              <a href="https://www.facebook.com/premangannashik" target="_blank" rel="noopener noreferrer" class="prem-social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="https://www.instagram.com/premangan_nashik" target="_blank" rel="noopener noreferrer" class="prem-social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="https://www.linkedin.com/company/premfoundation" target="_blank" rel="noopener noreferrer" class="prem-social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="https://twitter.com/PremanganNashik" target="_blank" rel="noopener noreferrer" class="prem-social-icon" aria-label="X / Twitter"><i class="fab fa-twitter"></i></a>
+              <a href="https://maps.app.goo.gl/szsKKdUbtcscyevG7" target="_blank" rel="noopener noreferrer" class="prem-social-icon" aria-label="Google Reviews"><i class="fab fa-google"></i></a>
+            </div>
+          </div>
+
+          <div class="prem-footer-links">
+            <div class="prem-links-column">
+              <h5 class="prem-links-title" data-i18n="footer.initiatives">Our Initiatives</h5>
+              <ul class="prem-links-list">
+                <li><a href="/premangan" class="prem-link"><i class="fas fa-home"></i> <span data-i18n="nav.premangan">Premangan Old Age Home</span></a></li>
+                <li><a href="/projects" class="prem-link"><i class="fas fa-hands-helping"></i> <span data-i18n="nav.initiatives">All Initiatives</span></a></li>
+                <li><a href="/updates" class="prem-link"><i class="fas fa-bolt"></i> <span data-i18n="nav.updates">Recent Updates</span></a></li>
+                <li><a href="/donate" class="prem-link"><i class="fas fa-donate"></i> <span data-i18n="nav.donate">Donate</span></a></li>
+              </ul>
+            </div>
+            <div class="prem-links-column">
+              <h5 class="prem-links-title" data-i18n="footer.organization">Organization</h5>
+              <ul class="prem-links-list">
+                <li><a href="/about" class="prem-link"><i class="fas fa-info-circle"></i> <span data-i18n="nav.about">About Us</span></a></li>
+                <li><a href="/team" class="prem-link"><i class="fas fa-users"></i> <span data-i18n="nav.team">Our Team</span></a></li>
+                <li><a href="/about#report" class="prem-link"><i class="fas fa-file-alt"></i> <span data-i18n="footer.reports">Annual Reports</span></a></li>
+                <li><a href="/volunteer" class="prem-link"><i class="fas fa-heart"></i> <span data-i18n="nav.volunteer">Volunteer</span></a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="prem-footer-contact">
+            <h5 class="prem-contact-title" data-i18n="footer.contact_title">Contact Us</h5>
+            <div class="prem-contact-info">
+              <div class="prem-contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>4th Floor, Sitaram Chambers, Peth Naka, Panchavati, Nashik, Maharashtra, India - 422003</span>
+              </div>
+              <div class="prem-contact-item">
+                <i class="fas fa-phone-alt"></i>
+                <a href="tel:+919970559373" style="color:inherit;text-decoration:none">+91 99705 59373</a>
+              </div>
+              <div class="prem-contact-item">
+                <i class="fas fa-envelope"></i>
+                <a href="mailto:premfoundation2012@gmail.com" style="color:inherit;text-decoration:none;word-break:break-word">premfoundation2012@gmail.com</a>
+              </div>
+            </div>
+            <div class="prem-contact-buttons">
+              <a href="tel:+919970559373" class="prem-call-button"><i class="fas fa-phone"></i> <span data-i18n="footer.call">Call Us</span></a>
+              <a href="https://wa.me/919970559373" target="_blank" rel="noopener noreferrer" class="prem-whatsapp-button"><i class="fab fa-whatsapp"></i> <span data-i18n="footer.whatsapp">WhatsApp</span></a>
+              <a href="mailto:premfoundation2012@gmail.com" class="prem-email-button"><i class="fas fa-envelope"></i> <span data-i18n="footer.email">Email</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="prem-legal-links">
+          <a href="/legal#terms" data-i18n="footer.terms">Terms and Conditions</a>
+          <a href="/legal#privacy" data-i18n="footer.privacy">Privacy Policy</a>
+          <a href="/legal#refunds" data-i18n="footer.refunds">Cancellation and Refund</a>
+          <a href="/legal#shipping" data-i18n="footer.shipping">Shipping and Exchange</a>
+        </div>
+
+        <div class="prem-copyright">
+          <p data-i18n="footer.rights">&copy; <span data-current-year>2026</span> Prem Foundation. All Rights Reserved.</p>
+          <p class="prem-credits"><span data-i18n="footer.credits">Crafted with</span> <i class="fas fa-heart"></i></p>
+        </div>
+      </div>
+    </footer>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Custom JS -->
-    <script src="js/main.js"></script>
-
+    <script src="/js/core.js"></script>
+    <script src="/js/i18n.js"></script>
+    <script src="/js/i18n-pages.js"></script>
     <script>
     // Initialize jsPDF
     const { jsPDF } = window.jspdf;
@@ -351,7 +472,7 @@
             });
         } else {
             // No data found - redirect back to home page
-            window.location.href = 'index.html';
+            window.location.href = '/';
         }
         
         // Set up invoice download button
@@ -608,6 +729,7 @@
         // Save the PDF
         doc.save(`PremFoundation_Invoice_${document.getElementById('invoiceNumber').textContent}.pdf`);
     }
+    
     </script>
-</body>
+  </body>
 </html>

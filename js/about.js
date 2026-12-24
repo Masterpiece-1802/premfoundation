@@ -1,777 +1,165 @@
-// Initialize AOS
-AOS.init({ duration: 800, easing: 'ease-in-out', once: true });
+/* ==========================================================================
+   ABOUT PAGE CONTROLLER
+   - 45 real press images (Swiper carousel + View All modal + Lightbox)
+   - Live searchable & filterable Resource Library (ALL 16 actual files!)
+   - Smart preview modal (PDF inline, DOCX/PPTX clean download card)
+   ========================================================================== */
+(function () {
+  'use strict';
 
-// Swiper for press items
-const pressSwiper = new Swiper('.pressSwiper', {
-    slidesPerView: 1,
-    spaceBetween: 30,
-    loop: true,
-    autoplay: { delay: 2000, disableOnInteraction: false },
-    navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
-    pagination: { el: '.swiper-pagination', clickable: true },
-    breakpoints: { 576: { slidesPerView: 2 }, 992: { slidesPerView: 4 } }
-});
+  function getJsonData(id) {
+    const el = document.getElementById(id);
+    if (!el) return [];
+    try { return JSON.parse(el.textContent); } catch (e) { return []; }
+  }
 
-// --- Press items (simulate / plug in server later)
-document.addEventListener('DOMContentLoaded', function () {
-    const pressItems = [
-        { filename: '1.jpeg', type: 'image' },
-        { filename: '41.jpeg', type: 'image' },
-        { filename: '20.jpeg', type: 'image' },
-        { filename: '42.jpeg', type: 'image' },
-        { filename: '37.jpeg', type: 'image' },
-        { filename: '13.jpg', type: 'image' },
-        { filename: '43.jpeg', type: 'image' },
-        { filename: '44.jpeg', type: 'image' },
-        { filename: '21.jpeg', type: 'image' },
-        { filename: '22.jpeg', type: 'image' },
-        { filename: '23.jpeg', type: 'image' },
-        { filename: '24.jpeg', type: 'image' },
-        { filename: '25.jpeg', type: 'image' },
-        { filename: '26.jpeg', type: 'image' },
-        { filename: '27.jpeg', type: 'image' },
-        { filename: '28.jpeg', type: 'image' },
-        { filename: '29.jpeg', type: 'image' },
-        { filename: '3.jpg', type: 'image' },
-        { filename: '4.jpg', type: 'image' },
-        { filename: '5.jpg', type: 'image' },
-        { filename: '6.jpg', type: 'image' },
-        { filename: '7.jpg', type: 'image' },
-        { filename: '30.jpeg', type: 'image' },
-        { filename: '31.jpeg', type: 'image' },
-        { filename: '32.jpeg', type: 'image' },
-        { filename: '33.jpeg', type: 'image' },
-        { filename: '34.jpeg', type: 'image' },
-        { filename: '35.jpeg', type: 'image' },
-        { filename: '36.jpeg', type: 'image' },
-        { filename: '38.jpeg', type: 'image' },
-        { filename: '39.jpeg', type: 'image' },
-        { filename: '40.jpeg', type: 'image' },
-        { filename: '2.jpg', type: 'image' },
-        { filename: '8.jpg', type: 'image' },
-        { filename: '9.jpg', type: 'image' },
-        { filename: '10.jpg', type: 'image' },
-        { filename: '11.jpg', type: 'image' },
-        { filename: '12.jpg', type: 'image' },
-        { filename: '14.jpeg', type: 'image' },
-        { filename: '15.jpeg', type: 'image' },
-        { filename: '16.jpeg', type: 'image' },
-        { filename: '17.jpeg', type: 'image' },
-        { filename: '18.jpeg', type: 'image' },
-        { filename: '19.jpeg', type: 'image' },
-        { filename: '45.jpeg', type: 'image' }
-    ];
+  function initPress() {
+    const wrapper = document.getElementById('pressSwiperWrapper');
+    const grid = document.getElementById('pressGrid');
+    const files = getJsonData('pressFilesData');
+    if (!files.length) return;
 
-    function loadPressItems() {
-        const swiperWrapper = document.getElementById('pressSwiperWrapper');
-        const pressGrid = document.getElementById('pressGrid');
-
-        pressItems.forEach((item) => {
-            // Swiper slide
-            const slide = document.createElement('div');
-            slide.className = 'swiper-slide';
-            slide.innerHTML = `
-                <div class="press-slide">
-                    ${item.type === 'video'
-                        ? `<video src="images/press/${item.filename}" loop muted playsinline></video>`
-                        : `<img src="images/press/${item.filename}" alt="Press coverage">`
-                    }
-                </div>`;
-            swiperWrapper.appendChild(slide);
-
-            // Grid item
-            const gridItem = document.createElement('div');
-            gridItem.className = 'press-grid-item';
-            gridItem.innerHTML =
-                item.type === 'video'
-                    ? `<video src="images/press/${item.filename}" loop muted playsinline></video>`
-                    : `<img src="images/press/${item.filename}" alt="Press coverage">`;
-
-            gridItem.addEventListener('click', () => openLightbox(item));
-            pressGrid.appendChild(gridItem);
-        });
-
-        pressSwiper.update();
-    }
-
-    function openLightbox(item) {
-        const lightboxContent = document.getElementById('lightboxContent');
-        lightboxContent.innerHTML =
-            item.type === 'video'
-                ? `<video src="images/press/${item.filename}" controls autoplay loop playsinline></video>`
-                : `<img src="images/press/${item.filename}" alt="Press coverage">`;
-
-        const downloadBtn = document.getElementById('downloadMedia');
-        downloadBtn.onclick = () => {
-            const link = document.createElement('a');
-            link.href = `images/press/${item.filename}`;
-            link.download = item.filename;
-            link.click();
+    const openLb = (fn) => {
+      const content = document.getElementById('lightboxContent');
+      const dl = document.getElementById('downloadMedia');
+      const modalEl = document.getElementById('lightboxModal');
+      if (!content || !modalEl) return;
+      const src = `/images/press/${fn}`;
+      content.innerHTML = `<img src="${src}" alt="Press coverage" class="img-fluid rounded-4 mx-auto d-block" style="max-height:82vh;">`;
+      if (dl) {
+        dl.onclick = () => {
+          const a = document.createElement('a');
+          a.href = src;
+          a.download = fn;
+          a.click();
         };
+      }
+      bootstrap.Modal.getOrCreateInstance(modalEl).show();
+    };
 
-        new bootstrap.Modal(document.getElementById('lightboxModal')).show();
+    if (wrapper) {
+      const frag = document.createDocumentFragment();
+      files.forEach((fn, i) => {
+        const slide = document.createElement('div');
+        slide.className = 'swiper-slide';
+        slide.innerHTML = `<div class="press-slide-card"><img src="/images/press/${fn}" alt="Prem Foundation media highlight ${i + 1}" loading="lazy" decoding="async"></div>`;
+        slide.addEventListener('click', () => openLb(fn));
+        frag.appendChild(slide);
+      });
+      wrapper.appendChild(frag);
     }
 
-    // Load items now
-    loadPressItems();
-
-    // --- NUCLEAR: Force-open the View All modal on click as a JS fallback ---
-    const viewAllBtn = document.getElementById('viewAllPress');
-    if (viewAllBtn) {
-        viewAllBtn.addEventListener('click', (e) => {
-            // If data-bs-toggle failed for any reason, do it programmatically:
-            const modalEl = document.getElementById('viewAllModal');
-            if (modalEl) {
-                try {
-                    const instance = bootstrap.Modal.getOrCreateInstance(modalEl);
-                    instance.show();
-                } catch (err) {
-                    console.error('Failed to open modal via JS fallback:', err);
-                }
-            }
-        }, { passive: true });
+    if (grid) {
+      const frag = document.createDocumentFragment();
+      files.forEach((fn, i) => {
+        const item = document.createElement('div');
+        item.className = 'press-slide-card';
+        item.innerHTML = `<img src="/images/press/${fn}" alt="Press coverage ${i + 1}" loading="lazy" decoding="async">`;
+        item.addEventListener('click', () => {
+          bootstrap.Modal.getInstance(document.getElementById('viewAllModal'))?.hide();
+          openLb(fn);
+        });
+        frag.appendChild(item);
+      });
+      grid.appendChild(frag);
     }
 
-    // --- PDF preview + View Archive handler (from your page) ---
-    document.querySelectorAll('.preview-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
-            const pdfUrl = this.getAttribute('data-pdf');
-            document.getElementById('pdfPreview').src = pdfUrl + '#view=fitH';
-            document.getElementById('pdfDownloadBtn').href = pdfUrl;
-            new bootstrap.Modal(document.getElementById('pdfModal')).show();
-        });
-    });
-
-    const moreBtn = document.getElementById('loadMoreReports');
-    if (moreBtn) {
-        moreBtn.addEventListener('click', function () {
-            const moreReportsDiv = document.getElementById('moreReports');
-            const btn = this;
-
-            if (moreReportsDiv.classList.contains('d-none')) {
-                btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Loading.';
-                btn.disabled = true;
-
-                setTimeout(() => {
-                    moreReportsDiv.innerHTML = `
-                        <!-- 2021-2022 -->
-                        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                            <div class="card h-100 report-card">
-                                <div class="card-body p-4">
-                                    <div class="d-flex align-items-center mb-3">
-                                        <div class="bg-blue-100 rounded p-3 me-3">
-                                            <i class="fas fa-file-pdf fa-2x text-blue-800"></i>
-                                        </div>
-                                        <div>
-                                            <h3 class="h5 mb-0 text-white">2021-22 Report</h3>
-                                            <small class="text-gold-light">PDF • 9.5 MB</small>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex gap-2">
-                                        <a href="documents/annual-reports/annual-report-2022.pdf" class="btn btn-sm btn-outline-light" download>
-                                            <i class="fas fa-download me-2"></i>Download
-                                        </a>
-                                        <button class="btn btn-sm btn-primary preview-btn" data-pdf="documents/annual-reports/annual-report-2022.pdf">
-                                            <i class="fas fa-eye me-2"></i>Preview
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 2020-21 -->
-                        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                            <div class="card h-100 report-card">
-                                <div class="card-body p-4">
-                                    <div class="d-flex align-items-center mb-3">
-                                        <div class="bg-blue-100 rounded p-3 me-3">
-                                            <i class="fas fa-file-pdf fa-2x text-blue-800"></i>
-                                        </div>
-                                        <div>
-                                            <h3 class="h5 mb-0 text-white">2020-21 Report</h3>
-                                            <small class="text-gold-light">PDF • 4.0 MB</small>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex gap-2">
-                                        <a href="documents/annual-reports/annual-report-2021.pdf" class="btn btn-sm btn-outline-light" download>
-                                            <i class="fas fa-download me-2"></i>Download
-                                        </a>
-                                        <button class="btn btn-sm btn-primary preview-btn" data-pdf="documents/annual-reports/annual-report-2021.pdf">
-                                            <i class="fas fa-eye me-2"></i>Preview
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 2019-20 -->
-                        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
-                            <div class="card h-100 report-card">
-                                <div class="card-body p-4">
-                                    <div class="d-flex align-items-center mb-3">
-                                        <div class="bg-blue-100 rounded p-3 me-3">
-                                            <i class="fas fa-file-pdf fa-2x text-blue-800"></i>
-                                        </div>
-                                        <div>
-                                            <h3 class="h5 mb-0 text-white">2019-20 Report</h3>
-                                            <small class="text-gold-light">PDF • 3.8 MB</small>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex gap-2">
-                                        <a href="documents/annual-reports/annual-report-2020.pdf" class="btn btn-sm btn-outline-light" download>
-                                            <i class="fas fa-download me-2"></i>Download
-                                        </a>
-                                        <button class="btn btn-sm btn-primary preview-btn" data-pdf="documents/annual-reports/annual-report-2020.pdf">
-                                            <i class="fas fa-eye me-2"></i>Preview
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-
-                        <!-- 2018-2019 -->
-                        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                            <div class="card h-100 report-card">
-                                <div class="card-body p-4">
-                                    <div class="d-flex align-items-center mb-3">
-                                        <div class="bg-blue-100 rounded p-3 me-3">
-                                            <i class="fas fa-file-pdf fa-2x text-blue-800"></i>
-                                        </div>
-                                        <div>
-                                            <h3 class="h5 mb-0 text-white">2018-19 Report</h3>
-                                            <small class="text-gold-light">PDF • 897 KB</small>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex gap-2">
-                                        <a href="documents/annual-reports/annual-report-2029.pdf" class="btn btn-sm btn-outline-light" download>
-                                            <i class="fas fa-download me-2"></i>Download
-                                        </a>
-                                        <button class="btn btn-sm btn-primary preview-btn" data-pdf="documents/annual-reports/annual-report-2029.pdf">
-                                            <i class="fas fa-eye me-2"></i>Preview
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                    `;
-                    moreReportsDiv.classList.remove('d-none');
-                    btn.innerHTML = '<i class="fas fa-chevron-up me-2"></i> Show Less';
-                    btn.disabled = false;
-
-                    AOS.refresh();
-
-                    // Wire up preview buttons that were just injected
-                    moreReportsDiv.querySelectorAll('.preview-btn').forEach(newBtn => {
-                        newBtn.addEventListener('click', function () {
-                            const pdfUrl = this.getAttribute('data-pdf');
-                            document.getElementById('pdfPreview').src = pdfUrl + '#view=fitH';
-                            document.getElementById('pdfDownloadBtn').href = pdfUrl;
-                            new bootstrap.Modal(document.getElementById('pdfModal')).show();
-                        });
-                    });
-                }, 800);
-            } else {
-                moreReportsDiv.classList.add('d-none');
-                btn.innerHTML = '<i class="fas fa-history me-2"></i> View Archive (2015-2020)';
-            }
-        });
+    if (typeof window.Swiper !== 'undefined' && document.querySelector('.pressSwiper')) {
+      new window.Swiper('.pressSwiper', {
+        slidesPerView: 1,
+        spaceBetween: 18,
+        loop: true,
+        autoplay: { delay: 2800, disableOnInteraction: false },
+        navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+        pagination: { el: '.swiper-pagination', clickable: true },
+        breakpoints: { 576: { slidesPerView: 2 }, 992: { slidesPerView: 4 } }
+      });
     }
+  }
 
-    // Timeline card reveal animation (preserved)
-    const timelineCards = document.querySelectorAll('.timeline-card');
-    const obs = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                obs.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.1 });
+  function initDocPreview() {
+    const modalEl = document.getElementById('pdfModal');
+    const iframe = document.getElementById('pdfPreview');
+    const fallback = document.getElementById('docPreviewFallback');
+    const dlBtn = document.getElementById('pdfDownloadBtn');
+    const titleEl = document.getElementById('pdfModalLabel');
+    if (!modalEl) return;
 
-    timelineCards.forEach(card => obs.observe(card));
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-doc-preview]');
+      if (!btn) return;
+      const url = btn.getAttribute('data-doc-preview');
+      const title = btn.getAttribute('data-doc-title') || 'Document Preview';
+      const ext = (url.split('.').pop() || '').toLowerCase();
 
-    // Smooth anchor scroll (preserved)
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            e.preventDefault();
-            document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
-        });
-    });
-});
+      if (titleEl) titleEl.textContent = title;
+      if (dlBtn) dlBtn.href = url;
 
-// Particles for Documents Section
-function initDocumentParticles() {
-    const container = document.getElementById('documentsParticles');
-    if (!container) return;
-    
-    const particleCount = 30;
-    const colors = ['rgba(212, 175, 55, 0.5)', 'rgba(244, 229, 194, 0.3)', 'rgba(255, 255, 255, 0.2)'];
-    
-    for (let i = 0; i < particleCount; i++) {
-        const particle = document.createElement('div');
-        particle.className = 'document-particle';
-        
-        // Random properties
-        const size = Math.random() * 5 + 2;
-        const posX = Math.random() * 100;
-        const delay = Math.random() * 15;
-        const duration = Math.random() * 15 + 10;
-        const color = colors[Math.floor(Math.random() * colors.length)];
-        
-        particle.style.cssText = `
-            width: ${size}px;
-            height: ${size}px;
-            background: ${color};
-            border-radius: 50%;
-            position: absolute;
-            bottom: -10px;
-            left: ${posX}%;
-            animation: floatParticle ${duration}s linear ${delay}s infinite;
-            z-index: 0;
-        `;
-        
-        container.appendChild(particle);
-    }
-}
-
-// Initialize particles when DOM is loaded
-document.addEventListener('DOMContentLoaded', function() {
-    initDocumentParticles();
-    
-    // Load More Documents functionality (updated)
-    const moreDocsBtn = document.getElementById('loadMoreDocuments');
-    if (moreDocsBtn) {
-        moreDocsBtn.addEventListener('click', function () {
-            const moreDocsDiv = document.getElementById('moreDocuments');
-            const btn = this;
-
-            if (moreDocsDiv.classList.contains('d-none')) {
-                btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Loading...';
-                btn.disabled = true;
-
-                setTimeout(() => {
-                    moreDocsDiv.innerHTML = `
-                        <!-- Document 4 -->
-                        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                            <div class="card h-100 document-card-advanced">
-                                <div class="card-body p-4">
-                                    <div class="d-flex align-items-center mb-3">
-                                        <div class="document-icon-container">
-                                            <i class="fas fa-file-word document-icon"></i>
-                                        </div>
-                                        <div>
-                                            <h3 class="h5 mb-0 text-white">Case Study - 1</h3>
-                                            <small class="text-white">DOCX • 2.4 MB</small>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex gap-2">
-                                        <a href="documents/resources/doc4.docx" class="btn btn-sm btn-outline-gold" download>
-                                            <i class="fas fa-download me-2"></i>Download
-                                        </a>
-                                        <button class="btn btn-sm btn-gold preview-btn btn-hover-glow" data-pdf="documents/resources/doc4.docx">
-                                            <i class="fas fa-eye me-2"></i>Preview
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="document-card-glow"></div>
-                            </div>
-                        </div>
-
-                        <!-- Document 5 -->
-                        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                            <div class="card h-100 document-card-advanced">
-                                <div class="card-body p-4">
-                                    <div class="d-flex align-items-center mb-3">
-                                        <div class="document-icon-container">
-                                            <i class="fas fa-file-word document-icon"></i>
-                                        </div>
-                                        <div>
-                                            <h3 class="h5 mb-0 text-white">Case Study - 2</h3>
-                                            <small class="text-white">DOCX • 274 KB</small>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex gap-2">
-                                        <a href="documents/resources/doc5.docx" class="btn btn-sm btn-outline-gold" download>
-                                            <i class="fas fa-download me-2"></i>Download
-                                        </a>
-                                        <button class="btn btn-sm btn-gold preview-btn btn-hover-glow" data-pdf="documents/resources/doc5.docx">
-                                            <i class="fas fa-eye me-2"></i>Preview
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="document-card-glow"></div>
-                            </div>
-                        </div>
-
-                        <!-- Document 6 -->
-                        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
-                            <div class="card h-100 document-card-advanced">
-                                <div class="card-body p-4">
-                                    <div class="d-flex align-items-center mb-3">
-                                        <div class="document-icon-container">
-                                            <i class="fas fa-file-powerpoint document-icon"></i>
-                                        </div>
-                                        <div>
-                                            <h3 class="h5 mb-0 text-white">Widow Dignity Campaign</h3>
-                                            <small class="text-white">PPTX • 103 MB</small>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex gap-2">
-                                        <a href="documents/resources/doc6.pptx" class="btn btn-sm btn-outline-gold" download>
-                                            <i class="fas fa-download me-2"></i>Download
-                                        </a>
-                                        <button class="btn btn-sm btn-gold preview-btn btn-hover-glow" data-pdf="documents/resources/doc6.pptx">
-                                            <i class="fas fa-eye me-2"></i>Preview
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="document-card-glow"></div>
-                            </div>
-                        </div>
-
-
-
-                        <!-- Document 7 -->
-                        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                            <div class="card h-100 document-card-advanced">
-                                <div class="card-body p-4">
-                                    <div class="d-flex align-items-center mb-3">
-                                        <div class="document-icon-container">
-                                            <i class="fas fa-file-powerpoint document-icon"></i>
-                                        </div>
-                                        <div>
-                                            <h3 class="h5 mb-0 text-white">Prem Foundation - Main</h3>
-                                            <small class="text-white">PPTX • 88.3 MB</small>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex gap-2">
-                                        <a href="documents/resources/doc7.pptx" class="btn btn-sm btn-outline-gold" download>
-                                            <i class="fas fa-download me-2"></i>Download
-                                        </a>
-                                        <button class="btn btn-sm btn-gold preview-btn btn-hover-glow" data-pdf="documents/resources/doc7.pptx">
-                                            <i class="fas fa-eye me-2"></i>Preview
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="document-card-glow"></div>
-                            </div>
-                        </div>
-
-                        <!-- Document 8 -->
-                        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
-                            <div class="card h-100 document-card-advanced">
-                                <div class="card-body p-4">
-                                    <div class="d-flex align-items-center mb-3">
-                                        <div class="document-icon-container">
-                                            <i class="fas fa-file-pdf document-icon"></i>
-                                        </div>
-                                        <div>
-                                            <h3 class="h5 mb-0 text-white">Adivasi Sevak - Prem</h3>
-                                            <small class="text-white">PDF • 639 KB</small>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex gap-2">
-                                        <a href="documents/resources/doc8.pdf" class="btn btn-sm btn-outline-gold" download>
-                                            <i class="fas fa-download me-2"></i>Download
-                                        </a>
-                                        <button class="btn btn-sm btn-gold preview-btn btn-hover-glow" data-pdf="documents/resources/doc8.pdf">
-                                            <i class="fas fa-eye me-2"></i>Preview
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="document-card-glow"></div>
-                            </div>
-                        </div>
-
-
-
-                        <!-- Document 9 -->
-                        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                            <div class="card h-100 document-card-advanced">
-                                <div class="card-body p-4">
-                                    <div class="d-flex align-items-center mb-3">
-                                        <div class="document-icon-container">
-                                            <i class="fas fa-file-pdf document-icon"></i>
-                                        </div>
-                                        <div>
-                                            <h3 class="h5 mb-0 text-white">Prem Committee</h3>
-                                            <small class="text-white">PDF • 181 KB</small>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex gap-2">
-                                        <a href="documents/resources/doc9.pdf" class="btn btn-sm btn-outline-gold" download>
-                                            <i class="fas fa-download me-2"></i>Download
-                                        </a>
-                                        <button class="btn btn-sm btn-gold preview-btn btn-hover-glow" data-pdf="documents/resources/doc9.pdf">
-                                            <i class="fas fa-eye me-2"></i>Preview
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="document-card-glow"></div>
-                            </div>
-                        </div>
-
-                        <!-- Document 10 -->
-                        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
-                            <div class="card h-100 document-card-advanced">
-                                <div class="card-body p-4">
-                                    <div class="d-flex align-items-center mb-3">
-                                        <div class="document-icon-container">
-                                            <i class="fas fa-file-powerpoint document-icon"></i>
-                                        </div>
-                                        <div>
-                                            <h3 class="h5 mb-0 text-white">Panlot Project</h3>
-                                            <small class="text-white">PPTX • 3.6 MB</small>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex gap-2">
-                                        <a href="documents/resources/doc10.pptx" class="btn btn-sm btn-outline-gold" download>
-                                            <i class="fas fa-download me-2"></i>Download
-                                        </a>
-                                        <button class="btn btn-sm btn-gold preview-btn btn-hover-glow" data-pdf="documents/resources/doc10.pptx">
-                                            <i class="fas fa-eye me-2"></i>Preview
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="document-card-glow"></div>
-                            </div>
-                        </div>
-
-
-                        <!-- Document 11 -->
-                        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                            <div class="card h-100 document-card-advanced">
-                                <div class="card-body p-4">
-                                    <div class="d-flex align-items-center mb-3">
-                                        <div class="document-icon-container">
-                                            <i class="fas fa-file-pdf document-icon"></i>
-                                        </div>
-                                        <div>
-                                            <h3 class="h5 mb-0 text-white">Organisation Profile</h3>
-                                            <small class="text-white">PDF • 261 KB</small>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex gap-2">
-                                        <a href="documents/resources/doc11.pdf" class="btn btn-sm btn-outline-gold" download>
-                                            <i class="fas fa-download me-2"></i>Download
-                                        </a>
-                                        <button class="btn btn-sm btn-gold preview-btn btn-hover-glow" data-pdf="documents/resources/doc11.pdf">
-                                            <i class="fas fa-eye me-2"></i>Preview
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="document-card-glow"></div>
-                            </div>
-                        </div>
-
-                        <!-- Document 12 -->
-                        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
-                            <div class="card h-100 document-card-advanced">
-                                <div class="card-body p-4">
-                                    <div class="d-flex align-items-center mb-3">
-                                        <div class="document-icon-container">
-                                            <i class="fas fa-file-pdf document-icon"></i>
-                                        </div>
-                                        <div>
-                                            <h3 class="h5 mb-0 text-white">Photos - 1</h3>
-                                            <small class="text-white">PDF • 347 KB</small>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex gap-2">
-                                        <a href="documents/resources/doc12.pdf" class="btn btn-sm btn-outline-gold" download>
-                                            <i class="fas fa-download me-2"></i>Download
-                                        </a>
-                                        <button class="btn btn-sm btn-gold preview-btn btn-hover-glow" data-pdf="documents/resources/doc12.pdf">
-                                            <i class="fas fa-eye me-2"></i>Preview
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="document-card-glow"></div>
-                            </div>
-                        </div>
-
-                        <!-- Document 13 -->
-                        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                            <div class="card h-100 document-card-advanced">
-                                <div class="card-body p-4">
-                                    <div class="d-flex align-items-center mb-3">
-                                        <div class="document-icon-container">
-                                            <i class="fas fa-file-pdf document-icon"></i>
-                                        </div>
-                                        <div>
-                                            <h3 class="h5 mb-0 text-white">Photos - 2</h3>
-                                            <small class="text-white">PDF • 1.4 MB</small>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex gap-2">
-                                        <a href="documents/resources/doc13.pdf" class="btn btn-sm btn-outline-gold" download>
-                                            <i class="fas fa-download me-2"></i>Download
-                                        </a>
-                                        <button class="btn btn-sm btn-gold preview-btn btn-hover-glow" data-pdf="documents/resources/doc13.pdf">
-                                            <i class="fas fa-eye me-2"></i>Preview
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="document-card-glow"></div>
-                            </div>
-                        </div>
-
-                        <!-- Document 14 -->
-                        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
-                            <div class="card h-100 document-card-advanced">
-                                <div class="card-body p-4">
-                                    <div class="d-flex align-items-center mb-3">
-                                        <div class="document-icon-container">
-                                            <i class="fas fa-file-pdf document-icon"></i>
-                                        </div>
-                                        <div>
-                                            <h3 class="h5 mb-0 text-white">Photos - 3</h3>
-                                            <small class="text-white">PDF • 1.9 MB</small>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex gap-2">
-                                        <a href="documents/resources/doc14.pdf" class="btn btn-sm btn-outline-gold" download>
-                                            <i class="fas fa-download me-2"></i>Download
-                                        </a>
-                                        <button class="btn btn-sm btn-gold preview-btn btn-hover-glow" data-pdf="documents/resources/doc14.pdf">
-                                            <i class="fas fa-eye me-2"></i>Preview
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="document-card-glow"></div>
-                            </div>
-                        </div>
-                    `;
-                    moreDocsDiv.classList.remove('d-none');
-                    btn.innerHTML = '<i class="fas fa-chevron-up me-2"></i> Show Less';
-                    btn.disabled = false;
-
-                    AOS.refresh();
-
-                    // Wire up preview buttons for new documents
-                    moreDocsDiv.querySelectorAll('.preview-btn').forEach(newBtn => {
-                        newBtn.addEventListener('click', function() {
-                            const pdfUrl = this.getAttribute('data-pdf');
-                            document.getElementById('pdfPreview').src = pdfUrl + '#view=fitH';
-                            document.getElementById('pdfDownloadBtn').href = pdfUrl;
-                            new bootstrap.Modal(document.getElementById('pdfModal')).show();
-                        });
-                    });
-                }, 800);
-            } else {
-                moreDocsDiv.classList.add('d-none');
-                btn.innerHTML = '<i class="fas fa-folder-open me-2"></i> Explore More Resources';
-            }
-        });
-    }
-});
-
-// Load More Audits functionality
-const moreAuditsBtn = document.getElementById('loadMoreAudits');
-if (moreAuditsBtn) {
-    moreAuditsBtn.addEventListener('click', function () {
-        const moreAuditsDiv = document.getElementById('moreAudits');
-        const btn = this;
-
-        if (moreAuditsDiv.classList.contains('d-none')) {
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Loading...';
-            btn.disabled = true;
-
-            setTimeout(() => {
-                moreAuditsDiv.innerHTML = `
-                    <!-- Audit Report 4 -->
-                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                        <div class="card h-100 audit-card">
-                            <div class="card-body text-center">
-                                <div class="audit-icon-container">
-                                    <i class="fas fa-file-contract audit-icon"></i>
-                                </div>
-                                <h3 class="h5">2021-22 Audit Report</h3>
-                                <p>
-                                    Complete financial audit with detailed breakdown 
-                                    of all income sources and expenditures.
-                                </p>
-                                <div class="d-flex gap-2 justify-content-center">
-                                    <a href="documents/audit-reports/audit-report-2022.pdf" class="btn btn-sm btn-outline-light" download>
-                                        <i class="fas fa-download me-2"></i>Download
-                                    </a>
-                                    <button class="btn btn-sm btn-primary preview-btn" data-pdf="documents/audit-reports/audit-report-2022.pdf">
-                                        <i class="fas fa-eye me-2"></i>Preview
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Audit Report 5 -->
-                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                        <div class="card h-100 audit-card">
-                            <div class="card-body text-center">
-                                <div class="audit-icon-container">
-                                    <i class="fas fa-receipt audit-icon"></i>
-                                </div>
-                                <h3 class="h5">2020-21 Audit Report</h3>
-                                <p>
-                                    Certified financial statements and compliance 
-                                    report for the fiscal year 2020-21.
-                                </p>
-                                <div class="d-flex gap-2 justify-content-center">
-                                    <a href="documents/audit-reports/audit-report-2021.pdf" class="btn btn-sm btn-outline-light" download>
-                                        <i class="fas fa-download me-2"></i>Download
-                                    </a>
-                                    <button class="btn btn-sm btn-primary preview-btn" data-pdf="documents/audit-reports/audit-report-2021.pdf">
-                                        <i class="fas fa-eye me-2"></i>Preview
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Audit Report 6 -->
-                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
-                        <div class="card h-100 audit-card">
-                            <div class="card-body text-center">
-                                <div class="audit-icon-container">
-                                    <i class="fas fa-chart-pie audit-icon"></i>
-                                </div>
-                                <h3 class="h5">2019-20 Audit Report</h3>
-                                <p>
-                                    Comprehensive financial analysis with detailed 
-                                    expense categorization and reporting.
-                                </p>
-                                <div class="d-flex gap-2 justify-content-center">
-                                    <a href="documents/audit-reports/audit-report-2020.pdf" class="btn btn-sm btn-outline-light" download>
-                                        <i class="fas fa-download me-2"></i>Download
-                                    </a>
-                                    <button class="btn btn-sm btn-primary preview-btn" data-pdf="documents/audit-reports/audit-report-2020.pdf">
-                                        <i class="fas fa-eye me-2"></i>Preview
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                `;
-                moreAuditsDiv.classList.remove('d-none');
-                btn.innerHTML = '<i class="fas fa-chevron-up me-2"></i> Show Less';
-                btn.disabled = false;
-
-                AOS.refresh();
-
-                // Wire up preview buttons for new audit reports
-                moreAuditsDiv.querySelectorAll('.preview-btn').forEach(newBtn => {
-                    newBtn.addEventListener('click', function() {
-                        const pdfUrl = this.getAttribute('data-pdf');
-                        document.getElementById('pdfPreview').src = pdfUrl + '#view=fitH';
-                        document.getElementById('pdfDownloadBtn').href = pdfUrl;
-                        new bootstrap.Modal(document.getElementById('pdfModal')).show();
-                    });
-                });
-            }, 800);
-        } else {
-            moreAuditsDiv.classList.add('d-none');
-            btn.innerHTML = '<i class="fas fa-history me-2"></i>View Archive (2012-2022)';
+      if (ext === 'pdf') {
+        if (iframe) {
+          iframe.parentElement.classList.remove('d-none');
+          iframe.src = encodeURI(url) + '#view=FitH';
         }
+        if (fallback) fallback.classList.add('d-none');
+      } else {
+        if (iframe) {
+          iframe.src = '';
+          iframe.parentElement.classList.add('d-none');
+        }
+        if (fallback) {
+          fallback.classList.remove('d-none');
+          const info = fallback.querySelector('#docFallbackMeta');
+          if (info) info.textContent = `${ext.toUpperCase()} presentation/document files are best viewed after downloading.`;
+        }
+      }
+
+      bootstrap.Modal.getOrCreateInstance(modalEl).show();
     });
-}
+
+    modalEl.addEventListener('hidden.bs.modal', () => {
+      if (iframe) iframe.src = '';
+    });
+  }
+
+  function initResourceFilters() {
+    const pills = document.querySelectorAll('[data-res-filter]');
+    const search = document.getElementById('resSearchInput');
+    const cards = document.querySelectorAll('#resourceGrid [data-res-cat]');
+    const empty = document.getElementById('resEmptyState');
+    if (!cards.length) return;
+
+    let activeCat = 'all';
+
+    function apply() {
+      const q = (search?.value || '').trim().toLowerCase();
+      let shown = 0;
+      cards.forEach((card) => {
+        const cats = (card.getAttribute('data-res-cat') || '').split(/\s+/);
+        const text = card.textContent.toLowerCase();
+        const okCat = activeCat === 'all' || cats.includes(activeCat);
+        const okQ = !q || text.includes(q);
+        const visible = okCat && okQ;
+        card.classList.toggle('d-none', !visible);
+        if (visible) shown++;
+      });
+      if (empty) empty.classList.toggle('d-none', shown > 0);
+    }
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        pills.forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        activeCat = pill.getAttribute('data-res-filter') || 'all';
+        apply();
+      });
+    });
+
+    if (search) search.addEventListener('input', apply);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initPress();
+    initDocPreview();
+    initResourceFilters();
+  });
+})();

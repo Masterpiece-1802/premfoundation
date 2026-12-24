@@ -1,761 +1,667 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
-    <!-- Character Encoding -->
     <meta charset="UTF-8" />
-
-    <!-- Viewport for Responsive Design -->
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes"
-    />
-
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes" />
+    <script>(function(){try{var t=localStorage.getItem('pf-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-bs-theme',t);var l=localStorage.getItem('pf-lang');if(l==='en'||l==='hi'||l==='mr'){document.documentElement.setAttribute('lang',l);}}catch(e){}})();</script>
     <!-- Google Tag Manager -->
-    <script>
-      (function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s),
-          dl = l != "dataLayer" ? "&l=" + l : "";
-        j.async = true;
-        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
-        f.parentNode.insertBefore(j, f);
-      })(window, document, "script", "dataLayer", "GTM-TH5WJVWJ");
-    </script>
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TH5WJVWJ');</script>
     <!-- End Google Tag Manager -->
-
-    <!-- Primary Meta Tags -->
     <title>Prem Foundation Nashik | Empowering Communities Since 2012</title>
-    <meta
-      name="title"
-      content="Prem Foundation Nashik | Empowering Communities Since 2012"
-    />
-    <meta
-      name="description"
-      content="Prem Foundation is a Nashik-based NGO transforming lives through compassion, community service, and elderly care. Join us in making a difference."
-    />
-    <meta
-      name="keywords"
-      content="Prem Foundation, NGO Nashik, old age home, community service, donate NGO, volunteer opportunities, social work India, elderly care, charity India"
-    />
-
-    <!-- Verification Tags -->
-    <meta
-      name="google-site-verification"
-      content="MBPuT6baEiyChYqf5ypeZawWRIyjcof6YD1o-F9ldD4"
-    />
-
-    <meta name="msvalidate.01" content="CD8A65592875D73F62B8CB58734250E3" />
-
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://premfoundation.co.in/" />
-
-    <!-- Favicon & App Icons -->
-    <link rel="icon" href="images/logo.jpg" type="image/jpg" />
-    <link rel="apple-touch-icon" href="images/logo.jpg" />
-    <meta name="msapplication-TileColor" content="#1e40af" />
-    <meta name="theme-color" content="#1e40af" />
-
-    <link rel="icon" type="image/png" href="/images/favicon-96x96.png" sizes="96x96" />
-<link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
-<link rel="shortcut icon" href="/images/favicon.ico" />
-
-
-    <!-- Preload Critical Resources -->
-    <link
-      rel="preload"
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-      as="style"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <link
-      rel="preload"
-      href="css/style.css"
-      as="style"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <link
-      rel="preload"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-      as="style"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <link
-      rel="preload"
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
-      as="style"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <link rel="preload" href="images/hero-bg.jpeg" as="image" />
-
-    <!-- DNS Prefetch -->
-    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
-    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-
-    <!-- Bootstrap CSS -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-
-    <!-- Font Awesome -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-
-    <!-- Google Fonts -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- AOS Animation Library -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
-
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/index.css" />
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://premfoundation.co.in/" />
-    <meta
-      property="og:title"
-      content="Prem Foundation Nashik | Empowering Communities Since 2012"
-    />
-    <meta
-      property="og:description"
-      content="Join Prem Foundation in transforming lives through compassion, community service, and elderly care in Nashik, India."
-    />
-    <meta
-      property="og:image"
-      content="https://premfoundation.co.in/images/hero-bg.jpeg"
-    />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:locale" content="en_IN" />
-
-    <!-- Additional Meta Tags -->
+    <meta name="title" content="Prem Foundation Nashik | Empowering Communities Since 2012" />
+    <meta name="description" content="Prem Foundation is a Nashik-based NGO transforming lives through compassion, community service, tribal women empowerment, and elderly care at Premangan Old Age Home since 2012." />
+    <meta name="keywords" content="Prem Foundation, NGO Nashik, old age home Nashik, Premangan, donate NGO India, 80G tax benefit, volunteer opportunities Nashik, elderly care, tribal women empowerment" />
     <meta name="author" content="Prem Foundation" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="google-site-verification" content="MBPuT6baEiyChYqf5ypeZawWRIyjcof6YD1o-F9ldD4" />
+    <meta name="msvalidate.01" content="CD8A65592875D73F62B8CB58734250E3" />
+    <link rel="canonical" href="https://premfoundation.co.in/" />
+
+    <!-- Favicon & PWA -->
+    <link rel="icon" type="image/png" href="/images/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+    <link rel="shortcut icon" href="/images/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Prem Foundation" />
+    <link rel="manifest" href="/images/site.webmanifest" />
+    <meta name="theme-color" content="#faf8f4" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://premfoundation.co.in/" />
+    <meta property="og:title" content="Prem Foundation Nashik | Empowering Communities Since 2012" />
+    <meta property="og:description" content="Prem Foundation is a Nashik-based NGO transforming lives through compassion, community service, tribal women empowerment, and elderly care at Premangan Old Age Home since 2012." />
+    <meta property="og:image" content="https://premfoundation.co.in/images/hero-bg.jpeg" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content="Prem Foundation" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://premfoundation.co.in/" />
+    <meta name="twitter:title" content="Prem Foundation Nashik | Empowering Communities Since 2012" />
+    <meta name="twitter:description" content="Prem Foundation is a Nashik-based NGO transforming lives through compassion, community service, tribal women empowerment, and elderly care at Premangan Old Age Home since 2012." />
+    <meta name="twitter:image" content="https://premfoundation.co.in/images/hero-bg.jpeg" />
+
+    <!-- Geo Tags -->
     <meta name="geo.region" content="IN-MH" />
     <meta name="geo.placename" content="Nashik" />
-    <meta name="geo.position" content="20.00594;73.79165" />
-    <meta name="ICBM" content="20.00594, 73.79165" />
-    <meta name="revisit-after" content="7 days" />
+    <meta name="geo.position" content="20.012767;73.791526" />
+    <meta name="ICBM" content="20.012767, 73.791526" />
 
-    <!-- Structured Data (Schema.org) -->
+    <!-- Fonts & Styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/theme.css" />
+    <link rel="stylesheet" href="/css/home.css" />
+    <link rel="preload" href="/images/hero-bg.jpeg" as="image" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "NGO",
-            "@id": "https://premfoundation.co.in/#organization",
-            "name": "Prem Foundation",
-            "alternateName": "Participatory Research and Environment Management Organisation",
-            "url": "https://premfoundation.co.in/",
-            "logo": {
-              "@type": "ImageObject",
-              "url": "https://premfoundation.co.in/images/logo.jpg",
-              "width": "500",
-              "height": "500"
-            },
-            "image": "https://premfoundation.co.in/images/hero-bg.jpeg",
-            "description": "Prem Foundation is a Nashik-based NGO transforming lives through compassion, community service, and elderly care since 2012.",
-            "foundingDate": "2012",
-            "founder": {
-              "@type": "Organization",
-              "name": "Prem Foundation Team"
-            },
-            "address": {
-              "@type": "PostalAddress",
-              "streetAddress": "4th Floor, Sitaram Chambers, Peth Naka",
-              "addressLocality": "Panchavati",
-              "addressRegion": "Maharashtra",
-              "postalCode": "422003",
-              "addressCountry": "IN"
-            },
-            "contactPoint": {
-              "@type": "ContactPoint",
-              "telephone": "+91-9970559373",
-              "contactType": "Customer Service",
-              "email": "premfoundation2012@gmail.com",
-              "areaServed": "IN",
-              "availableLanguage": ["English", "Hindi", "Marathi"]
-            },
-            "sameAs": [
-              "https://www.facebook.com/premfoundation",
-              "https://www.instagram.com/premfoundation",
-              "https://www.linkedin.com/company/premfoundation"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NGO",
+      "@id": "https://premfoundation.co.in/#organization",
+      "name": "Prem Foundation",
+      "legalName": "PREM Foundation (Participatory Research and Environment Management)",
+      "alternateName": "Participatory Research and Environment Management Organisation",
+      "url": "https://premfoundation.co.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://premfoundation.co.in/images/logo.jpg",
+        "width": 500,
+        "height": 500
+      },
+      "image": "https://premfoundation.co.in/images/hero-bg.jpeg",
+      "description": "Prem Foundation is a Nashik-based NGO registered in 2012, dedicated to elderly care (Premangan Old Age Home), tribal women empowerment, education, healthcare, and environmental conservation across Maharashtra.",
+      "foundingDate": "2012-02-21",
+      "nonprofitStatus": "Nonprofit",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "name": "Public Trust Registration",
+          "value": "F/13525/NASHIK"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "NITI Aayog Darpan ID",
+          "value": "MH/2017/0118695"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "CSR Registration",
+          "value": "CSR00000768"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "80G Registration",
+          "value": "AACTP1680MF20218"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "12A Registration",
+          "value": "AACTP1680ME20210"
+        }
+      ],
+      "founder": {
+        "@type": "Person",
+        "name": "Mr. Raju Keshav Shirsath",
+        "jobTitle": "Founder & President",
+        "description": "Social work leader since 1992 with 34+ years of experience driving community development across Maharashtra.",
+        "sameAs": [
+          "https://www.facebook.com/raju.shirsath.948"
+        ]
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "4th Floor, Sitaram Chambers, Opp. Shweta Gas Agency, Peth Naka, Panchavati",
+        "addressLocality": "Nashik",
+        "addressRegion": "Maharashtra",
+        "postalCode": "422003",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 20.012767,
+        "longitude": 73.791526
+      },
+      "hasMap": "https://maps.app.goo.gl/LbVRpdGHbZte5xZn6",
+      "telephone": "+91-99705-59373",
+      "email": "premfoundation2012@gmail.com",
+      "areaServed": {
+        "@type": "State",
+        "name": "Maharashtra"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+91-99705-59373",
+          "contactType": "customer support",
+          "email": "premfoundation2012@gmail.com",
+          "areaServed": "IN",
+          "availableLanguage": [
+            "English",
+            "Hindi",
+            "Marathi"
+          ],
+          "hoursAvailable": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday"
             ],
-            "keywords": "NGO Nashik, old age home, community service, donate NGO, volunteer opportunities, social work India, elderly care, charity India"
-          },
-          {
-            "@type": "WebSite",
-            "@id": "https://premfoundation.co.in/#website",
-            "url": "https://premfoundation.co.in/",
-            "name": "Prem Foundation",
-            "description": "Prem Foundation - Transforming lives through compassion and community service",
-            "publisher": {
-              "@id": "https://premfoundation.co.in/#organization"
-            },
-            "potentialAction": {
-              "@type": "SearchAction",
-              "target": {
-                "@type": "EntryPoint",
-                "urlTemplate": "https://premfoundation.co.in/search?q={search_term_string}"
-              },
-              "query-input": "required name=search_term_string"
-            },
-            "inLanguage": "en"
-          },
-          {
-            "@type": "WebPage",
-            "@id": "https://premfoundation.co.in/#webpage",
-            "url": "https://premfoundation.co.in/",
-            "name": "Prem Foundation - Empowering Communities",
-            "isPartOf": {
-              "@id": "https://premfoundation.co.in/#website"
-            },
-            "about": {
-              "@id": "https://premfoundation.co.in/#organization"
-            },
-            "datePublished": "2012-01-01T00:00:00+05:30",
-            "dateModified": "2025-01-01T00:00:00+05:30",
-            "description": "Prem Foundation - Transforming lives through compassion and community service since 2012",
-            "breadcrumb": {
-              "@id": "https://premfoundation.co.in/#breadcrumb"
-            },
-            "inLanguage": "en",
-            "potentialAction": [
-              {
-                "@type": "ReadAction",
-                "target": ["https://premfoundation.co.in/"]
-              }
-            ]
-          },
-          {
-            "@type": "BreadcrumbList",
-            "@id": "https://premfoundation.co.in/#breadcrumb",
-            "itemListElement": [
-              {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": "https://premfoundation.co.in/"
-              }
-            ]
-          },
-          {
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "What is Prem Foundation?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Prem Foundation is a Nashik-based NGO established in 2012, dedicated to transforming lives through compassion, community service, and elderly care through various initiatives including Premangan Old Age Home."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How can I donate to Prem Foundation?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "You can donate to Prem Foundation through our website's donation page, via bank transfer, or by visiting our office in Nashik. All donations are eligible for tax exemption under section 80G of the Income Tax Act."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How can I volunteer with Prem Foundation?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "We welcome volunteers! You can apply through our volunteer page on the website, or contact us directly at +91 9970559373 or premfoundation2012@gmail.com to discuss how you can contribute your time and skills."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Where is Prem Foundation located?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Our main office is at 4th Floor, Sitaram Chambers, Peth Naka, Panchavati, Nashik, Maharashtra, India - 422003. Our Premangan Old Age Home is located at Sanit Bunglow, Near Bhujbal Farm Road, Behind Deccan Petrol Pump, Sunderban Colony, Lekha Nagar, Nashik."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What services does Prem Foundation provide?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "We provide elderly care through our Premangan Old Age Home, community development programs, environmental initiatives, and various social welfare services focused on empowering underserved communities."
-                }
-              }
-            ]
-          },
-          {
-            "@type": "LocalBusiness",
-            "@id": "https://premfoundation.co.in/#localbusiness",
-            "name": "Prem Foundation",
-            "description": "Nashik-based NGO providing community services and elderly care",
-            "url": "https://premfoundation.co.in/",
-            "image": "https://premfoundation.co.in/images/logo.jpg",
-            "telephone": "+91-9970559373",
-            "address": {
-              "@type": "PostalAddress",
-              "streetAddress": "4th Floor, Sitaram Chambers, Peth Naka",
-              "addressLocality": "Panchavati, Nashik",
-              "addressRegion": "Maharashtra",
-              "postalCode": "422003",
-              "addressCountry": "IN"
-            },
-            "geo": {
-              "@type": "GeoCoordinates",
-              "latitude": "20.00594",
-              "longitude": "73.79165"
-            },
-            "openingHours": "Mo-Su 09:00-18:00",
-            "priceRange": "Paid Services",
-            "sameAs": [
-              "https://www.facebook.com/premfoundation",
-              "https://www.instagram.com/premfoundation",
-              "https://www.linkedin.com/company/premfoundation"
-            ]
-          },
-          {
-            "@type": "DonateAction",
-            "name": "Donate to Prem Foundation",
-            "description": "Support our mission to empower communities and provide elderly care",
-            "url": "https://premfoundation.co.in/donate.html",
-            "agent": {
-              "@type": "NGO",
-              "name": "Prem Foundation"
-            },
-            "recipient": {
-              "@type": "NGO",
-              "name": "Prem Foundation"
-            },
-            "target": {
-              "@type": "EntryPoint",
-              "urlTemplate": "https://premfoundation.co.in/donate.html",
-              "actionPlatform": [
-                "http://schema.org/DesktopWebPlatform",
-                "http://schema.org/MobileWebPlatform"
-              ]
-            },
-            "object": {
-              "@type": "Offer",
-              "acceptedPaymentMethod": [
-                {
-                  "@type": "PaymentMethod",
-                  "name": "Credit Card"
-                },
-                {
-                  "@type": "PaymentMethod",
-                  "name": "Debit Card"
-                },
-                {
-                  "@type": "PaymentMethod",
-                  "name": "Bank Transfer"
-                },
-                {
-                  "@type": "PaymentMethod",
-                  "name": "UPI"
-                }
-              ]
-            }
+            "opens": "09:00",
+            "closes": "18:00"
           }
+        }
+      ],
+      "department": [
+        {
+          "@type": "LocalBusiness",
+          "@id": "https://premfoundation.co.in/premangan#facility",
+          "name": "Premangan Old Age Home",
+          "telephone": "+91-99705-59373",
+          "email": "premfoundation2012@gmail.com",
+          "hasMap": "https://maps.app.goo.gl/szsKKdUbtcscyevG7",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Sanit Bunglow, Near Bhujbal Farm Road, Behind Deccan Petrol Pump, Sunderban Colony, Lekha Nagar",
+            "addressLocality": "Nashik",
+            "addressRegion": "Maharashtra",
+            "postalCode": "422009",
+            "addressCountry": "IN"
+          }
+        }
+      ],
+      "sameAs": [
+        "https://www.facebook.com/premangannashik",
+        "https://www.instagram.com/premangan_nashik",
+        "https://www.linkedin.com/company/premfoundation",
+        "https://twitter.com/PremanganNashik",
+        "https://maps.app.goo.gl/szsKKdUbtcscyevG7"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://premfoundation.co.in/#website",
+      "url": "https://premfoundation.co.in/",
+      "name": "Prem Foundation Nashik",
+      "description": "Prem Foundation — Empowering communities through compassion, service, and elderly care since 2012.",
+      "publisher": {
+        "@id": "https://premfoundation.co.in/#organization"
+      },
+      "inLanguage": [
+        "en-IN",
+        "hi-IN",
+        "mr-IN"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://premfoundation.co.in/#webpage",
+      "url": "https://premfoundation.co.in/",
+      "name": "Prem Foundation Nashik | Empowering Communities Since 2012",
+      "isPartOf": {
+        "@id": "https://premfoundation.co.in/#website"
+      },
+      "about": {
+        "@id": "https://premfoundation.co.in/#organization"
+      },
+      "datePublished": "2012-02-21T00:00:00+05:30",
+      "dateModified": "2026-12-25T00:00:00+05:30",
+      "description": "Prem Foundation is a Nashik-based NGO transforming lives through compassion, community service, and elderly care since 2012.",
+      "breadcrumb": {
+        "@id": "https://premfoundation.co.in/#breadcrumb"
+      },
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://premfoundation.co.in/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://premfoundation.co.in/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Prem Foundation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Prem Foundation is a Nashik-based NGO established in 2012 (Reg. No. F/13525/NASHIK), dedicated to transforming lives through compassion, community service, women empowerment, environmental conservation, and elderly care through Premangan Old Age Home."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I donate to Prem Foundation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can donate securely online via Razorpay (UPI, cards, net banking) or direct Bank of Baroda transfer / QR code on our Donate page. All donations qualify for 50% tax exemption under Section 80G of the Income Tax Act."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I volunteer with Prem Foundation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Apply through our Volunteer page or call +91 99705 59373. Volunteering is completely free and unpaid, offering hands-on social work experience and a certificate of contribution."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is Prem Foundation located?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Head Office: 4th Floor, Sitaram Chambers, Peth Naka, Panchavati, Nashik, Maharashtra - 422003. Premangan Old Age Home: Sanit Bunglow, Near Bhujbal Farm Road, Behind Deccan Petrol Pump, Sunderban Colony, Lekha Nagar, Nashik - 422009."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "DonateAction",
+      "name": "Donate to Prem Foundation",
+      "description": "Support our mission to empower communities and provide elderly care in Nashik",
+      "url": "https://premfoundation.co.in/donate",
+      "recipient": {
+        "@id": "https://premfoundation.co.in/#organization"
+      },
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://premfoundation.co.in/donate",
+        "actionPlatform": [
+          "http://schema.org/DesktopWebPlatform",
+          "http://schema.org/MobileWebPlatform"
         ]
       }
+    }
+  ]
+}
     </script>
-
-    <!-- Clarity tracking code for https://premfoundation.co.in/ -->
-    <script>
-      (function (c, l, a, r, i, t, y) {
-        c[a] =
-          c[a] ||
-          function () {
-            (c[a].q = c[a].q || []).push(arguments);
-          };
-        t = l.createElement(r);
-        t.async = 1;
-        t.src = "https://www.clarity.ms/tag/" + i + "?ref=bwt";
-        y = l.getElementsByTagName(r)[0];
-        y.parentNode.insertBefore(t, y);
-      })(window, document, "clarity", "script", "t2horkpp64");
-    </script>
-
     <!-- Google Analytics -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-XH1EG1VFN7"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "G-XH1EG1VFN7");
-    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XH1EG1VFN7"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XH1EG1VFN7');</script>
   </head>
-  <body>
+  <body class="has-pf-fab">
     <!-- Google Tag Manager (noscript) -->
-    <noscript
-      ><iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-TH5WJVWJ"
-        height="0"
-        width="0"
-        style="display: none; visibility: hidden"
-      ></iframe
-    ></noscript>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TH5WJVWJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
-
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-      <div class="container">
-        <a class="navbar-brand logo-glow" href="index.html">
-          <img src="images/logo.jpg" alt="Prem Foundation" height="50" />
-          <span class="logo-pulse"></span>
-        </a>
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav ms-auto">
-            <li class="nav-item">
-              <a class="nav-link active" href="index.html">
-                <span class="nav-link-underline">Home</span>
-              </a>
-            </li>
-            <li class="nav-item dropdown">
-              <a
-                class="nav-link dropdown-toggle"
-                href="#"
-                id="aboutDropdown"
-                role="button"
-                data-bs-toggle="dropdown"
-              >
-                <span class="nav-link-underline">About Us</span>
-              </a>
-              <ul class="dropdown-menu">
-                <li>
-                  <a class="dropdown-item" href="about.html">Our Story</a>
-                </li>
-                <li><hr class="dropdown-divider" /></li>
-                <li><a class="dropdown-item" href="team.html">Our Team</a></li>
-              </ul>
-            </li>
-            <li class="nav-item dropdown">
-              <a
-                class="nav-link dropdown-toggle"
-                href="#"
-                id="projectsDropdown"
-                role="button"
-                data-bs-toggle="dropdown"
-              >
-                <span class="nav-link-underline">Projects</span>
-              </a>
-              <ul class="dropdown-menu">
-                <li>
-                  <a class="dropdown-item" href="projects.html"
-                    >All Initiatives</a
-                  >
-                </li>
-                <li><hr class="dropdown-divider" /></li>
-                <li>
-                  <a class="dropdown-item" href="updates.html"
-                    >Recent Updates</a
-                  >
-                </li>
-
-                <li><hr class="dropdown-divider" /></li>
-                <li>
-                  <a class="dropdown-item" href="premangan.html"
-                    >Premangan Old Age Home</a
-                  >
-                </li>
-              </ul>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link donate-btn" href="donate.html">
-                <span class="nav-link-underline">Donate</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="volunteer.html">
-                <span class="nav-link-underline">Volunteer</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="contact.html">
-                <span class="nav-link-underline">Contact</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-
-    <!-- Enhanced Hero Section -->
-    <section class="hero d-flex align-items-center">
-      <div class="container text-center position-relative">
-        <h1 class="hero-title mb-4" data-aos="fade-down" data-aos-delay="200">
-          <span class="welcome-text">Welcome to</span>
-          <span class="foundation-text">Prem Foundation Nashik</span>
-        </h1>
-        <p class="hero-subtitle mb-5" data-aos="fade" data-aos-delay="300">
-          Empowering communities through compassion, service, and sustainable
-          development since 2012
-        </p>
-
-        <div class="hero-buttons" data-aos="fade-up" data-aos-delay="400">
-          <a href="#journey" class="hero-btn hero-btn-primary">
-            <i class="fas fa-heart me-2"></i> Learn More
+    <a href="#main-content" class="pf-skip-link">Skip to content</a>
+    <header>
+      <nav class="pf-navbar" aria-label="Primary navigation">
+        <div class="pf-nav-inner">
+          <a class="pf-brand" href="/">
+            <span class="pf-brand-logo-wrap">
+              <img src="/images/logo.jpg" alt="Prem Foundation Logo" width="44" height="44" />
+            </span>
+            <span class="pf-brand-text">
+              <span class="pf-brand-name" data-i18n="brand.name">Prem Foundation</span>
+              <span class="pf-brand-sub" data-i18n="brand.sub">Nashik • Since 2012</span>
+            </span>
           </a>
-          <a href="donate.html" class="hero-btn hero-btn-secondary">
-            <i class="fas fa-hand-holding-heart me-2"></i> Donate Now
-          </a>
-        </div>
 
-        <div class="hero-stats" data-aos="fade" data-aos-delay="600">
-          <div class="stat-item">
-            <span class="stat-number" data-target="10000">0</span
-            ><span class="stat-plus">+</span>
-            <span class="stat-label">Lives Impacted</span>
+          <div class="pf-nav-menu-wrap" id="pfNavMenuWrap">
+            <ul class="pf-nav-menu">
+              <li class="pf-nav-item">
+                <a class="pf-nav-link active" href="/" data-i18n="nav.home">Home</a>
+              </li>
+              <li class="pf-nav-item pf-dropdown">
+                <button type="button" class="pf-nav-link" aria-haspopup="true">
+                  <span data-i18n="nav.about">About Us</span>
+                  <i class="fas fa-chevron-down pf-nav-chevron"></i>
+                </button>
+                <ul class="pf-dropdown-menu">
+                  <li><a class="pf-dropdown-link" href="/about"><i class="fas fa-book-open"></i><span data-i18n="nav.story">Our Story</span></a></li>
+                  <li><a class="pf-dropdown-link" href="/team"><i class="fas fa-users"></i><span data-i18n="nav.team">Our Team</span></a></li>
+                </ul>
+              </li>
+              <li class="pf-nav-item pf-dropdown">
+                <button type="button" class="pf-nav-link" aria-haspopup="true">
+                  <span data-i18n="nav.projects">Projects</span>
+                  <i class="fas fa-chevron-down pf-nav-chevron"></i>
+                </button>
+                <ul class="pf-dropdown-menu">
+                  <li><a class="pf-dropdown-link" href="/projects"><i class="fas fa-th-large"></i><span data-i18n="nav.initiatives">All Initiatives</span></a></li>
+                  <li><a class="pf-dropdown-link" href="/updates"><i class="fas fa-bolt"></i><span data-i18n="nav.updates">Recent Updates</span></a></li>
+                  <li><a class="pf-dropdown-link" href="/premangan"><i class="fas fa-home"></i><span data-i18n="nav.premangan">Premangan Old Age Home</span></a></li>
+                </ul>
+              </li>
+              <li class="pf-nav-item">
+                <a class="pf-nav-link" href="/volunteer" data-i18n="nav.volunteer">Volunteer</a>
+              </li>
+              <li class="pf-nav-item">
+                <a class="pf-nav-link" href="/contact" data-i18n="nav.contact">Contact</a>
+              </li>
+              <li class="pf-nav-item pf-mobile-donate-item">
+                <a class="pf-nav-donate" href="/donate">
+                  <i class="fas fa-hand-holding-heart"></i>
+                  <span data-i18n="nav.donate">Donate</span>
+                </a>
+              </li>
+            </ul>
           </div>
-          <div class="stat-item">
-            <span class="stat-number" data-target="13">0</span
-            ><span class="stat-plus">+</span>
-            <span class="stat-label">Years of Service</span>
+
+          <div class="pf-nav-controls">
+            <div class="pf-lang-switch" role="group" aria-label="Language switcher">
+              <button type="button" class="pf-lang-btn active" data-lang-btn="en" aria-pressed="true" title="English">EN</button>
+              <button type="button" class="pf-lang-btn" data-lang-btn="hi" aria-pressed="false" title="हिन्दी">हिं</button>
+              <button type="button" class="pf-lang-btn" data-lang-btn="mr" aria-pressed="false" title="मराठी">मरा</button>
+            </div>
+            <button type="button" class="pf-theme-toggle" data-theme-toggle aria-label="Switch theme" title="Toggle theme">
+              <i class="fas fa-moon"></i>
+            </button>
+            <a class="pf-nav-donate pf-nav-donate-desktop" href="/donate">
+              <i class="fas fa-hand-holding-heart"></i>
+              <span data-i18n="nav.donate">Donate</span>
+            </a>
+            <button type="button" class="pf-nav-burger" data-nav-burger aria-label="Toggle menu" aria-expanded="false" aria-controls="pfNavMenuWrap">
+              <i class="fas fa-bars"></i>
+            </button>
           </div>
         </div>
+      </nav>
+    </header>
 
-        <!-- Scroll Down Arrow -->
-        <a href="#impact" class="scroll-down-arrow" aria-label="Scroll down">
-          <i class="fas fa-caret-down"></i>
-        </a>
-      </div>
+    <main id="main-content">
+      <!-- Hero Section -->
+      <section class="pf-home-hero">
+        <div class="pf-ambient-orb" style="width:360px;height:360px;top:-60px;left:-60px;background:rgba(240,192,72,0.38)"></div>
+        <div class="pf-ambient-orb" style="width:420px;height:420px;bottom:-90px;right:-80px;background:rgba(59,130,246,0.35);animation-delay:-5s"></div>
 
-      <!-- Floating elements animation -->
-      <div class="floating-elements">
-        <div class="floating-element"></div>
-        <div class="floating-element"></div>
-        <div class="floating-element"></div>
-      </div>
-    </section>
+        <div class="container text-center pf-home-hero-inner">
+          <div class="pf-hero-eyebrow" data-reveal>
+            <i class="fas fa-award"></i>
+            <span data-i18n="home.eyebrow">Registered NGO • Nashik • Since 2012</span>
+          </div>
 
-    <!-- About Us Section -->
-    <section id="about" class="py-5">
-      <section class="container">
-        <div class="text-center mb-5" data-aos="fade-up">
-          <h2 class="display-5 fw-bold">About Prem Foundation</h2>
-          <p class="lead">Committed to dignity, care, and community service</p>
+          <h1 class="pf-hero-title" data-reveal data-reveal-delay="80">
+            <span data-i18n="home.hero_welcome">Welcome to</span>
+            <span class="pf-gold-grad" data-i18n="home.hero_title">Prem Foundation Nashik</span>
+          </h1>
+
+          <p class="pf-hero-sub" data-reveal data-reveal-delay="140" data-i18n="home.hero_sub">
+            Empowering communities through compassion, service, and sustainable development since 2012.
+          </p>
+
+          <div class="d-flex flex-wrap justify-content-center gap-3" data-reveal data-reveal-delay="200">
+            <a href="/donate" class="pf-btn pf-btn-gold">
+              <i class="fas fa-hand-holding-heart"></i>
+              <span data-i18n="home.btn_donate">Donate Now</span>
+            </a>
+            <a href="#journey" class="pf-btn pf-btn-ghost-light">
+              <i class="fas fa-compass"></i>
+              <span data-i18n="home.btn_explore">Explore Our Journey</span>
+            </a>
+            <a href="https://maps.app.goo.gl/szsKKdUbtcscyevG7" target="_blank" rel="noopener noreferrer" class="pf-google-pill">
+              <i class="fab fa-google" style="color:#4285f4"></i>
+              <span class="pf-google-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+              <span>4.9/5 Premangan</span>
+            </a>
+          </div>
+
+          <div class="pf-hero-stats-grid" data-reveal data-reveal-delay="260">
+            <div class="pf-hero-stat">
+              <div class="pf-hero-stat-num" data-counter data-target="10000" data-counter-suffix="+">10,000+</div>
+              <div class="pf-hero-stat-lbl" data-i18n="home.stat_lives">Lives Impacted</div>
+            </div>
+            <div class="pf-hero-stat">
+              <div class="pf-hero-stat-num" data-counter data-since="2012" data-target="14" data-counter-suffix="+">14+</div>
+              <div class="pf-hero-stat-lbl" data-i18n="home.stat_years">Years of Service</div>
+            </div>
+            <div class="pf-hero-stat">
+              <div class="pf-hero-stat-num" data-counter data-since="1992" data-target="34" data-counter-suffix="+">34+</div>
+              <div class="pf-hero-stat-lbl" data-i18n="home.stat_leadership">Leadership Years</div>
+            </div>
+            <div class="pf-hero-stat">
+              <div class="pf-hero-stat-num" data-counter data-target="10000" data-counter-suffix="+">10,000+</div>
+              <div class="pf-hero-stat-lbl" data-i18n="home.stat_trees">Trees Planted</div>
+            </div>
+          </div>
+
+          <a href="#about" class="pf-scroll-cue" aria-label="Scroll down">
+            <i class="fas fa-chevron-down"></i>
+          </a>
         </div>
+      </section>
 
-        <!-- Mission & Vision Cards -->
-        <div class="row g-4 mb-5">
-          <div class="col-md-6" data-aos="fade-right" data-aos-delay="100">
-            <div class="card-dark h-100 mission-card">
-              <div class="card-body p-4 text-center">
-                <div class="card-icon bg-primary">
-                  <i class="fas fa-bullseye"></i>
-                </div>
-                <h3>Our Mission</h3>
-                <p>
-                  To provide compassionate care and sustainable solutions for
-                  underserved communities through holistic programs that address
-                  physical, emotional, and social needs.
+      <!-- Mission & Vision -->
+      <section id="about" class="pf-section">
+        <div class="container">
+          <div class="text-center mb-5" data-reveal>
+            <span class="pf-eyebrow"><i class="fas fa-heart"></i> <span data-i18n="home.about_eyebrow">Who We Are</span></span>
+            <h2 class="pf-section-title" data-i18n="home.about_title">About Prem Foundation</h2>
+            <p class="pf-section-subtitle" data-i18n="home.about_sub">Committed to dignity, care, and community service</p>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-6" data-reveal="left">
+              <div class="pf-mv-card">
+                <div class="pf-mv-icon mission"><i class="fas fa-bullseye"></i></div>
+                <h3 class="h4 fw-bold mb-3" data-i18n="home.mission_title">Our Mission</h3>
+                <p class="mb-0" style="color:var(--pf-text-secondary)" data-i18n="home.mission_text">
+                  To provide compassionate care and sustainable solutions for underserved communities through holistic programs that address physical, emotional, and social needs.
                 </p>
               </div>
             </div>
-          </div>
-          <div class="col-md-6" data-aos="fade-left" data-aos-delay="100">
-            <div class="card-dark h-100 vision-card">
-              <div class="card-body p-4 text-center">
-                <div class="card-icon bg-success">
-                  <i class="fas fa-eye"></i>
-                </div>
-                <h3>Our Vision</h3>
-                <p>
-                  A society where every individual ages with dignity, and no one
-                  is left behind due to socioeconomic barriers. We envision
-                  empowered communities supporting participatory approaches.
+            <div class="col-md-6" data-reveal="right">
+              <div class="pf-mv-card">
+                <div class="pf-mv-icon vision"><i class="fas fa-eye"></i></div>
+                <h3 class="h4 fw-bold mb-3" data-i18n="home.vision_title">Our Vision</h3>
+                <p class="mb-0" style="color:var(--pf-text-secondary)" data-i18n="home.vision_text">
+                  A society where every individual ages with dignity, and no one is left behind due to socioeconomic barriers. We envision empowered communities supporting participatory approaches.
                 </p>
               </div>
             </div>
           </div>
         </div>
       </section>
-    </section>
 
-    <!-- Updated Journey/Gallery Section -->
-    <section id="journey" class="journey-section py-5 position-relative">
-      <div class="container py-4">
-        <!-- Section Borders -->
-        <div class="section-border-top"></div>
-        <div class="section-border-bottom"></div>
+      <!-- Journey & Interactive Gallery -->
+      <section id="journey" class="pf-section pf-section-alt">
+        <div class="container">
+          <div class="pf-journey-shell" data-reveal="scale">
+            <div class="row g-4 g-lg-5 align-items-center">
+              <div class="col-lg-5">
+                <span class="pf-hero-eyebrow mb-3"><i class="fas fa-seedling"></i> <span data-i18n="home.journey_eyebrow">Our Heritage</span></span>
+                <h2 class="h3 fw-bold text-white mb-2" data-i18n="home.journey_title">Our Journey</h2>
+                <div class="pf-acronym">PREM Foundation</div>
+                <div class="pf-acronym-sub" data-i18n="home.full_form">Participatory Research and Environment Management Organisation</div>
+                <p style="color:#cbd5e1" data-i18n="home.journey_p">
+                  Since 2012, PREM Foundation has pioneered sustainable development through participatory approaches. Our journey reflects a commitment to environmental stewardship and community empowerment, creating lasting impact through research-driven solutions.
+                </p>
 
-        <div class="row align-items-center">
-          <!-- Journey Text -->
-          <div class="col-lg-5 mb-5 mb-lg-0" data-aos="fade-right">
-            <h3 class="h2 fw-bold mb-3 text-white">Our Journey</h3>
-            <div class="acronym-display mb-4">
-              <span class="letter-p">P</span>
-              <span class="letter-r">R</span>
-              <span class="letter-e">E</span>
-              <span class="letter-m">M</span>
-              <span class="foundation-text">Foundation</span>
-              <div class="full-form text-prem-light mt-2">
-                Participatory Research and Environment Management Organisation
-              </div>
-            </div>
-            <p class="lead mb-4 text-light">
-              Since 2012, <strong class="text-prem">PREM Foundation</strong> has
-              pioneered sustainable development through participatory
-              approaches. Our journey reflects a commitment to environmental
-              stewardship and community empowerment, creating lasting impact
-              through research-driven solutions.
-            </p>
+                <div class="pf-journey-badges">
+                  <span class="pf-journey-badge"><i class="fas fa-leaf"></i> <span data-i18n="home.badge_env">Environmental Care</span></span>
+                  <span class="pf-journey-badge"><i class="fas fa-users"></i> <span data-i18n="home.badge_comm">Community Focus</span></span>
+                  <span class="pf-journey-badge"><i class="fas fa-home"></i> <span data-i18n="home.badge_elder">Elderly Care</span></span>
+                </div>
 
-            <!-- Floating Badges (Dynamic Elements) -->
-            <div class="floating-badges mb-4">
-              <div class="badge-item" style="--delay: 0.2s">
-                <i class="fas fa-leaf"></i> Environmental Care
-              </div>
-              <div class="badge-item" style="--delay: 0.4s">
-                <i class="fas fa-users"></i> Community Focus
-              </div>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="d-flex flex-wrap gap-3">
-              <a href="about.html" class="btn btn-outline-light px-4">
-                <i class="fas fa-arrow-right me-2"></i> Our Story
-              </a>
-              <a href="donate.html" class="btn btn-prem px-4">
-                <i class="fas fa-hand-holding-heart me-2"></i> Donate
-              </a>
-              <a href="projects.html" class="btn btn-initiatives px-4">
-                <i class="fas fa-tasks me-2"></i> Initiatives
-              </a>
-              <a href="volunteer.html" class="btn btn-outline-prem px-4">
-                <i class="fas fa-hands-helping me-2"></i> Volunteer
-              </a>
-            </div>
-          </div>
-
-          <!-- Gallery -->
-          <div class="col-lg-7" data-aos="fade-left">
-            <div class="premium-gallery">
-              <!-- Media Type Toggle -->
-              <div
-                class="media-toggle-container mb-3 d-flex justify-content-center"
-              >
-                <div class="btn-group" role="group">
-                  <button
-                    type="button"
-                    class="btn btn-prem active"
-                    id="showPhotos"
-                  >
-                    <i class="fas fa-images me-2"></i> Photos
-                  </button>
-                  <button
-                    type="button"
-                    class="btn btn-outline-prem"
-                    id="showVideos"
-                  >
-                    <i class="fas fa-video me-2"></i> Videos
-                  </button>
+                <div class="d-flex flex-wrap gap-2">
+                  <a href="/about" class="pf-btn pf-btn-ghost-light"><i class="fas fa-arrow-right"></i> <span data-i18n="home.btn_story">Our Story</span></a>
+                  <a href="/donate" class="pf-btn pf-btn-gold"><i class="fas fa-hand-holding-heart"></i> <span data-i18n="nav.donate">Donate</span></a>
+                  <a href="/projects" class="pf-btn pf-btn-ghost-light"><i class="fas fa-tasks"></i> <span data-i18n="home.btn_initiatives">Initiatives</span></a>
+                  <a href="/volunteer" class="pf-btn pf-btn-ghost-light"><i class="fas fa-hands-helping"></i> <span data-i18n="home.btn_volunteer">Volunteer</span></a>
                 </div>
               </div>
 
-              <!-- Main Slideshow -->
-              <div class="main-slider">
-                <!-- Slides will be loaded dynamically via JavaScript -->
-              </div>
-
-              <!-- Navigation Arrows -->
-              <div class="slider-nav">
-                <button class="prev-btn">
-                  <i class="fas fa-chevron-left"></i>
-                </button>
-                <button class="next-btn">
-                  <i class="fas fa-chevron-right"></i>
-                </button>
-              </div>
-
-              <!-- Thumbnail Strip and View All Button -->
-              <div class="d-flex align-items-center">
-                <div class="thumbnail-strip flex-grow-1">
-                  <!-- Thumbnails will be loaded dynamically via JavaScript -->
+              <div class="col-lg-7">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                  <div class="d-flex gap-2">
+                    <button type="button" class="pf-btn pf-btn-gold" id="showPhotos" style="padding:8px 18px;min-height:40px;font-size:0.88rem">
+                      <i class="fas fa-images"></i> <span data-i18n="home.photos">Photos</span>
+                    </button>
+                    <button type="button" class="pf-btn pf-btn-ghost-light" id="showVideos" style="padding:8px 18px;min-height:40px;font-size:0.88rem">
+                      <i class="fas fa-video"></i> <span data-i18n="home.videos">Videos</span>
+                    </button>
+                  </div>
+                  <button type="button" class="pf-btn pf-btn-ghost-light" id="viewAllMedia" style="padding:8px 16px;min-height:40px;font-size:0.86rem">
+                    <i class="fas fa-expand"></i> <span data-i18n="common.view_all">View All</span>
+                  </button>
                 </div>
-                <button
-                  class="btn btn-prem ms-3"
-                  id="viewAllMedia"
-                  style="white-space: nowrap"
-                >
-                  <i class="fas fa-expand me-2"></i> View All
-                </button>
+
+                <div class="pf-gallery-box">
+                  <div class="pf-gallery-stage" id="homeGalleryStage"></div>
+                  <button type="button" class="pf-slider-arrow prev" id="homeGalleryPrev" aria-label="Previous media"><i class="fas fa-chevron-left"></i></button>
+                  <button type="button" class="pf-slider-arrow next" id="homeGalleryNext" aria-label="Next media"><i class="fas fa-chevron-right"></i></button>
+                  <div class="pf-thumb-bar">
+                    <div class="pf-thumb-strip" id="homeThumbStrip"></div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- Floating Particles for Dynamic Effect -->
-      <div class="particles">
-        <!-- Particles will be added via JS -->
-      </div>
-
-      <!-- Gold Accent Elements -->
-      <div class="gold-accent-1"></div>
-      <div class="gold-accent-2"></div>
-    </section>
-
-    <!-- Full Screen Gallery Modal -->
-    <div class="gallery-modal">
-      <div class="modal-content">
-        <span class="close-modal">&times;</span>
-        <div class="modal-slides">
-          <!-- Slides will be injected here via JS -->
+      <!-- Premangan 4.9/5 Google Rating Spotlight -->
+      <section class="pf-section">
+        <div class="container">
+          <div class="pf-rating-banner" data-reveal>
+            <div class="row g-4 align-items-center position-relative" style="z-index:1">
+              <div class="col-lg-3 text-center">
+                <div class="pf-big-rating">4.9<span style="font-size:1.5rem;color:var(--pf-text-muted)">/5</span></div>
+                <div class="pf-google-stars fs-5 my-2 justify-content-center">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <div class="small fw-bold" style="color:var(--pf-text-muted)">
+                  <i class="fab fa-google me-1" style="color:#4285f4"></i>
+                  <span data-i18n="common.google_rating">4.9/5 Stars on Google</span>
+                </div>
+              </div>
+              <div class="col-lg-6 text-center text-lg-start">
+                <span class="pf-eyebrow mb-2"><i class="fas fa-home"></i> <span data-i18n="home.rating_eyebrow">Trusted by Families</span></span>
+                <h2 class="h3 fw-bold mb-2" data-i18n="home.rating_title">Premangan Old Age Home — Rated 4.9/5 on Google</h2>
+                <p class="mb-0" style="color:var(--pf-text-secondary)" data-i18n="home.rating_sub">
+                  A warm, secure, and dignified home for senior citizens in Nashik — loved and recommended by residents and their families.
+                </p>
+              </div>
+              <div class="col-lg-3 d-flex flex-column gap-2">
+                <a href="https://maps.app.goo.gl/szsKKdUbtcscyevG7" target="_blank" rel="noopener noreferrer" class="pf-btn pf-btn-primary w-100">
+                  <i class="fab fa-google"></i> <span data-i18n="common.view_google">View on Google</span>
+                </a>
+                <a href="/premangan" class="pf-btn pf-btn-outline w-100">
+                  <span data-i18n="home.rating_btn_page">Explore Premangan</span> <i class="fas fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="modal-caption"></div>
-      </div>
-    </div>
+      </section>
+
+      <!-- Impact & Achievements -->
+      <section id="impact" class="pf-section pf-section-alt">
+        <div class="container">
+          <div class="text-center mb-5" data-reveal>
+            <span class="pf-eyebrow"><i class="fas fa-chart-line"></i> <span data-i18n="home.impact_eyebrow">Our Impact</span></span>
+            <h2 class="pf-section-title" data-i18n="home.impact_title">Our Impact &amp; Achievements</h2>
+            <p class="pf-section-subtitle" data-i18n="home.impact_sub">~ Another World Is Possible</p>
+          </div>
+
+          <div class="row g-4 mb-4">
+            <div class="col-lg-6" data-reveal="left">
+              <div class="pf-prog-card">
+                <div class="pf-prog-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                <h3 class="h4 fw-bold" data-i18n="home.prog1_title">Women Livelihood Empowerment</h3>
+                <p style="color:var(--pf-text-muted)" data-i18n="home.prog1_desc">Comprehensive program supporting 1,800 tribal women across Nashik and Nandurbar districts with:</p>
+                <ul>
+                  <li><i class="fas fa-check-circle"></i> <span data-i18n="home.prog1_li1">Business upgradation support</span></li>
+                  <li><i class="fas fa-check-circle"></i> <span data-i18n="home.prog1_li2">Organic farming promotion (100+ acres)</span></li>
+                  <li><i class="fas fa-check-circle"></i> <span data-i18n="home.prog1_li3">Skill training and capacity building</span></li>
+                  <li><i class="fas fa-check-circle"></i> <span data-i18n="home.prog1_li4">Establishment of "NARI" women's private limited company</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-lg-6" data-reveal="right">
+              <div class="pf-prog-card">
+                <div class="pf-prog-icon" style="background:var(--pf-emerald-soft);color:var(--pf-emerald)"><i class="fas fa-seedling"></i></div>
+                <h3 class="h4 fw-bold" data-i18n="home.prog2_title">Environmental Conservation</h3>
+                <p style="color:var(--pf-text-muted)" data-i18n="home.prog2_desc">Sustainable initiatives focused on preserving natural resources:</p>
+                <ul>
+                  <li><i class="fas fa-check-circle"></i> <span data-i18n="home.prog2_li1">Watershed development projects</span></li>
+                  <li><i class="fas fa-check-circle"></i> <span data-i18n="home.prog2_li2">10,000+ trees planted for environmental conservation</span></li>
+                  <li><i class="fas fa-check-circle"></i> <span data-i18n="home.prog2_li3">Promotion of climate-resilient agricultural practices</span></li>
+                  <li><i class="fas fa-check-circle"></i> <span data-i18n="home.prog2_li4">Natural resource management training</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Core Programs -->
+          <div class="pf-area-grid-card mb-4" data-reveal>
+            <h3 class="h4 fw-bold text-center mb-4" data-i18n="home.core_title">Core Programs Implemented</h3>
+            <div class="row g-3">
+              <div class="col-md-6 col-lg-4"><div class="pf-mini-item"><h4><i class="fas fa-briefcase me-2" style="color:var(--pf-gold)"></i><span data-i18n="home.core_emp">Employment &amp; Livelihood</span></h4><p data-i18n="home.core_emp_p">Maharashtra Rural Employment Guarantee Scheme (MREGS)</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="pf-mini-item"><h4><i class="fas fa-heartbeat me-2" style="color:var(--pf-gold)"></i><span data-i18n="home.core_health">Healthcare Initiatives</span></h4><p data-i18n="home.core_health_p">Community Health Camps, HIV/AIDS and Tuberculosis Prevention &amp; Counseling</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="pf-mini-item"><h4><i class="fas fa-graduation-cap me-2" style="color:var(--pf-gold)"></i><span data-i18n="home.core_edu">Education Support</span></h4><p data-i18n="home.core_edu_p">Community Libraries and Educational Support Programs</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="pf-mini-item"><h4><i class="fas fa-female me-2" style="color:var(--pf-gold)"></i><span data-i18n="home.core_women">Women Empowerment</span></h4><p data-i18n="home.core_women_p">Programs focused on tribal women &amp; livelihood-based capacity building</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="pf-mini-item"><h4><i class="fas fa-tint me-2" style="color:var(--pf-gold)"></i><span data-i18n="home.core_water">Resource Management</span></h4><p data-i18n="home.core_water_p">Watershed Development and Natural Resource Management</p></div></div>
+              <div class="col-md-6 col-lg-4"><div class="pf-mini-item"><h4><i class="fas fa-leaf me-2" style="color:var(--pf-gold)"></i><span data-i18n="home.core_agri">Sustainable Agriculture</span></h4><p data-i18n="home.core_agri_p">Sustainable Agriculture and Organic Farming Promotion</p></div></div>
+            </div>
+          </div>
+
+          <!-- Additional Support -->
+          <div class="pf-area-grid-card mb-4" data-reveal>
+            <h3 class="h4 fw-bold text-center mb-4" data-i18n="home.add_title">Additional Support Activities &amp; Initiatives</h3>
+            <div class="row g-3">
+              <div class="col-md-6 col-lg-3"><div class="pf-mini-item"><h4><i class="fas fa-tools me-2" style="color:var(--pf-primary)"></i><span data-i18n="home.add_agri">Agricultural Support</span></h4><p data-i18n="home.add_agri_p">Agricultural tools and kitchen garden equipment distribution</p></div></div>
+              <div class="col-md-6 col-lg-3"><div class="pf-mini-item"><h4><i class="fas fa-laptop me-2" style="color:var(--pf-primary)"></i><span data-i18n="home.add_digital">Digital Literacy</span></h4><p data-i18n="home.add_digital_p">Digital literacy programs for tribal women</p></div></div>
+              <div class="col-md-6 col-lg-3"><div class="pf-mini-item"><h4><i class="fas fa-water me-2" style="color:var(--pf-primary)"></i><span data-i18n="home.add_water">Water Conservation</span></h4><p data-i18n="home.add_water_p">Water conservation and watershed development projects</p></div></div>
+              <div class="col-md-6 col-lg-3"><div class="pf-mini-item"><h4><i class="fas fa-store me-2" style="color:var(--pf-primary)"></i><span data-i18n="home.add_market">Market Development</span></h4><p data-i18n="home.add_market_p">Market linkage development for agricultural produce</p></div></div>
+              <div class="col-md-6 col-lg-3"><div class="pf-mini-item"><h4><i class="fas fa-users me-2" style="color:var(--pf-primary)"></i><span data-i18n="home.add_shg">Community Support</span></h4><p data-i18n="home.add_shg_p">Women's self-help group formation and strengthening</p></div></div>
+              <div class="col-md-6 col-lg-3"><div class="pf-mini-item"><h4><i class="fas fa-tree me-2" style="color:var(--pf-primary)"></i><span data-i18n="home.add_env">Environmental Initiatives</span></h4><p data-i18n="home.add_env_p">Environmental conservation and afforestation initiatives</p></div></div>
+              <div class="col-md-6 col-lg-3"><div class="pf-mini-item"><h4><i class="fas fa-house-user me-2" style="color:var(--pf-primary)"></i><span data-i18n="home.add_family">Family Support</span></h4><p data-i18n="home.add_family_p">Regular home visits for family counseling and support</p></div></div>
+              <div class="col-md-6 col-lg-3"><div class="pf-mini-item"><h4><i class="fas fa-shield-virus me-2" style="color:var(--pf-primary)"></i><span data-i18n="home.add_covid">Pandemic Response</span></h4><p data-i18n="home.add_covid_p">COVID-19 family counseling and essential commodities distribution</p></div></div>
+            </div>
+          </div>
+
+          <!-- Operational Areas -->
+          <div class="pf-area-grid-card mb-5" data-reveal>
+            <h3 class="h4 fw-bold text-center mb-4" data-i18n="home.areas_title">Our Operational Areas</h3>
+            <div class="row g-3">
+              <div class="col-md-6"><div class="pf-mini-item"><h4><i class="fas fa-map-marker-alt me-2" style="color:var(--pf-emerald)"></i><span data-i18n="home.area_nandurbar">Nandurbar District</span></h4><p data-i18n="home.area_nandurbar_p">10 Grampanchayats, 63 Padas in Dhadgaon &amp; Akkalkuwa Blocks</p></div></div>
+              <div class="col-md-6"><div class="pf-mini-item"><h4><i class="fas fa-map-marker-alt me-2" style="color:var(--pf-emerald)"></i><span data-i18n="home.area_nashik">Nashik District</span></h4><p data-i18n="home.area_nashik_p">5 tribal villages in Igatpuri Block and operational in Nashik City</p></div></div>
+            </div>
+          </div>
+
+          <!-- CTA Band -->
+          <div class="pf-cta-band" data-reveal="scale">
+            <h2 class="pf-section-title text-white mb-2" data-i18n="home.cta_title">Join Us in Making a Difference</h2>
+            <p class="mb-4 mx-auto" style="color:#e2e8f0;max-width:600px" data-i18n="home.cta_sub">Your small act of kindness brings dignity to elders, education to children, and self-reliance to families.</p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+              <a href="/donate" class="pf-btn pf-btn-gold"><i class="fas fa-donate"></i> <span data-i18n="home.cta_donate">Support Our Cause</span></a>
+              <a href="/volunteer" class="pf-btn pf-btn-ghost-light"><i class="fas fa-hands-helping"></i> <span data-i18n="home.cta_volunteer">Become a Volunteer</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
 
     <!-- View All Media Modal -->
     <div class="modal fade" id="allMediaModal" tabindex="-1" aria-hidden="true">
-      <div class="modal-dialog modal-xl">
-        <div class="modal-content bg-dark">
-          <div class="modal-header border-secondary">
-            <h5 class="modal-title text-gold">All Media</h5>
-            <button
-              type="button"
-              class="btn-close btn-close-white"
-              data-bs-dismiss="modal"
-              aria-label="Close"
-            ></button>
+      <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content" style="background:var(--pf-surface);color:var(--pf-text);border:1px solid var(--pf-border)">
+          <div class="modal-header" style="border-color:var(--pf-border)">
+            <h5 class="modal-title fw-bold" data-i18n="home.journey_title">Our Journey Gallery</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body">
-            <div class="row g-3" id="allMediaGrid">
-              <!-- Media items will be loaded dynamically -->
-            </div>
+            <div class="row g-3" id="allMediaGrid"></div>
+            <div class="text-center" id="loadMoreJourneyWrap"></div>
           </div>
-          <div class="modal-footer border-secondary">
-            <button
-              type="button"
-              class="btn btn-outline-light"
-              data-bs-dismiss="modal"
-            >
-              Close
-            </button>
+          <div class="modal-footer" style="border-color:var(--pf-border)">
+            <button type="button" class="pf-btn pf-btn-outline" data-bs-dismiss="modal" data-i18n="common.close">Close</button>
           </div>
         </div>
       </div>
@@ -765,451 +671,144 @@
     <div class="modal fade" id="mediaLightbox" tabindex="-1" aria-hidden="true">
       <div class="modal-dialog modal-xl modal-dialog-centered">
         <div class="modal-content bg-transparent border-0">
-          <div class="modal-body p-0 position-relative">
-            <!-- Close Button -->
-            <button
-              type="button"
-              class="btn btn-sm btn-outline-light position-absolute top-0 start-0 m-3"
-              data-bs-dismiss="modal"
-              aria-label="Close"
-              title="Close"
-            >
-              <i class="fas fa-times"></i>
-            </button>
-            <!-- Download Button -->
-            <button
-              class="btn btn-sm btn-outline-light position-absolute top-0 end-0 m-3"
-              id="downloadMedia"
-              title="Download"
-            >
-              <i class="fas fa-download"></i>
-            </button>
-            <!-- Fullscreen Button (custom) -->
-            <button
-              class="btn btn-sm btn-outline-light position-absolute top-0 end-0 m-3"
-              id="fullscreenMedia"
-              title="Fullscreen"
-            >
-              <i class="fas fa-expand"></i>
-            </button>
-            <!-- Media Content -->
-            <div class="lightbox-content" id="lightboxContent"></div>
+          <div class="modal-body p-2 position-relative text-center">
+            <button type="button" class="btn btn-sm btn-light position-absolute top-0 start-0 m-3 rounded-circle" style="z-index:5;width:38px;height:38px" data-bs-dismiss="modal" aria-label="Close"><i class="fas fa-times"></i></button>
+            <button type="button" class="btn btn-sm btn-warning position-absolute top-0 end-0 m-3 rounded-circle" style="z-index:5;width:38px;height:38px" id="downloadMedia" aria-label="Download"><i class="fas fa-download"></i></button>
+            <div id="lightboxContent"></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Impact & Achievements Section -->
-    <section id="impact" class="impact-section py-5">
-      <div class="container">
-        <div class="text-center mb-5" data-aos="fade-up">
-          <h2 class="display-5 fw-bold text-white">
-            Our Impact & Achievements
-          </h2>
-          <p class="lead text-light">~ Another World Is Possible</p>
-        </div>
-
-        <!-- Key Programs -->
-        <div class="row g-4 mb-5">
-          <div class="col-lg-6" data-aos="fade-right">
-            <div class="program-card">
-              <div class="program-header">
-                <div class="program-icon">
-                  <i class="fas fa-hand-holding-heart"></i>
-                </div>
-                <h3>Women Livelihood Empowerment</h3>
-              </div>
-              <div class="program-body">
-                <p>
-                  Comprehensive program supporting 1,800 tribal women across
-                  Nashik and Nandurbar districts with:
-                </p>
-                <ul>
-                  <li>Business upgradation support</li>
-                  <li>Organic farming promotion (100+ acres)</li>
-                  <li>Skill training and capacity building</li>
-                  <li>
-                    Establishment of "NARI" women's private limited company
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-6" data-aos="fade-left">
-            <div class="program-card">
-              <div class="program-header">
-                <div class="program-icon">
-                  <i class="fas fa-seedling"></i>
-                </div>
-                <h3>Environmental Conservation</h3>
-              </div>
-              <div class="program-body">
-                <p>
-                  Sustainable initiatives focused on preserving natural
-                  resources:
-                </p>
-                <ul>
-                  <li>Watershed development projects</li>
-                  <li>10,000+ trees planted for environmental conservation</li>
-                  <li>Promotion of climate-resilient agricultural practices</li>
-                  <li>Natural resource management training</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Core Programs Implemented -->
-        <div class="row mb-5" data-aos="fade-up">
-          <div class="col-12">
-            <div class="areas-card">
-              <h3 class="text-center mb-4">Core Programs Implemented</h3>
-              <div class="row">
-                <div class="col-md-6">
-                  <div class="area-item">
-                    <h4>
-                      <i class="fas fa-briefcase me-2"></i>Employment &
-                      Livelihood
-                    </h4>
-                    <p>Maharashtra Rural Employment Guarantee Scheme (MREGS)</p>
-                  </div>
-                  <div class="area-item">
-                    <h4>
-                      <i class="fas fa-heartbeat me-2"></i>Healthcare
-                      Initiatives
-                    </h4>
-                    <p>
-                      Community Health Camps, HIV/AIDS Prevention and
-                      Counseling, Tuberculosis Prevention and Counseling
-                    </p>
-                  </div>
-                  <div class="area-item">
-                    <h4>
-                      <i class="fas fa-graduation-cap me-2"></i>Education
-                      Support
-                    </h4>
-                    <p>Community Libraries and Educational Support Programs</p>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="area-item">
-                    <h4><i class="fas fa-female me-2"></i>Women Empowerment</h4>
-                    <p>
-                      Programs focused on tribal women & livelihood-based
-                      capacity building
-                    </p>
-                  </div>
-                  <div class="area-item">
-                    <h4><i class="fas fa-tint me-2"></i>Resource Management</h4>
-                    <p>Watershed Development and Natural Resource Management</p>
-                  </div>
-                  <div class="area-item">
-                    <h4>
-                      <i class="fas fa-leaf me-2"></i>Sustainable Agriculture
-                    </h4>
-                    <p>Sustainable Agriculture and Organic Farming Promotion</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Additional Support Activities -->
-        <div class="row mb-5" data-aos="fade-up">
-          <div class="col-12">
-            <div class="areas-card">
-              <h3 class="text-center mb-4">
-                Additional Support Activities & Initiatives
-              </h3>
-              <div class="row">
-                <div class="col-md-6">
-                  <div class="area-item">
-                    <h4>
-                      <i class="fas fa-tools me-2"></i>Agricultural Support
-                    </h4>
-                    <p>
-                      Agricultural tools and kitchen garden equipment
-                      distribution
-                    </p>
-                  </div>
-                  <div class="area-item">
-                    <h4><i class="fas fa-laptop me-2"></i>Digital Literacy</h4>
-                    <p>Digital literacy programs for tribal women</p>
-                  </div>
-                  <div class="area-item">
-                    <h4><i class="fas fa-tint me-2"></i>Water Conservation</h4>
-                    <p>Water conservation and watershed development projects</p>
-                  </div>
-                  <div class="area-item">
-                    <h4><i class="fas fa-store me-2"></i>Market Development</h4>
-                    <p>Market linkage development for agricultural produce</p>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="area-item">
-                    <h4><i class="fas fa-users me-2"></i>Community Support</h4>
-                    <p>Women's self-help group formation and strengthening</p>
-                  </div>
-                  <div class="area-item">
-                    <h4>
-                      <i class="fas fa-tree me-2"></i>Environmental Initiatives
-                    </h4>
-                    <p>
-                      Environmental conservation and afforestation initiatives
-                    </p>
-                  </div>
-                  <div class="area-item">
-                    <h4>
-                      <i class="fas fa-house-user me-2"></i>Family Support
-                    </h4>
-                    <p>Regular home visits for family counseling and support</p>
-                  </div>
-                  <div class="area-item">
-                    <h4>
-                      <i class="fas fa-shield-virus me-2"></i>Pandemic Response
-                    </h4>
-                    <p>
-                      COVID-19 family counseling, essential commodities
-                      distribution
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Operational Areas -->
-        <div class="row mb-5" data-aos="fade-up">
-          <div class="col-12">
-            <div class="areas-card">
-              <h3 class="text-center mb-4">Our Operational Areas</h3>
-              <div class="row">
-                <div class="col-md-6">
-                  <div class="area-item">
-                    <h4>
-                      <i class="fas fa-map-marker-alt me-2"></i>Nandurbar
-                      District
-                    </h4>
-                    <p>
-                      10 Grampanchayats, 63 Padas in Dhadgaon & Akkalkuwa Blocks
-                    </p>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="area-item">
-                    <h4>
-                      <i class="fas fa-map-marker-alt me-2"></i>Nashik District
-                    </h4>
-                    <p>
-                      5 tribal villages in Igatpuri Block and operational in
-                      Nashik City
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Call to Action -->
-        <div class="text-center" data-aos="fade-up">
-          <h3 class="mb-4">Join Us in Making a Difference</h3>
-          <div class="d-flex flex-wrap justify-content-center gap-3">
-            <a href="donate.html" class="btn btn-prem btn-lg px-4">
-              <i class="fas fa-donate me-2"></i> Support Our Cause
-            </a>
-            <a href="volunteer.html" class="btn btn-outline-light btn-lg px-4">
-              <i class="fas fa-hands-helping me-2"></i> Become a Volunteer
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <footer class="prem-footer">
       <div class="prem-container">
         <div class="prem-footer-main">
-          <!-- Brand Column -->
           <div class="prem-footer-brand">
             <div class="prem-logo-wrapper">
-              <img
-                src="images/logo.jpg"
-                alt="Prem Foundation"
-                class="prem-logo"
-              />
-              <div class="prem-logo-glow"></div>
+              <img src="/images/logo.jpg" alt="Prem Foundation" class="prem-logo" width="58" height="58" loading="lazy" />
             </div>
-            <p class="prem-tagline">
-              Committed to dignity, care, and community service since 2012.
-            </p>
+            <p class="prem-tagline" data-i18n="footer.tagline">Committed to dignity, care, and community service since 2012.</p>
             <div class="prem-social-proof">
               <div class="prem-trust-badge">
                 <i class="fas fa-certificate"></i>
-                <span>30+ Years Combined Experience</span>
+                <span data-i18n="footer.badge_exp">34+ Years Leadership Experience</span>
+              </div>
+              <div class="prem-trust-badge">
+                <i class="fas fa-calendar-check"></i>
+                <span data-i18n="footer.badge_since">14+ Years of Service (Since 2012)</span>
               </div>
               <div class="prem-trust-badge">
                 <i class="fas fa-heart"></i>
-                <span>10000+ Lives Impacted</span>
+                <span data-i18n="footer.badge_lives">10,000+ Lives Impacted</span>
               </div>
             </div>
+            <div class="prem-social-row">
+              <a href="https://www.facebook.com/premangannashik" target="_blank" rel="noopener noreferrer" class="prem-social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="https://www.instagram.com/premangan_nashik" target="_blank" rel="noopener noreferrer" class="prem-social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="https://www.linkedin.com/company/premfoundation" target="_blank" rel="noopener noreferrer" class="prem-social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="https://twitter.com/PremanganNashik" target="_blank" rel="noopener noreferrer" class="prem-social-icon" aria-label="X / Twitter"><i class="fab fa-twitter"></i></a>
+              <a href="https://maps.app.goo.gl/szsKKdUbtcscyevG7" target="_blank" rel="noopener noreferrer" class="prem-social-icon" aria-label="Google Reviews"><i class="fab fa-google"></i></a>
+            </div>
           </div>
 
-          <!-- Links Column -->
           <div class="prem-footer-links">
             <div class="prem-links-column">
-              <h5 class="prem-links-title">Our Initiatives</h5>
+              <h5 class="prem-links-title" data-i18n="footer.initiatives">Our Initiatives</h5>
               <ul class="prem-links-list">
-                <li>
-                  <a href="premangan.html" class="prem-link"
-                    ><i class="fas fa-home"></i> Premangan Old Age Home</a
-                  >
-                </li>
-                <li>
-                  <a href="projects.html" class="prem-link"
-                    ><i class="fas fa-hands-helping"></i> Community Projects</a
-                  >
-                </li>
-                <li>
-                  <a href="donate.html" class="prem-link"
-                    ><i class="fas fa-donate"></i> Donation Programs</a
-                  >
-                </li>
+                <li><a href="/premangan" class="prem-link"><i class="fas fa-home"></i> <span data-i18n="nav.premangan">Premangan Old Age Home</span></a></li>
+                <li><a href="/projects" class="prem-link"><i class="fas fa-hands-helping"></i> <span data-i18n="nav.initiatives">All Initiatives</span></a></li>
+                <li><a href="/updates" class="prem-link"><i class="fas fa-bolt"></i> <span data-i18n="nav.updates">Recent Updates</span></a></li>
+                <li><a href="/donate" class="prem-link"><i class="fas fa-donate"></i> <span data-i18n="nav.donate">Donate</span></a></li>
               </ul>
             </div>
             <div class="prem-links-column">
-              <h5 class="prem-links-title">Organization</h5>
+              <h5 class="prem-links-title" data-i18n="footer.organization">Organization</h5>
               <ul class="prem-links-list">
-                <li>
-                  <a href="about.html" class="prem-link"
-                    ><i class="fas fa-info-circle"></i> About Us</a
-                  >
-                </li>
-                <li>
-                  <a href="team.html" class="prem-link"
-                    ><i class="fas fa-users"></i> Our Team</a
-                  >
-                </li>
-                <li>
-                  <a href="about.html#report" class="prem-link"
-                    ><i class="fas fa-file-alt"></i> Annual Reports</a
-                  >
-                </li>
+                <li><a href="/about" class="prem-link"><i class="fas fa-info-circle"></i> <span data-i18n="nav.about">About Us</span></a></li>
+                <li><a href="/team" class="prem-link"><i class="fas fa-users"></i> <span data-i18n="nav.team">Our Team</span></a></li>
+                <li><a href="/about#report" class="prem-link"><i class="fas fa-file-alt"></i> <span data-i18n="footer.reports">Annual Reports</span></a></li>
+                <li><a href="/volunteer" class="prem-link"><i class="fas fa-heart"></i> <span data-i18n="nav.volunteer">Volunteer</span></a></li>
               </ul>
             </div>
           </div>
 
-          <!-- Contact Column -->
           <div class="prem-footer-contact">
-            <h5 class="prem-contact-title">Contact Us</h5>
+            <h5 class="prem-contact-title" data-i18n="footer.contact_title">Contact Us</h5>
             <div class="prem-contact-info">
               <div class="prem-contact-item">
                 <i class="fas fa-map-marker-alt"></i>
-                <span
-                  >4th Floor, Sitaram Chambers, Peth Naka, Panchavati, Nashik,
-                  Maharashtra, India - 422003</span
-                >
+                <span>4th Floor, Sitaram Chambers, Peth Naka, Panchavati, Nashik, Maharashtra, India - 422003</span>
               </div>
               <div class="prem-contact-item">
                 <i class="fas fa-phone-alt"></i>
-                <span>+91 9970559373</span>
+                <a href="tel:+919970559373" style="color:inherit;text-decoration:none">+91 99705 59373</a>
               </div>
               <div class="prem-contact-item">
                 <i class="fas fa-envelope"></i>
-                <span>premfoundation2012@gmail.com</span>
+                <a href="mailto:premfoundation2012@gmail.com" style="color:inherit;text-decoration:none;word-break:break-word">premfoundation2012@gmail.com</a>
               </div>
             </div>
             <div class="prem-contact-buttons">
-              <a href="tel:+919970559373" class="prem-call-button">
-                <i class="fas fa-phone"></i> Call Us
-              </a>
-              <a href="https://wa.me/919970559373" class="prem-whatsapp-button">
-                <i class="fab fa-whatsapp"></i> WhatsApp
-              </a>
-              <a
-                href="mailto:premfoundation2012@gmail.com"
-                class="prem-email-button"
-              >
-                <i class="fas fa-envelope"></i> Email
-              </a>
+              <a href="tel:+919970559373" class="prem-call-button"><i class="fas fa-phone"></i> <span data-i18n="footer.call">Call Us</span></a>
+              <a href="https://wa.me/919970559373" target="_blank" rel="noopener noreferrer" class="prem-whatsapp-button"><i class="fab fa-whatsapp"></i> <span data-i18n="footer.whatsapp">WhatsApp</span></a>
+              <a href="mailto:premfoundation2012@gmail.com" class="prem-email-button"><i class="fas fa-envelope"></i> <span data-i18n="footer.email">Email</span></a>
             </div>
           </div>
         </div>
-
-        <!-- Maps Section -->
-        <div class="prem-footer-bottom">
-          <div class="prem-maps-container">
-            <div class="prem-map-wrapper">
-              <h6 class="prem-map-title">Head Office</h6>
-              <p class="prem-map-address">
-                <i class="fas fa-map-marker-alt"></i>
-                4th Floor, Sitaram Chambers, Opp.Shweta Gas Agency, Peth
-                Naka,<br />
-                Panchavati, Nashik, Maharashtra, India - 422003
-              </p>
-              <div class="prem-map-ratio">
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14995.597765001003!2d73.7735054937189!3d20.012734746571013!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bddeba8d8ce1541%3A0x7b7f8306d427c1d9!2sPrem%20Foundation%20Nashik!5e0!3m2!1sen!2sin!4v1754061677229!5m2!1sen!2sin"
-                  width="600"
-                  height="450"
-                  style="border: 0"
-                  allowfullscreen=""
-                  loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade"
-                ></iframe>
-              </div>
-            </div>
-            <div class="prem-map-wrapper">
-              <h6 class="prem-map-title">Premangan Old Age Home</h6>
-              <p class="prem-map-address">
-                <i class="fas fa-map-marker-alt"></i>
-                Sanit Bunglow, Near Bhujbal Farm Road, Behind Deccan Petrol
-                Pump,<br />
-                Sunderban Colony, Lekha Nagar, Nashik, Maharashtra, India -
-                422009
-              </p>
-              <div class="prem-map-ratio">
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3749.744635898167!2d73.77330310981564!3d19.977238781344372!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bddeb8b37cd614d%3A0xbe5f3f6132bfe731!2sPremangan%20Old%20Age%20Home%20-%20Holiday%20Home!5e0!3m2!1sen!2sin!4v1754060954716!5m2!1sen!2sin"
-                  width="600"
-                  height="450"
-                  style="border: 0"
-                  allowfullscreen=""
-                  loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade"
-                ></iframe>
-              </div>
-            </div>
-          </div>
-
-          <!-- Visitor Counter -->
-          <div class="visitor-counter" id="visitorCounter">
-            <div class="counter-label">
-              <i class="fas fa-users"></i> Total Page Visits
-            </div>
-            <div class="counter-value">Loading...</div>
-          </div>
-
-          <div class="prem-copyright">
-            <p>&copy; 2025 Prem Foundation. All Rights Reserved.</p>
-            <p class="prem-credits">
-              Crafted with <i class="fas fa-heart"></i> for humanity
+        <div class="prem-maps-container">
+          <div class="prem-map-wrapper">
+            <h6 class="prem-map-title" data-i18n="footer.office">Head Office</h6>
+            <p class="prem-map-address">
+              <i class="fas fa-map-marker-alt me-1"></i>
+              4th Floor, Sitaram Chambers, Opp. Shweta Gas Agency, Peth Naka, Panchavati, Nashik, Maharashtra - 422003
             </p>
+            <div class="prem-map-ratio">
+              <iframe title="Prem Foundation Head Office Map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14995.597765001003!2d73.7735054937189!3d20.012734746571013!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bddeba8d8ce1541%3A0x7b7f8306d427c1d9!2sPrem%20Foundation%20Nashik!5e0!3m2!1sen!2sin!4v1754061677229!5m2!1sen!2sin" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
           </div>
+          <div class="prem-map-wrapper">
+            <h6 class="prem-map-title" data-i18n="footer.premangan">Premangan Old Age Home</h6>
+            <p class="prem-map-address">
+              <i class="fas fa-map-marker-alt me-1"></i>
+              Sanit Bunglow, Near Bhujbal Farm Road, Behind Deccan Petrol Pump, Sunderban Colony, Lekha Nagar, Nashik - 422009
+            </p>
+            <div class="prem-map-ratio">
+              <iframe title="Premangan Old Age Home Map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3749.744635898167!2d73.77330310981564!3d19.977238781344372!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bddeb8b37cd614d%3A0xbe5f3f6132bfe731!2sPremangan%20Old%20Age%20Home%20-%20Holiday%20Home!5e0!3m2!1sen!2sin!4v1754060954716!5m2!1sen!2sin" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+        </div>
+        <div class="text-center">
+          <div class="visitor-counter" id="visitorCounter">
+            <span class="counter-label"><i class="fas fa-users me-1"></i> <span data-i18n="footer.visits">Total Page Visits</span></span>
+            <span class="counter-value">10,000+</span>
+          </div>
+        </div>
+
+        <div class="prem-legal-links">
+          <a href="/legal#terms" data-i18n="footer.terms">Terms and Conditions</a>
+          <a href="/legal#privacy" data-i18n="footer.privacy">Privacy Policy</a>
+          <a href="/legal#refunds" data-i18n="footer.refunds">Cancellation and Refund</a>
+          <a href="/legal#shipping" data-i18n="footer.shipping">Shipping and Exchange</a>
+        </div>
+
+        <div class="prem-copyright">
+          <p data-i18n="footer.rights">&copy; <span data-current-year>2026</span> Prem Foundation. All Rights Reserved.</p>
+          <p class="prem-credits"><span data-i18n="footer.credits">Crafted with</span> <i class="fas fa-heart"></i></p>
         </div>
       </div>
     </footer>
+    <div class="pf-fab-stack" aria-label="Quick actions">
+      <a href="/donate" class="pf-fab pf-fab-donate" aria-label="Donate Now" title="Donate Now"><i class="fas fa-hand-holding-heart"></i></a>
+      <a href="https://wa.me/919970559373" target="_blank" rel="noopener noreferrer" class="pf-fab pf-fab-whatsapp" aria-label="Chat on WhatsApp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      <a href="tel:+919970559373" class="pf-fab pf-fab-call" aria-label="Call Prem Foundation" title="Call +91 99705 59373"><i class="fas fa-phone-alt"></i></a>
+    </div>
 
-    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- AOS Animation JS -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
-    <!-- Custom JS -->
-    <script src="js/main.js"></script>
-    <script src="js/index.js"></script>
+    <script src="/js/core.js"></script>
+    <script src="/js/i18n.js"></script>
+    <script src="/js/i18n-pages.js"></script>
+    <script src="/js/index.js"></script>
   </body>
 </html>

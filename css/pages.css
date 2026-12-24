@@ -1,0 +1,623 @@
+/* ==========================================================================
+   PREM FOUNDATION — SHARED SUB-PAGE STYLES (LIGHT & DARK)
+   Used by About, Projects, Volunteer, Contact, Team, Updates, Legal, Receipt.
+   ========================================================================== */
+
+/* Sub-page Hero Banner */
+.pf-page-hero {
+  position: relative;
+  padding: calc(var(--pf-nav-height) + clamp(42px, 6vw, 76px)) 0 clamp(44px, 6vw, 72px);
+  background:
+    radial-gradient(ellipse 75% 60% at 15% 15%, rgba(240, 192, 72, 0.22), transparent 60%),
+    radial-gradient(ellipse 70% 55% at 85% 85%, rgba(59, 130, 246, 0.26), transparent 60%),
+    linear-gradient(145deg, #0b1636 0%, #102454 55%, #09142c 100%);
+  color: #f8fafc;
+  overflow: hidden;
+}
+
+.pf-page-hero h1 {
+  font-family: var(--pf-font-serif);
+  font-size: clamp(2.1rem, 4.8vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.pf-page-hero p.lead {
+  color: #cbd5e1;
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  max-width: 680px;
+}
+
+/* Metric Pills Strip */
+.pf-metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+}
+
+.pf-metric-box {
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: 18px;
+  padding: 20px 16px;
+  text-align: center;
+  box-shadow: var(--pf-shadow-sm);
+}
+
+.pf-metric-box strong {
+  display: block;
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  font-weight: 800;
+  color: var(--pf-gold);
+  line-height: 1.1;
+}
+
+.pf-metric-box span {
+  font-size: 0.82rem;
+  color: var(--pf-text-muted);
+  font-weight: 600;
+}
+
+/* ---------------- ABOUT: Timeline & Press & Resource Library ---------------- */
+.pf-timeline {
+  position: relative;
+  max-width: 920px;
+  margin: 0 auto;
+  padding-left: 28px;
+}
+
+.pf-timeline::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, var(--pf-gold), var(--pf-primary-bright), var(--pf-emerald));
+}
+
+.pf-tl-item {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.pf-tl-dot {
+  position: absolute;
+  left: -25px;
+  top: 18px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--pf-gold);
+  border: 3px solid var(--pf-bg);
+  box-shadow: 0 0 0 3px var(--pf-gold-soft);
+}
+
+.pf-tl-card {
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: 18px;
+  padding: 20px 24px;
+  box-shadow: var(--pf-shadow-sm);
+  transition: transform 0.25s var(--pf-ease), border-color 0.25s;
+}
+
+.pf-tl-card:hover {
+  transform: translateX(4px);
+  border-color: var(--pf-gold);
+}
+
+.pf-tl-year {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--pf-gold-soft);
+  color: var(--pf-gold);
+  font-weight: 800;
+  font-size: 0.82rem;
+  margin-bottom: 8px;
+}
+
+/* Press Slides & Grid */
+.press-slide-card {
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--pf-border);
+  background: var(--pf-surface-2);
+  cursor: pointer;
+}
+
+.press-slide-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s var(--pf-ease);
+}
+
+.press-slide-card:hover img {
+  transform: scale(1.06);
+}
+
+.press-grid-modern {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+/* Resource & Report Cards */
+.pf-doc-card {
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: 20px;
+  padding: 22px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--pf-shadow-sm);
+  transition: transform 0.28s var(--pf-ease), border-color 0.28s, box-shadow 0.28s;
+}
+
+.pf-doc-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--pf-gold);
+  box-shadow: var(--pf-shadow-md);
+}
+
+.pf-doc-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.pf-doc-icon.pdf { background: rgba(220, 38, 38, 0.12); color: #dc2626; }
+.pf-doc-icon.pptx { background: rgba(234, 88, 12, 0.12); color: #ea580c; }
+.pf-doc-icon.docx { background: rgba(37, 99, 235, 0.12); color: #2563eb; }
+
+[data-theme="dark"] .pf-doc-icon.pdf { color: #f87171; }
+[data-theme="dark"] .pf-doc-icon.pptx { color: #fb923c; }
+[data-theme="dark"] .pf-doc-icon.docx { color: #60a5fa; }
+
+.pf-doc-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--pf-surface-2);
+  border: 1px solid var(--pf-border);
+  color: var(--pf-text-muted);
+}
+
+.pf-doc-badge.latest {
+  background: var(--pf-gold-soft);
+  border-color: rgba(200, 150, 30, 0.35);
+  color: var(--pf-gold);
+}
+
+/* Filter Pill Row */
+.pf-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.pf-filter-pill {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--pf-border);
+  background: var(--pf-surface);
+  color: var(--pf-text-secondary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s var(--pf-ease);
+  font-family: var(--pf-font-sans);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pf-filter-pill:hover {
+  border-color: var(--pf-gold);
+  color: var(--pf-text);
+}
+
+.pf-filter-pill.active {
+  background: var(--pf-primary);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .pf-filter-pill.active {
+  background: var(--pf-gold);
+  color: #0f172a;
+}
+
+.pf-filter-count {
+  font-size: 0.72rem;
+  opacity: 0.82;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.18);
+}
+
+/* ---------------- PROJECTS: Pillars & Mobile-First Cards ---------------- */
+.pf-pillar-card {
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: 22px;
+  padding: 26px;
+  height: 100%;
+  box-shadow: var(--pf-shadow-sm);
+  transition: transform 0.3s var(--pf-ease), border-color 0.3s, box-shadow 0.3s;
+}
+
+.pf-pillar-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--pf-gold);
+  box-shadow: var(--pf-shadow-md);
+}
+
+.pf-pillar-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+  background: var(--pf-primary-soft);
+  color: var(--pf-primary);
+}
+
+.pf-project-card {
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: 20px;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--pf-shadow-sm);
+  transition: transform 0.3s var(--pf-ease), border-color 0.3s, box-shadow 0.3s;
+}
+
+.pf-project-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--pf-gold);
+  box-shadow: var(--pf-shadow-md);
+}
+
+.pf-project-media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--pf-surface-2);
+  cursor: pointer;
+}
+
+.pf-project-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s var(--pf-ease);
+}
+
+.pf-project-card:hover .pf-project-media img {
+  transform: scale(1.06);
+}
+
+.pf-project-body {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.pf-project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.pf-project-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--pf-gold-soft);
+  color: var(--pf-gold);
+}
+
+/* ---------------- VOLUNTEER: Unpaid Notice & Uploader ---------------- */
+.pf-unpaid-banner {
+  background: linear-gradient(135deg, var(--pf-gold-soft), var(--pf-primary-soft));
+  border: 1.5px solid var(--pf-gold);
+  border-radius: 22px;
+  padding: 22px clamp(18px, 3vw, 30px);
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.pf-unpaid-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--pf-gold);
+  color: #0f172a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.pf-upload-drop {
+  border: 2px dashed var(--pf-border-strong);
+  border-radius: 16px;
+  padding: 28px 18px;
+  text-align: center;
+  cursor: pointer;
+  background: var(--pf-surface-2);
+  transition: border-color 0.2s, background-color 0.2s;
+  display: block;
+}
+
+.pf-upload-drop:hover,
+.pf-upload-drop.dragover {
+  border-color: var(--pf-gold);
+  background: var(--pf-gold-soft);
+}
+
+.file-upload-preview-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--pf-surface-2);
+  border: 1px solid var(--pf-border);
+  margin-top: 8px;
+}
+
+/* ---------------- CONTACT: Director & Locations & Developer ---------------- */
+.pf-director-card {
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: var(--pf-shadow-lg);
+}
+
+.pf-director-photo-wrap {
+  position: relative;
+  height: 100%;
+  min-height: 320px;
+}
+
+.pf-director-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.pf-director-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 26px 20px 16px;
+  background: linear-gradient(to top, rgba(6, 11, 24, 0.9), transparent);
+  color: #ffd66b;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.pf-contact-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: var(--pf-surface-2);
+  border: 1px solid var(--pf-border);
+  color: var(--pf-text) !important;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.pf-contact-badge:hover {
+  border-color: var(--pf-gold);
+  background: var(--pf-gold-soft);
+  color: var(--pf-gold) !important;
+  transform: translateY(-2px);
+}
+
+.pf-location-card {
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: 22px;
+  padding: 28px 22px;
+  text-align: center;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--pf-shadow-sm);
+  transition: transform 0.3s var(--pf-ease), border-color 0.3s;
+}
+
+.pf-location-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--pf-gold);
+}
+
+.pf-dev-card {
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: 24px;
+  padding: 34px 28px;
+  text-align: center;
+  box-shadow: var(--pf-shadow-md);
+}
+
+.pf-dev-img {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--pf-gold);
+  margin: 0 auto 16px;
+  display: block;
+}
+
+/* ---------------- TEAM: Cards & Tabs ---------------- */
+.pf-team-card {
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: 22px;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--pf-shadow-sm);
+  transition: transform 0.3s var(--pf-ease), border-color 0.3s, box-shadow 0.3s;
+}
+
+.pf-team-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--pf-gold);
+  box-shadow: var(--pf-shadow-md);
+}
+
+.pf-team-img-wrap {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--pf-surface-2);
+}
+
+.pf-team-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.pf-team-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.pf-team-role {
+  color: var(--pf-gold);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+/* ---------------- LEGAL ---------------- */
+.pf-legal-card {
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: 22px;
+  padding: clamp(22px, 3vw, 34px);
+  margin-bottom: 22px;
+  box-shadow: var(--pf-shadow-sm);
+}
+
+.pf-legal-card h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--pf-text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.pf-legal-card h2 i {
+  color: var(--pf-gold);
+}
+
+.pf-legal-card li {
+  color: var(--pf-text-secondary);
+  margin-bottom: 8px;
+}
+
+/* Form Card Header */
+.pf-form-card {
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: var(--pf-shadow-lg);
+}
+
+.pf-form-card-head {
+  background: linear-gradient(135deg, #102454 0%, #1e3a8a 60%, #0f766e 100%);
+  color: #ffffff;
+  padding: 26px clamp(20px, 3.5vw, 36px);
+}
+
+/* ---------------- THANK YOU / INVOICE ---------------- */
+.pf-invoice-shell {
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: var(--pf-shadow-lg);
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.pf-invoice-head {
+  background: linear-gradient(135deg, #0f766e 0%, #059669 100%);
+  color: #ffffff;
+  padding: 36px 24px;
+  text-align: center;
+}
+
+.pf-invoice-detail {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--pf-border);
+  flex-wrap: wrap;
+}
+
+.pf-invoice-preview {
+  background: var(--pf-surface-2);
+  border: 1px solid var(--pf-border);
+  border-radius: 18px;
+  padding: clamp(18px, 3vw, 28px);
+  margin: 24px 0;
+  text-align: left;
+}

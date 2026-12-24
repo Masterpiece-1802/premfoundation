@@ -1,10 +1,4 @@
-/projects.html /projects/ 301
-/premangan.html /premangan/ 301
-/volunteer.html /volunteer/ 301
-/team.html /team/ 301
-/about.html /about/ 301
-/updates.html /updates/ 301
-/donate.html /donate/ 301
-/contact.html /contact/ 301
-/legal.html /legal/ 301
+# Cloudflare Pages natively serves flat .html files at extensionless URLs
+# (e.g. /about -> 200 OK) and automatically 308-redirects /about.html and /about/ to /about.
+# Removing the old .html -> /page/ rules eliminates the 2-hop canonical redirect chain!
 /index.html / 301

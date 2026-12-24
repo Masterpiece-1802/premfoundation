@@ -1,1381 +1,1004 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
-    <!-- Character Encoding -->
     <meta charset="UTF-8" />
-
-    <!-- Viewport for Responsive Design -->
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes"
-    />
-
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes" />
+    <script>(function(){try{var t=localStorage.getItem('pf-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-bs-theme',t);var l=localStorage.getItem('pf-lang');if(l==='en'||l==='hi'||l==='mr'){document.documentElement.setAttribute('lang',l);}}catch(e){}})();</script>
     <!-- Google Tag Manager -->
-    <script>
-      (function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s),
-          dl = l != "dataLayer" ? "&l=" + l : "";
-        j.async = true;
-        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
-        f.parentNode.insertBefore(j, f);
-      })(window, document, "script", "dataLayer", "GTM-TH5WJVWJ");
-    </script>
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TH5WJVWJ');</script>
     <!-- End Google Tag Manager -->
-
-    <!-- Primary Meta Tags -->
-    <title>
-      Prem Foundation Projects | Community Initiatives & Social Programs
-    </title>
-    <meta
-      name="title"
-      content="Prem Foundation Projects | Community Initiatives & Social Programs"
-    />
-    <meta
-      name="description"
-      content="Explore Prem Foundation's diverse social initiatives including elderly care, education programs, healthcare services, women empowerment, and environmental conservation projects."
-    />
-    <meta
-      name="keywords"
-      content="Prem Foundation projects, NGO initiatives, community programs, social work India, elderly care, education programs, healthcare services, women empowerment, environmental conservation, skill development"
-    />
-
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://premfoundation.co.in/projects/" />
-
-    <!-- Favicon & App Icons -->
-    <link rel="icon" href="images/logo.jpg" type="image/jpg" />
-    <link rel="apple-touch-icon" href="images/logo.jpg" />
-    <meta name="msapplication-TileColor" content="#1e40af" />
-    <meta name="theme-color" content="#1e40af" />
-    <link rel="icon" type="image/png" href="/images/favicon-96x96.png" sizes="96x96" />
-<link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
-<link rel="shortcut icon" href="/images/favicon.ico" />
-<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
-<meta name="apple-mobile-web-app-title" content="MyWebSite" />
-<link rel="manifest" href="/images/site.webmanifest" />
-
-
-    <!-- Preload Critical Resources -->
-    <link
-      rel="preload"
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-      as="style"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <link
-      rel="preload"
-      href="css/style.css"
-      as="style"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <link
-      rel="preload"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-      as="style"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <link
-      rel="preload"
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
-      as="style"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <link rel="preload" href="images/projects/premangan.jpeg" as="image" />
-
-    <!-- DNS Prefetch -->
-    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
-    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com/ajax/libs" />
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-
-    <!-- Bootstrap CSS -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-
-    <!-- Font Awesome -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-
-    <!-- Google Fonts -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/style.css" />
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta
-      property="og:url"
-      content="https://premfoundation.co.in/projects.html"
-    />
-    <meta
-      property="og:title"
-      content="Prem Foundation Projects | Community Initiatives & Social Programs"
-    />
-    <meta
-      property="og:description"
-      content="Explore Prem Foundation's diverse social initiatives including elderly care, education programs, healthcare services, women empowerment, and environmental conservation projects."
-    />
-    <meta
-      property="og:image"
-      content="https://premfoundation.co.in/images/projects/premangan.jpeg"
-    />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:locale" content="en_IN" />
-    <meta property="og:site_name" content="Prem Foundation" />
-
-    <!-- Twitter Card -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta
-      property="twitter:url"
-      content="https://premfoundation.co.in/projects.html"
-    />
-    <meta
-      property="twitter:title"
-      content="Prem Foundation Projects | Community Initiatives & Social Programs"
-    />
-    <meta
-      property="twitter:description"
-      content="Explore Prem Foundation's diverse social initiatives including elderly care, education programs, healthcare services, women empowerment, and environmental conservation projects."
-    />
-    <meta
-      property="twitter:image"
-      content="https://premfoundation.co.in/images/projects/premangan.jpeg"
-    />
-
-    <!-- Additional Meta Tags -->
+    <title>Prem Foundation Projects & Initiatives | Community Programs in Maharashtra</title>
+    <meta name="title" content="Prem Foundation Projects & Initiatives | Community Programs in Maharashtra" />
+    <meta name="description" content="Explore Prem Foundation's 6 structured focus pillars and 32+ documented community initiatives across elderly care, women empowerment, education, healthcare, skills, and environment." />
+    <meta name="keywords" content="Prem Foundation projects, NGO initiatives Nashik, women empowerment Maharashtra, bamboo training, watershed Panlot, Premangan, rural education" />
     <meta name="author" content="Prem Foundation" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://premfoundation.co.in/projects" />
+
+    <!-- Favicon & PWA -->
+    <link rel="icon" type="image/png" href="/images/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+    <link rel="shortcut icon" href="/images/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Prem Foundation" />
+    <link rel="manifest" href="/images/site.webmanifest" />
+    <meta name="theme-color" content="#faf8f4" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://premfoundation.co.in/projects" />
+    <meta property="og:title" content="Prem Foundation Projects & Initiatives | Community Programs in Maharashtra" />
+    <meta property="og:description" content="Explore Prem Foundation's 6 structured focus pillars and 32+ documented community initiatives across elderly care, women empowerment, education, healthcare, skills, and environment." />
+    <meta property="og:image" content="https://premfoundation.co.in/images/projects/premangan.jpeg" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content="Prem Foundation" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://premfoundation.co.in/projects" />
+    <meta name="twitter:title" content="Prem Foundation Projects & Initiatives | Community Programs in Maharashtra" />
+    <meta name="twitter:description" content="Explore Prem Foundation's 6 structured focus pillars and 32+ documented community initiatives across elderly care, women empowerment, education, healthcare, skills, and environment." />
+    <meta name="twitter:image" content="https://premfoundation.co.in/images/projects/premangan.jpeg" />
+
+    <!-- Geo Tags -->
     <meta name="geo.region" content="IN-MH" />
     <meta name="geo.placename" content="Nashik" />
-    <meta name="geo.position" content="20.00594;73.79165" />
-    <meta name="ICBM" content="20.00594, 73.79165" />
-    <meta name="revisit-after" content="7 days" />
+    <meta name="geo.position" content="20.012767;73.791526" />
+    <meta name="ICBM" content="20.012767, 73.791526" />
 
-    <!-- Structured Data (Schema.org) -->
+    <!-- Fonts & Styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/theme.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
+    
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "NGO",
-            "@id": "https://premfoundation.co.in/#organization",
-            "name": "Prem Foundation",
-            "alternateName": "Participatory Research and Environment Management Organisation",
-            "url": "https://premfoundation.co.in/",
-            "logo": {
-              "@type": "ImageObject",
-              "url": "https://premfoundation.co.in/images/logo.jpg",
-              "width": "500",
-              "height": "500"
-            },
-            "image": "https://premfoundation.co.in/images/projects/premangan.jpeg",
-            "description": "Prem Foundation is a Nashik-based NGO transforming lives through compassion, community service, and elderly care since 2012.",
-            "foundingDate": "2012",
-            "address": {
-              "@type": "PostalAddress",
-              "streetAddress": "4th Floor, Sitaram Chambers, Peth Naka",
-              "addressLocality": "Panchavati",
-              "addressRegion": "Maharashtra",
-              "postalCode": "422003",
-              "addressCountry": "IN"
-            },
-            "contactPoint": {
-              "@type": "ContactPoint",
-              "telephone": "+91-9970559373",
-              "contactType": "Customer Service",
-              "email": "premfoundation2012@gmail.com",
-              "areaServed": "IN",
-              "availableLanguage": ["English", "Hindi", "Marathi"]
-            },
-            "sameAs": [
-              "https://www.facebook.com/premfoundation",
-              "https://www.instagram.com/premfoundation",
-              "https://www.linkedin.com/company/premfoundation"
-            ]
-          },
-          {
-            "@type": "CollectionPage",
-            "@id": "https://premfoundation.co.in/projects.html#webpage",
-            "url": "https://premfoundation.co.in/projects.html",
-            "name": "Prem Foundation Projects | Community Initiatives & Social Programs",
-            "description": "Explore Prem Foundation's diverse social initiatives including elderly care, education programs, healthcare services, women empowerment, and environmental conservation projects.",
-            "isPartOf": {
-              "@id": "https://premfoundation.co.in/#website"
-            },
-            "about": {
-              "@id": "https://premfoundation.co.in/#organization"
-            },
-            "mainEntity": {
-              "@type": "ItemList",
-              "name": "Prem Foundation Projects",
-              "description": "List of all community initiatives and social programs by Prem Foundation",
-              "numberOfItems": 30,
-              "itemListElement": [
-                {
-                  "@type": "ListItem",
-                  "position": 1,
-                  "item": {
-                    "@type": "SocialEvent",
-                    "name": "Premangan Old Age Home",
-                    "description": "Dignified care centre for seniors",
-                    "url": "https://premfoundation.co.in/premangan.html",
-                    "performer": "Prem Foundation",
-                    "image": "https://premfoundation.co.in/images/projects/premangan.jpeg",
-                    "startDate": "2012-01-01T00:00:00+05:30",
-                    "endDate": "2025-12-31T23:59:59+05:30",
-                    "eventStatus": "https://schema.org/EventScheduled",
-                    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-                    "location": {
-                      "@type": "Place",
-                      "name": "Premangan Old Age Home",
-                      "address": {
-                        "@type": "PostalAddress",
-                        "streetAddress": "Sanit Bunglow, Near Bhujbal Farm Road, Behind Deccan Petrol Pump, Sunderban Colony, Lekha Nagar",
-                        "addressLocality": "Nashik",
-                        "addressRegion": "Maharashtra",
-                        "postalCode": "422009",
-                        "addressCountry": "IN"
-                      }
-                    },
-                    "organizer": {
-                      "@type": "NGO",
-                      "name": "Prem Foundation",
-                      "url": "https://premfoundation.co.in/"
-                    },
-                    "offers": {
-                      "@type": "Offer",
-                      "url": "https://premfoundation.co.in/donate.html",
-                      "price": "0",
-                      "priceCurrency": "INR",
-                      "availability": "https://schema.org/InStock",
-                      "validFrom": "2012-01-01T00:00:00+05:30"
-                    }
-                  }
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 2,
-                  "item": {
-                    "@type": "SocialEvent",
-                    "name": "Rural Education",
-                    "performer": "Prem Foundation",
-                    "description": "School support programs",
-                    "image": "https://premfoundation.co.in/images/projects/education.jpeg",
-                    "startDate": "2012-01-01T00:00:00+05:30",
-                    "endDate": "2025-12-31T23:59:59+05:30",
-                    "eventStatus": "https://schema.org/EventScheduled",
-                    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-                    "location": {
-                      "@type": "Place",
-                      "name": "Rural Areas of Maharashtra",
-                      "address": {
-                        "@type": "PostalAddress",
-                        "addressRegion": "Maharashtra",
-                        "addressCountry": "IN"
-                      }
-                    },
-                    "organizer": {
-                      "@type": "NGO",
-                      "name": "Prem Foundation",
-                      "url": "https://premfoundation.co.in/"
-                    },
-                    "offers": {
-                      "@type": "Offer",
-                      "url": "https://premfoundation.co.in/donate.html",
-                      "price": "0",
-                      "priceCurrency": "INR",
-                      "availability": "https://schema.org/InStock",
-                      "validFrom": "2012-01-01T00:00:00+05:30"
-                    }
-                  }
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 3,
-                  "item": {
-                    "@type": "SocialEvent",
-                    "name": "Medical Camps",
-                    "description": "Regular health checkup programs",
-                    "performer": "Prem Foundation",
-                    "image": "https://premfoundation.co.in/images/projects/healthcare.jpeg",
-                    "startDate": "2012-01-01T00:00:00+05:30",
-                    "endDate": "2025-12-31T23:59:59+05:30",
-                    "eventStatus": "https://schema.org/EventScheduled",
-                    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-                    "location": {
-                      "@type": "Place",
-                      "name": "Rural Areas of Maharashtra",
-                      "address": {
-                        "@type": "PostalAddress",
-                        "addressRegion": "Maharashtra",
-                        "addressCountry": "IN"
-                      }
-                    },
-                    "organizer": {
-                      "@type": "NGO",
-                      "name": "Prem Foundation",
-                      "url": "https://premfoundation.co.in/"
-                    },
-                    "offers": {
-                      "@type": "Offer",
-                      "url": "https://premfoundation.co.in/donate.html",
-                      "price": "0",
-                      "priceCurrency": "INR",
-                      "availability": "https://schema.org/InStock",
-                      "validFrom": "2012-01-01T00:00:00+05:30"
-                    }
-                  }
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 4,
-                  "item": {
-                    "@type": "SocialEvent",
-                    "name": "Environment Management",
-                    "description": "Maintenance of Environment and Natural Resources",
-                    "performer": "Prem Foundation",
-                    "image": "https://premfoundation.co.in/images/projects/d.jpg",
-                    "startDate": "2012-01-01T00:00:00+05:30",
-                    "endDate": "2025-12-31T23:59:59+05:30",
-                    "eventStatus": "https://schema.org/EventScheduled",
-                    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-                    "location": {
-                      "@type": "Place",
-                      "name": "Rural Areas of Maharashtra",
-                      "address": {
-                        "@type": "PostalAddress",
-                        "addressRegion": "Maharashtra",
-                        "addressCountry": "IN"
-                      }
-                    },
-                    "organizer": {
-                      "@type": "NGO",
-                      "name": "Prem Foundation",
-                      "url": "https://premfoundation.co.in/"
-                    },
-                    "offers": {
-                      "@type": "Offer",
-                      "url": "https://premfoundation.co.in/donate.html",
-                      "price": "0",
-                      "priceCurrency": "INR",
-                      "availability": "https://schema.org/InStock",
-                      "validFrom": "2012-01-01T00:00:00+05:30"
-                    }
-                  }
-                },
-                {
-                  "@type": "ListItem",
-                  "position": 5,
-                  "item": {
-                    "@type": "SocialEvent",
-                    "name": "Women Empowerment",
-                    "description": "Empowering women through literacy and skill development",
-                    "performer": "Prem Foundation",
-                    "image": "https://premfoundation.co.in/images/projects/e.jpeg",
-                    "startDate": "2012-01-01T00:00:00+05:30",
-                    "endDate": "2025-12-31T23:59:59+05:30",
-                    "eventStatus": "https://schema.org/EventScheduled",
-                    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-                    "location": {
-                      "@type": "Place",
-                      "name": "Rural Areas of Maharashtra",
-                      "address": {
-                        "@type": "PostalAddress",
-                        "addressRegion": "Maharashtra",
-                        "addressCountry": "IN"
-                      }
-                    },
-                    "organizer": {
-                      "@type": "NGO",
-                      "name": "Prem Foundation",
-                      "url": "https://premfoundation.co.in/"
-                    },
-                    "offers": {
-                      "@type": "Offer",
-                      "url": "https://premfoundation.co.in/donate.html",
-                      "price": "0",
-                      "priceCurrency": "INR",
-                      "availability": "https://schema.org/InStock",
-                      "validFrom": "2012-01-01T00:00:00+05:30"
-                    }
-                  }
-                }
-              ]
-            },
-            "breadcrumb": {
-              "@id": "https://premfoundation.co.in/projects.html#breadcrumb"
-            },
-            "inLanguage": "en",
-            "potentialAction": {
-              "@type": "ReadAction",
-              "target": ["https://premfoundation.co.in/projects.html"]
-            }
-          },
-          {
-            "@type": "BreadcrumbList",
-            "@id": "https://premfoundation.co.in/projects.html#breadcrumb",
-            "itemListElement": [
-              {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": "https://premfoundation.co.in/"
-              },
-              {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Projects",
-                "item": "https://premfoundation.co.in/projects.html"
-              }
-            ]
-          },
-          {
-            "@type": "WebPage",
-            "@id": "https://premfoundation.co.in/projects.html#webpage",
-            "url": "https://premfoundation.co.in/projects.html",
-            "name": "Prem Foundation Projects | Community Initiatives & Social Programs",
-            "isPartOf": {
-              "@id": "https://premfoundation.co.in/#website"
-            },
-            "about": {
-              "@id": "https://premfoundation.co.in/#organization"
-            },
-            "datePublished": "2012-01-01T00:00:00+05:30",
-            "dateModified": "2025-01-01T00:00:00+05:30",
-            "description": "Explore Prem Foundation's diverse social initiatives including elderly care, education programs, healthcare services, women empowerment, and environmental conservation projects.",
-            "breadcrumb": {
-              "@id": "https://premfoundation.co.in/projects.html#breadcrumb"
-            },
-            "inLanguage": "en",
-            "potentialAction": {
-              "@type": "ReadAction",
-              "target": ["https://premfoundation.co.in/projects.html"]
-            }
-          }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NGO",
+      "@id": "https://premfoundation.co.in/#organization",
+      "name": "Prem Foundation",
+      "legalName": "PREM Foundation (Participatory Research and Environment Management)",
+      "alternateName": "Participatory Research and Environment Management Organisation",
+      "url": "https://premfoundation.co.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://premfoundation.co.in/images/logo.jpg",
+        "width": 500,
+        "height": 500
+      },
+      "image": "https://premfoundation.co.in/images/hero-bg.jpeg",
+      "description": "Prem Foundation is a Nashik-based NGO registered in 2012, dedicated to elderly care (Premangan Old Age Home), tribal women empowerment, education, healthcare, and environmental conservation across Maharashtra.",
+      "foundingDate": "2012-02-21",
+      "nonprofitStatus": "Nonprofit",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "name": "Public Trust Registration",
+          "value": "F/13525/NASHIK"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "NITI Aayog Darpan ID",
+          "value": "MH/2017/0118695"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "CSR Registration",
+          "value": "CSR00000768"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "80G Registration",
+          "value": "AACTP1680MF20218"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "12A Registration",
+          "value": "AACTP1680ME20210"
+        }
+      ],
+      "founder": {
+        "@type": "Person",
+        "name": "Mr. Raju Keshav Shirsath",
+        "jobTitle": "Founder & President",
+        "description": "Social work leader since 1992 with 34+ years of experience driving community development across Maharashtra.",
+        "sameAs": [
+          "https://www.facebook.com/raju.shirsath.948"
         ]
-      }
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "4th Floor, Sitaram Chambers, Opp. Shweta Gas Agency, Peth Naka, Panchavati",
+        "addressLocality": "Nashik",
+        "addressRegion": "Maharashtra",
+        "postalCode": "422003",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 20.012767,
+        "longitude": 73.791526
+      },
+      "hasMap": "https://maps.app.goo.gl/LbVRpdGHbZte5xZn6",
+      "telephone": "+91-99705-59373",
+      "email": "premfoundation2012@gmail.com",
+      "areaServed": {
+        "@type": "State",
+        "name": "Maharashtra"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+91-99705-59373",
+          "contactType": "customer support",
+          "email": "premfoundation2012@gmail.com",
+          "areaServed": "IN",
+          "availableLanguage": [
+            "English",
+            "Hindi",
+            "Marathi"
+          ],
+          "hoursAvailable": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday"
+            ],
+            "opens": "09:00",
+            "closes": "18:00"
+          }
+        }
+      ],
+      "department": [
+        {
+          "@type": "LocalBusiness",
+          "@id": "https://premfoundation.co.in/premangan#facility",
+          "name": "Premangan Old Age Home",
+          "telephone": "+91-99705-59373",
+          "email": "premfoundation2012@gmail.com",
+          "hasMap": "https://maps.app.goo.gl/szsKKdUbtcscyevG7",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Sanit Bunglow, Near Bhujbal Farm Road, Behind Deccan Petrol Pump, Sunderban Colony, Lekha Nagar",
+            "addressLocality": "Nashik",
+            "addressRegion": "Maharashtra",
+            "postalCode": "422009",
+            "addressCountry": "IN"
+          }
+        }
+      ],
+      "sameAs": [
+        "https://www.facebook.com/premangannashik",
+        "https://www.instagram.com/premangan_nashik",
+        "https://www.linkedin.com/company/premfoundation",
+        "https://twitter.com/PremanganNashik",
+        "https://maps.app.goo.gl/szsKKdUbtcscyevG7"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://premfoundation.co.in/#website",
+      "url": "https://premfoundation.co.in/",
+      "name": "Prem Foundation Nashik",
+      "description": "Prem Foundation — Empowering communities through compassion, service, and elderly care since 2012.",
+      "publisher": {
+        "@id": "https://premfoundation.co.in/#organization"
+      },
+      "inLanguage": [
+        "en-IN",
+        "hi-IN",
+        "mr-IN"
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://premfoundation.co.in/projects#webpage",
+      "url": "https://premfoundation.co.in/projects",
+      "name": "Prem Foundation Projects & Initiatives | Nashik NGO",
+      "isPartOf": {
+        "@id": "https://premfoundation.co.in/#website"
+      },
+      "about": {
+        "@id": "https://premfoundation.co.in/#organization"
+      },
+      "dateModified": "2026-12-25T00:00:00+05:30",
+      "breadcrumb": {
+        "@id": "https://premfoundation.co.in/projects#breadcrumb"
+      },
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://premfoundation.co.in/projects#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://premfoundation.co.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://premfoundation.co.in/projects"
+        }
+      ]
+    }
+  ]
+}
     </script>
-
     <!-- Google Analytics -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-XH1EG1VFN7"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "G-XH1EG1VFN7");
-    </script>
-
-    <style>
-      .filter-buttons {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-        padding: 0 10px;
-      }
-
-      .filter-buttons .btn {
-        margin: 0;
-        flex: 1 0 auto;
-        min-width: 100px;
-        white-space: nowrap;
-      }
-
-      @media (max-width: 576px) {
-        .filter-buttons {
-          gap: 6px;
-        }
-        .filter-buttons .btn {
-          padding: 6px 8px;
-          font-size: 0.8rem;
-          min-width: 80px;
-        }
-      }
-    </style>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XH1EG1VFN7"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XH1EG1VFN7');</script>
   </head>
-  <body>
+  <body class="has-pf-fab">
     <!-- Google Tag Manager (noscript) -->
-    <noscript
-      ><iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-TH5WJVWJ"
-        height="0"
-        width="0"
-        style="display: none; visibility: hidden"
-      ></iframe
-    ></noscript>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TH5WJVWJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
+    <a href="#main-content" class="pf-skip-link">Skip to content</a>
+    <header>
+      <nav class="pf-navbar" aria-label="Primary navigation">
+        <div class="pf-nav-inner">
+          <a class="pf-brand" href="/">
+            <span class="pf-brand-logo-wrap">
+              <img src="/images/logo.jpg" alt="Prem Foundation Logo" width="44" height="44" />
+            </span>
+            <span class="pf-brand-text">
+              <span class="pf-brand-name" data-i18n="brand.name">Prem Foundation</span>
+              <span class="pf-brand-sub" data-i18n="brand.sub">Nashik • Since 2012</span>
+            </span>
+          </a>
 
-    <!-- Navigation Bar -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-      <div class="container">
-        <a class="navbar-brand logo-glow" href="index.html">
-          <img src="images/logo.jpg" alt="Prem Foundation" height="50" />
-          <span class="logo-pulse"></span>
-        </a>
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav ms-auto">
-            <li class="nav-item">
-              <a class="nav-link active" href="index.html">
-                <span class="nav-link-underline">Home</span>
-              </a>
-            </li>
-            <li class="nav-item dropdown">
-              <a
-                class="nav-link dropdown-toggle"
-                href="#"
-                id="aboutDropdown"
-                role="button"
-                data-bs-toggle="dropdown"
-              >
-                <span class="nav-link-underline">About Us</span>
-              </a>
-              <ul class="dropdown-menu">
-                <li>
-                  <a class="dropdown-item" href="about.html">Our Story</a>
-                </li>
-                <li><hr class="dropdown-divider" /></li>
-                <li><a class="dropdown-item" href="team.html">Our Team</a></li>
-              </ul>
-            </li>
-            <li class="nav-item dropdown">
-              <a
-                class="nav-link dropdown-toggle"
-                href="#"
-                id="projectsDropdown"
-                role="button"
-                data-bs-toggle="dropdown"
-              >
-                <span class="nav-link-underline">Projects</span>
-              </a>
-              <ul class="dropdown-menu">
-                <li>
-                  <a class="dropdown-item" href="projects.html"
-                    >All Initiatives</a
-                  >
-                </li>
-                <li><hr class="dropdown-divider" /></li>
-                <li>
-                  <a class="dropdown-item" href="updates.html"
-                    >Recent Updates</a
-                  >
-                </li>
-                <li><hr class="dropdown-divider" /></li>
-                <li>
-                  <a class="dropdown-item" href="premangan.html"
-                    >Premangan Old Age Home</a
-                  >
-                </li>
-              </ul>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link donate-btn" href="donate.html">
-                <span class="nav-link-underline">Donate</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="volunteer.html">
-                <span class="nav-link-underline">Volunteer</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="contact.html">
-                <span class="nav-link-underline">Contact</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
+          <div class="pf-nav-menu-wrap" id="pfNavMenuWrap">
+            <ul class="pf-nav-menu">
+              <li class="pf-nav-item">
+                <a class="pf-nav-link" href="/" data-i18n="nav.home">Home</a>
+              </li>
+              <li class="pf-nav-item pf-dropdown">
+                <button type="button" class="pf-nav-link" aria-haspopup="true">
+                  <span data-i18n="nav.about">About Us</span>
+                  <i class="fas fa-chevron-down pf-nav-chevron"></i>
+                </button>
+                <ul class="pf-dropdown-menu">
+                  <li><a class="pf-dropdown-link" href="/about"><i class="fas fa-book-open"></i><span data-i18n="nav.story">Our Story</span></a></li>
+                  <li><a class="pf-dropdown-link" href="/team"><i class="fas fa-users"></i><span data-i18n="nav.team">Our Team</span></a></li>
+                </ul>
+              </li>
+              <li class="pf-nav-item pf-dropdown">
+                <button type="button" class="pf-nav-link active" aria-haspopup="true">
+                  <span data-i18n="nav.projects">Projects</span>
+                  <i class="fas fa-chevron-down pf-nav-chevron"></i>
+                </button>
+                <ul class="pf-dropdown-menu">
+                  <li><a class="pf-dropdown-link active" href="/projects"><i class="fas fa-th-large"></i><span data-i18n="nav.initiatives">All Initiatives</span></a></li>
+                  <li><a class="pf-dropdown-link" href="/updates"><i class="fas fa-bolt"></i><span data-i18n="nav.updates">Recent Updates</span></a></li>
+                  <li><a class="pf-dropdown-link" href="/premangan"><i class="fas fa-home"></i><span data-i18n="nav.premangan">Premangan Old Age Home</span></a></li>
+                </ul>
+              </li>
+              <li class="pf-nav-item">
+                <a class="pf-nav-link" href="/volunteer" data-i18n="nav.volunteer">Volunteer</a>
+              </li>
+              <li class="pf-nav-item">
+                <a class="pf-nav-link" href="/contact" data-i18n="nav.contact">Contact</a>
+              </li>
+              <li class="pf-nav-item pf-mobile-donate-item">
+                <a class="pf-nav-donate" href="/donate">
+                  <i class="fas fa-hand-holding-heart"></i>
+                  <span data-i18n="nav.donate">Donate</span>
+                </a>
+              </li>
+            </ul>
+          </div>
 
-    <!-- Projects Hero -->
-    <section class="projects-hero d-flex align-items-center">
-      <div class="container text-center">
-        <h1 class="display-4 fw-bold mb-3">Our Initiatives</h1>
-        <p class="lead">Creating impact through diverse programs</p>
-      </div>
-    </section>
-
-    <!-- Projects Grid -->
-    <section class="py-5 bg-dark">
-      <div class="container">
-        <!-- Filter Buttons -->
-        <div class="text-center mb-5">
-          <div class="btn-group filter-buttons">
-            <button class="btn btn-outline-primary active" data-filter="all">
-              All
+          <div class="pf-nav-controls">
+            <div class="pf-lang-switch" role="group" aria-label="Language switcher">
+              <button type="button" class="pf-lang-btn active" data-lang-btn="en" aria-pressed="true" title="English">EN</button>
+              <button type="button" class="pf-lang-btn" data-lang-btn="hi" aria-pressed="false" title="हिन्दी">हिं</button>
+              <button type="button" class="pf-lang-btn" data-lang-btn="mr" aria-pressed="false" title="मराठी">मरा</button>
+            </div>
+            <button type="button" class="pf-theme-toggle" data-theme-toggle aria-label="Switch theme" title="Toggle theme">
+              <i class="fas fa-moon"></i>
             </button>
-            <button class="btn btn-outline-primary" data-filter="premangan">
-              Premangan
-            </button>
-            <button class="btn btn-outline-primary" data-filter="education">
-              Education
-            </button>
-            <button class="btn btn-outline-primary" data-filter="healthcare">
-              Healthcare
-            </button>
-            <button class="btn btn-outline-primary" data-filter="environment">
-              Environment
-            </button>
-            <button class="btn btn-outline-primary" data-filter="agriculture">
-              Agriculture
-            </button>
-            <button class="btn btn-outline-primary" data-filter="women">
-              Women
-            </button>
-            <button class="btn btn-outline-primary" data-filter="child">
-              Children
-            </button>
-            <button class="btn btn-outline-primary" data-filter="skill">
-              Skills
-            </button>
-            <button class="btn btn-outline-primary" data-filter="aware">
-              Awareness
+            <a class="pf-nav-donate pf-nav-donate-desktop" href="/donate">
+              <i class="fas fa-hand-holding-heart"></i>
+              <span data-i18n="nav.donate">Donate</span>
+            </a>
+            <button type="button" class="pf-nav-burger" data-nav-burger aria-label="Toggle menu" aria-expanded="false" aria-controls="pfNavMenuWrap">
+              <i class="fas fa-bars"></i>
             </button>
           </div>
         </div>
+      </nav>
+    </header>
 
-        <!-- Projects -->
-        <div class="row g-4 projects-grid">
-          <!-- Premangan Card -->
-          <div class="col-lg-4 col-md-6" data-category="premangan">
-            <div class="project-card">
-              <img
-                src="images/projects/premangan.jpeg"
-                class="project-img"
-                alt="Premangan Old Age Home"
-              />
-              <div class="project-overlay">
-                <h3>Premangan Old Age Home</h3>
-                <p>Dignified care centre for seniors</p>
-                <a href="premangan.html" class="btn btn-sm btn-primary"
-                  >Learn More</a
-                >
-              </div>
-            </div>
+    <main id="main-content">
+      <section class="pf-page-hero text-center">
+        <div class="container">
+          <span class="pf-hero-eyebrow mb-3"><i class="fas fa-layer-group"></i> <span data-i18n="proj.eyebrow">Grassroots Change • 2 Districts</span></span>
+          <h1 data-i18n="proj.hero_title">Our Initiatives &amp; Projects</h1>
+          <p class="lead mx-auto mb-5" data-i18n="proj.hero_sub">Creating lasting impact through structured, community-led programs</p>
+          <div class="pf-metrics-strip" data-reveal>
+            <div class="pf-metric-box"><strong data-since="2012">14+</strong><span data-i18n="home.stat_years">Years of Service</span></div>
+            <div class="pf-metric-box"><strong>1,800+</strong><span>Tribal Women Supported</span></div>
+            <div class="pf-metric-box"><strong>10,000+</strong><span data-i18n="home.stat_trees">Trees Planted</span></div>
+            <div class="pf-metric-box"><strong>100+</strong><span>Acres Organic Farming</span></div>
+            <div class="pf-metric-box"><strong>68</strong><span>Padas &amp; Tribal Villages</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 Structured Focus Pillars -->
+      <section class="pf-section">
+        <div class="container">
+          <div class="text-center mb-5" data-reveal>
+            <span class="pf-eyebrow"><i class="fas fa-sitemap"></i> <span data-i18n="proj.pillars_eyebrow">Structured Framework</span></span>
+            <h2 class="pf-section-title" data-i18n="proj.pillars_title">Our 6 Core Focus Pillars</h2>
+            <p class="pf-section-subtitle" data-i18n="proj.pillars_sub">Every Prem Foundation initiative is organized across six interconnected pillars of community transformation.</p>
+          </div>
+          <div class="row g-4">
+            <div class="col-md-6 col-lg-4" data-reveal><div class="pf-pillar-card"><div class="pf-pillar-icon" style="background:var(--pf-gold-soft);color:var(--pf-gold)"><i class="fas fa-home"></i></div><h3 class="h5 fw-bold" data-i18n="proj.p1_title">Elderly Care &amp; Dignity</h3><p class="small mb-3" style="color:var(--pf-text-muted)" data-i18n="proj.p1_p">Safe, loving senior living at Premangan Old Age Home with trained caregivers, pure veg meals, and community warmth.</p><a href="/premangan" class="small fw-bold text-decoration-none">Visit Premangan →</a></div></div>
+            <div class="col-md-6 col-lg-4" data-reveal data-reveal-delay="60"><div class="pf-pillar-card"><div class="pf-pillar-icon" style="background:rgba(190,18,60,0.12);color:var(--pf-rose)"><i class="fas fa-female"></i></div><h3 class="h5 fw-bold" data-i18n="proj.p2_title">Women Empowerment &amp; Livelihoods</h3><p class="small mb-0" style="color:var(--pf-text-muted)" data-i18n="proj.p2_p">Self-help groups, NARI producer company, entrepreneurship training, and the Widow Dignity Movement.</p></div></div>
+            <div class="col-md-6 col-lg-4" data-reveal data-reveal-delay="120"><div class="pf-pillar-card"><div class="pf-pillar-icon"><i class="fas fa-graduation-cap"></i></div><h3 class="h5 fw-bold" data-i18n="proj.p3_title">Rural Education &amp; Child Welfare</h3><p class="small mb-0" style="color:var(--pf-text-muted)" data-i18n="proj.p3_p">School support, community libraries, and child literacy drives including initiatives supported by Maharashtra Police.</p></div></div>
+            <div class="col-md-6 col-lg-4" data-reveal><div class="pf-pillar-card"><div class="pf-pillar-icon" style="background:var(--pf-emerald-soft);color:var(--pf-emerald)"><i class="fas fa-seedling"></i></div><h3 class="h5 fw-bold" data-i18n="proj.p4_title">Environment &amp; Sustainable Agriculture</h3><p class="small mb-0" style="color:var(--pf-text-muted)" data-i18n="proj.p4_p">10,000+ trees planted, Panlot watershed development, and organic farming promotion across 100+ acres.</p></div></div>
+            <div class="col-md-6 col-lg-4" data-reveal data-reveal-delay="60"><div class="pf-pillar-card"><div class="pf-pillar-icon" style="background:rgba(220,38,38,0.12);color:#dc2626"><i class="fas fa-heartbeat"></i></div><h3 class="h5 fw-bold" data-i18n="proj.p5_title">Healthcare &amp; Well-being</h3><p class="small mb-0" style="color:var(--pf-text-muted)" data-i18n="proj.p5_p">Medical camps, HIV/AIDS &amp; tuberculosis prevention counseling, home visits, and pandemic relief.</p></div></div>
+            <div class="col-md-6 col-lg-4" data-reveal data-reveal-delay="120"><div class="pf-pillar-card"><div class="pf-pillar-icon" style="background:var(--pf-gold-soft);color:var(--pf-gold)"><i class="fas fa-tools"></i></div><h3 class="h5 fw-bold" data-i18n="proj.p6_title">Skill Development &amp; Awareness</h3><p class="small mb-0" style="color:var(--pf-text-muted)" data-i18n="proj.p6_p">Bamboo artisan cluster, honeybee farming, Gram Sabha awareness, and Kailash Satyarthi's Bharat Yatra participation.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filterable Visual Showcase (All 32 real cards, mobile-first!) -->
+      <section class="pf-section pf-section-alt">
+        <div class="container">
+          <div class="text-center mb-4" data-reveal>
+            <span class="pf-eyebrow"><i class="fas fa-images"></i> <span data-i18n="proj.gallery_eyebrow">Field Snapshots</span></span>
+            <h2 class="pf-section-title" data-i18n="proj.gallery_title">All Initiatives &amp; Activities</h2>
+            <p class="pf-section-subtitle" data-i18n="proj.gallery_sub">Filter by pillar or tap any photo to view full size.</p>
           </div>
 
-          <!-- Education Card -->
-          <div class="col-lg-4 col-md-6" data-category="education">
-            <div class="project-card">
-              <img
-                src="images/projects/education.jpeg"
-                class="project-img"
-                alt="Education Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Rural Education</h3>
-                <p>School support programs</p>
-              </div>
-            </div>
+          <div class="pf-pill-row mb-5">
+            <button type="button" class="pf-filter-pill active" data-proj-filter="all"><span data-i18n="proj.f_all">All</span> <span class="pf-filter-count">32</span></button>
+            <button type="button" class="pf-filter-pill" data-proj-filter="premangan"><span data-i18n="proj.f_premangan">Premangan</span> <span class="pf-filter-count">1</span></button>
+            <button type="button" class="pf-filter-pill" data-proj-filter="education"><span data-i18n="proj.f_education">Education</span> <span class="pf-filter-count">6</span></button>
+            <button type="button" class="pf-filter-pill" data-proj-filter="healthcare"><span data-i18n="proj.f_healthcare">Healthcare</span> <span class="pf-filter-count">1</span></button>
+            <button type="button" class="pf-filter-pill" data-proj-filter="environment"><span data-i18n="proj.f_environment">Environment</span> <span class="pf-filter-count">4</span></button>
+            <button type="button" class="pf-filter-pill" data-proj-filter="agriculture"><span data-i18n="proj.f_agriculture">Agriculture</span> <span class="pf-filter-count">7</span></button>
+            <button type="button" class="pf-filter-pill" data-proj-filter="women"><span data-i18n="proj.f_women">Women</span> <span class="pf-filter-count">12</span></button>
+            <button type="button" class="pf-filter-pill" data-proj-filter="child"><span data-i18n="proj.f_child">Children</span> <span class="pf-filter-count">5</span></button>
+            <button type="button" class="pf-filter-pill" data-proj-filter="skill"><span data-i18n="proj.f_skill">Skills</span> <span class="pf-filter-count">6</span></button>
+            <button type="button" class="pf-filter-pill" data-proj-filter="aware"><span data-i18n="proj.f_aware">Awareness</span> <span class="pf-filter-count">10</span></button>
           </div>
 
-          <!-- Healthcare Card -->
-          <div class="col-lg-4 col-md-6" data-category="healthcare">
-            <div class="project-card">
-              <img
-                src="images/projects/healthcare.jpeg"
-                class="project-img"
-                alt="Health Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Medical Camps</h3>
-                <p>Regular health checkup programs</p>
+          <div class="row g-4" id="projectsGrid">
+            <div class="col-sm-6 col-lg-4" data-project-cats="premangan">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/premangan.jpeg" data-lb-title="Premangan Old Age Home" data-lb-desc="Dignified care centre for seniors">
+                  <img src="/images/projects/premangan.jpeg" alt="Premangan Old Age Home" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Premangan</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Premangan Old Age Home</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Dignified care centre for seniors</p>
+                  <a href="/premangan" class="pf-btn pf-btn-outline mt-3 w-100" style="padding:7px 14px;min-height:38px;font-size:0.84rem">Explore Premangan <i class="fas fa-arrow-right"></i></a>
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- Environment -->
-          <div class="col-lg-4 col-md-6" data-category="environment">
-            <div class="project-card">
-              <img
-                src="images/projects/d.jpg"
-                class="project-img"
-                alt="Environment Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Environment Management</h3>
-                <p>Maintenance of Environment and Natural Resources</p>
+            <div class="col-sm-6 col-lg-4" data-project-cats="education">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/education.jpeg" data-lb-title="Rural Education" data-lb-desc="School support programs">
+                  <img src="/images/projects/education.jpeg" alt="Rural Education" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Education</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Rural Education</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">School support programs</p>
+                  
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- Women Empowerment Card -->
-          <div class="col-lg-4 col-md-6" data-category="women agriculture">
-            <div class="project-card">
-              <img
-                src="images/projects/e.jpeg"
-                class="project-img"
-                alt="Women Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Women Empowerment</h3>
-                <p>Empowering women through literacy and skill development</p>
+            <div class="col-sm-6 col-lg-4" data-project-cats="healthcare">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/healthcare.jpeg" data-lb-title="Medical Camps" data-lb-desc="Regular health checkup programs">
+                  <img src="/images/projects/healthcare.jpeg" alt="Medical Camps" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Healthcare</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Medical Camps</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Regular health checkup programs</p>
+                  
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- Children Card -->
-          <div class="col-lg-4 col-md-6" data-category="child education">
-            <div class="project-card">
-              <img
-                src="images/projects/f.jpeg"
-                class="project-img"
-                alt="Children Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Children Campaigns</h3>
-                <p>Child literacy and engagement sessions</p>
+            <div class="col-sm-6 col-lg-4" data-project-cats="environment">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/d.jpg" data-lb-title="Environment Management" data-lb-desc="Maintenance of Environment and Natural Resources">
+                  <img src="/images/projects/d.jpg" alt="Environment Management" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Environment</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Environment Management</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Maintenance of Environment and Natural Resources</p>
+                  
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- Skill Building -->
-          <div class="col-lg-4 col-md-6" data-category="skill">
-            <div class="project-card">
-              <img
-                src="images/projects/g.jpeg"
-                class="project-img"
-                alt="Skills Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Skill Building</h3>
-                <p>
-                  Bamboo training program to make skilled artisans in rural
-                  areas
-                </p>
+            <div class="col-sm-6 col-lg-4" data-project-cats="women agriculture">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/e.jpeg" data-lb-title="Women Empowerment" data-lb-desc="Empowering women through literacy and skill development">
+                  <img src="/images/projects/e.jpeg" alt="Women Empowerment" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Women</span><span class="pf-project-tag">Agriculture</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Women Empowerment</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Empowering women through literacy and skill development</p>
+                  
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- General Awareness -->
-          <div class="col-lg-4 col-md-6" data-category="aware">
-            <div class="project-card">
-              <img
-                src="images/projects/h.jpeg"
-                class="project-img"
-                alt="Awareness Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Awareness Programs</h3>
-                <p>Various Awareness Programs in Rural Areas</p>
+            <div class="col-sm-6 col-lg-4" data-project-cats="child education">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/f.jpeg" data-lb-title="Children Campaigns" data-lb-desc="Child literacy and engagement sessions">
+                  <img src="/images/projects/f.jpeg" alt="Children Campaigns" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Children</span><span class="pf-project-tag">Education</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Children Campaigns</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Child literacy and engagement sessions</p>
+                  
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- Add more project cards following same structure -->
-
-          <!-- Women Empowerment Card -->
-          <div class="col-lg-4 col-md-6" data-category="women aware">
-            <div class="project-card">
-              <img
-                src="images/projects/i.jpeg"
-                class="project-img"
-                alt="Women Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Widow Women Dignity Movement</h3>
-                <p>
-                  Initiating a movement for the respect and dignity for widow
-                  women
-                </p>
+            <div class="col-sm-6 col-lg-4" data-project-cats="skill">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/g.jpeg" data-lb-title="Skill Building" data-lb-desc="Bamboo training program to make skilled artisans in rural areas">
+                  <img src="/images/projects/g.jpeg" alt="Skill Building" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Skills</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Skill Building</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Bamboo training program to make skilled artisans in rural areas</p>
+                  
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- Environment -->
-          <div class="col-lg-4 col-md-6" data-category="environment education">
-            <div class="project-card">
-              <img
-                src="images/projects/j.jpeg"
-                class="project-img"
-                alt="Environment Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Environment Management</h3>
-                <p>
-                  Spreading awareness of environment management and promoting
-                  environment conservation
-                </p>
+            <div class="col-sm-6 col-lg-4" data-project-cats="aware">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/h.jpeg" data-lb-title="Awareness Programs" data-lb-desc="Various Awareness Programs in Rural Areas">
+                  <img src="/images/projects/h.jpeg" alt="Awareness Programs" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Awareness</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Awareness Programs</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Various Awareness Programs in Rural Areas</p>
+                  
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- General Awareness -->
-          <div class="col-lg-4 col-md-6" data-category="aware">
-            <div class="project-card">
-              <img
-                src="images/projects/k.jpeg"
-                class="project-img"
-                alt="Awareness Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Awareness Programs</h3>
-                <p>Spreading Awareness through Gram Sabhas</p>
+            <div class="col-sm-6 col-lg-4" data-project-cats="women aware">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/i.jpeg" data-lb-title="Widow Women Dignity Movement" data-lb-desc="Initiating a movement for the respect and dignity for widow women">
+                  <img src="/images/projects/i.jpeg" alt="Widow Women Dignity Movement" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Women</span><span class="pf-project-tag">Awareness</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Widow Women Dignity Movement</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Initiating a movement for the respect and dignity for widow women</p>
+                  
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- General Awareness -->
-          <div class="col-lg-4 col-md-6" data-category="aware">
-            <div class="project-card">
-              <img
-                src="images/projects/zf.jpeg"
-                class="project-img"
-                alt="Awareness Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Awareness Programs</h3>
-                <p>Various Creative Awareness Programs in Rural Areas</p>
+            <div class="col-sm-6 col-lg-4" data-project-cats="environment education">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/j.jpeg" data-lb-title="Environment Management" data-lb-desc="Spreading awareness of environment management and promoting environment conservation">
+                  <img src="/images/projects/j.jpeg" alt="Environment Management" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Environment</span><span class="pf-project-tag">Education</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Environment Management</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Spreading awareness of environment management and promoting environment conservation</p>
+                  
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- Women Empowerment Card -->
-          <div class="col-lg-4 col-md-6" data-category="women">
-            <div class="project-card">
-              <img
-                src="images/projects/l.jpeg"
-                class="project-img"
-                alt="Women Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Widow Women Dignity Movement Conference</h3>
-                <p>
-                  Initiating a nationwide movement for the respect and dignity
-                  for widow women
-                </p>
+            <div class="col-sm-6 col-lg-4" data-project-cats="aware">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/k.jpeg" data-lb-title="Awareness Programs" data-lb-desc="Spreading Awareness through Gram Sabhas">
+                  <img src="/images/projects/k.jpeg" alt="Awareness Programs" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Awareness</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Awareness Programs</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Spreading Awareness through Gram Sabhas</p>
+                  
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- General Awareness -->
-          <div class="col-lg-4 col-md-6" data-category="aware">
-            <div class="project-card">
-              <img
-                src="images/projects/m.jpeg"
-                class="project-img"
-                alt="Awareness Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Noble Prize Laureate Kailash Satyarthi's Bharat Yatra</h3>
-                <p>
-                  Joining and assisting Kailash Satyarthi's Bharat Yatra in
-                  state of Maharashtra
-                </p>
+            <div class="col-sm-6 col-lg-4" data-project-cats="aware">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/zf.jpeg" data-lb-title="Awareness Programs" data-lb-desc="Various Creative Awareness Programs in Rural Areas">
+                  <img src="/images/projects/zf.jpeg" alt="Awareness Programs" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Awareness</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Awareness Programs</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Various Creative Awareness Programs in Rural Areas</p>
+                  
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- General Awareness -->
-          <div class="col-lg-4 col-md-6" data-category="aware">
-            <div class="project-card">
-              <img
-                src="images/projects/zb.jpeg"
-                class="project-img"
-                alt="Awareness Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Promoting Companionship</h3>
-                <p>
-                  Promoting widow and handicap marriages through yearly
-                  matrimonial meets
-                </p>
+            <div class="col-sm-6 col-lg-4" data-project-cats="women">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/l.jpeg" data-lb-title="Widow Women Dignity Movement Conference" data-lb-desc="Initiating a nationwide movement for the respect and dignity for widow women">
+                  <img src="/images/projects/l.jpeg" alt="Widow Women Dignity Movement Conference" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Women</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Widow Women Dignity Movement Conference</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Initiating a nationwide movement for the respect and dignity for widow women</p>
+                  
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- Women Empowerment Card -->
-          <div class="col-lg-4 col-md-6" data-category="women agriculture">
-            <div class="project-card">
-              <img
-                src="images/projects/n.jpeg"
-                class="project-img"
-                alt="Women Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Women Empowerment</h3>
-                <p>
-                  Empowering women through literacy, skill development and
-                  promoting enterpreneurship
-                </p>
+            <div class="col-sm-6 col-lg-4" data-project-cats="aware">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/m.jpeg" data-lb-title="Nobel Prize Laureate Kailash Satyarthi's Bharat Yatra" data-lb-desc="Joining and assisting Kailash Satyarthi's Bharat Yatra in state of Maharashtra">
+                  <img src="/images/projects/m.jpeg" alt="Nobel Prize Laureate Kailash Satyarthi's Bharat Yatra" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Awareness</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Nobel Prize Laureate Kailash Satyarthi's Bharat Yatra</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Joining and assisting Kailash Satyarthi's Bharat Yatra in state of Maharashtra</p>
+                  
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- Skill Building -->
-          <div class="col-lg-4 col-md-6" data-category="skill agriculture">
-            <div class="project-card">
-              <img
-                src="images/projects/o.jpeg"
-                class="project-img"
-                alt="Skills Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Skill Building</h3>
-                <p>Promoting skills by trinings and literacy programs</p>
+            <div class="col-sm-6 col-lg-4" data-project-cats="aware">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/zb.jpeg" data-lb-title="Promoting Companionship" data-lb-desc="Promoting widow and handicap marriages through yearly matrimonial meets">
+                  <img src="/images/projects/zb.jpeg" alt="Promoting Companionship" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Awareness</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Promoting Companionship</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Promoting widow and handicap marriages through yearly matrimonial meets</p>
+                  
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- Skill Building -->
-          <div class="col-lg-4 col-md-6" data-category="skill">
-            <div class="project-card">
-              <img
-                src="images/projects/p.jpeg"
-                class="project-img"
-                alt="Skills Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Skill Building - Honey Project</h3>
-                <p>
-                  Honeybee farming project to promote entrepreneurship and
-                  self-employment
-                </p>
+            <div class="col-sm-6 col-lg-4" data-project-cats="women agriculture">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/n.jpeg" data-lb-title="Women Empowerment" data-lb-desc="Empowering women through literacy, skill development and promoting entrepreneurship">
+                  <img src="/images/projects/n.jpeg" alt="Women Empowerment" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Women</span><span class="pf-project-tag">Agriculture</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Women Empowerment</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Empowering women through literacy, skill development and promoting entrepreneurship</p>
+                  
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- Environment -->
-          <div class="col-lg-4 col-md-6" data-category="environment education">
-            <div class="project-card">
-              <img
-                src="images/projects/q.jpeg"
-                class="project-img"
-                alt="Environment Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Environment Management</h3>
-                <p>
-                  Organising Rallies To Spread Awareness for Environment
-                  Conservation
-                </p>
+            <div class="col-sm-6 col-lg-4" data-project-cats="skill agriculture">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/o.jpeg" data-lb-title="Skill Building" data-lb-desc="Promoting skills by trainings and literacy programs">
+                  <img src="/images/projects/o.jpeg" alt="Skill Building" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Skills</span><span class="pf-project-tag">Agriculture</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Skill Building</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Promoting skills by trainings and literacy programs</p>
+                  
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- General Awareness -->
-          <div class="col-lg-4 col-md-6" data-category="aware women">
-            <div class="project-card">
-              <img
-                src="images/projects/r.jpeg"
-                class="project-img"
-                alt="Awareness Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Awareness Programs</h3>
-                <p>Various Awareness Programs in Rural Areas</p>
+            <div class="col-sm-6 col-lg-4" data-project-cats="skill">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/p.jpeg" data-lb-title="Skill Building - Honey Project" data-lb-desc="Honeybee farming project to promote entrepreneurship and self-employment">
+                  <img src="/images/projects/p.jpeg" alt="Skill Building - Honey Project" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Skills</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Skill Building - Honey Project</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Honeybee farming project to promote entrepreneurship and self-employment</p>
+                  
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- General Awareness -->
-          <div class="col-lg-4 col-md-6" data-category="aware">
-            <div class="project-card">
-              <img
-                src="images/projects/s.jpeg"
-                class="project-img"
-                alt="Awareness Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Awareness Programs</h3>
-                <p>Various Awareness to awaken society</p>
+            <div class="col-sm-6 col-lg-4" data-project-cats="environment education">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/q.jpeg" data-lb-title="Environment Management" data-lb-desc="Organising Rallies To Spread Awareness for Environment Conservation">
+                  <img src="/images/projects/q.jpeg" alt="Environment Management" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Environment</span><span class="pf-project-tag">Education</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Environment Management</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Organising Rallies To Spread Awareness for Environment Conservation</p>
+                  
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- Women Empowerment Card -->
-          <div class="col-lg-4 col-md-6" data-category="women">
-            <div class="project-card">
-              <img
-                src="images/projects/t.jpeg"
-                class="project-img"
-                alt="Women Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Women Empowerment</h3>
-                <p>
-                  Empowering women through literacy, skill development and
-                  promoting enterpreneurship
-                </p>
+            <div class="col-sm-6 col-lg-4" data-project-cats="aware women">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/r.jpeg" data-lb-title="Awareness Programs" data-lb-desc="Various Awareness Programs in Rural Areas">
+                  <img src="/images/projects/r.jpeg" alt="Awareness Programs" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Awareness</span><span class="pf-project-tag">Women</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Awareness Programs</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Various Awareness Programs in Rural Areas</p>
+                  
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- Women Empowerment Card -->
-          <div
-            class="col-lg-4 col-md-6"
-            data-category="women"
-            data-category="skill agriculture women"
-          >
-            <div class="project-card">
-              <img
-                src="images/projects/u.jpeg"
-                class="project-img"
-                alt="Women Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Women Empowerment</h3>
-                <p>
-                  Empowering women through literacy, skill development and
-                  promoting enterpreneurship
-                </p>
+            <div class="col-sm-6 col-lg-4" data-project-cats="aware">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/s.jpeg" data-lb-title="Awareness Programs" data-lb-desc="Various Awareness to awaken society">
+                  <img src="/images/projects/s.jpeg" alt="Awareness Programs" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Awareness</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Awareness Programs</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Various Awareness to awaken society</p>
+                  
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- Women Empowerment Card -->
-          <div class="col-lg-4 col-md-6" data-category="women agriculture">
-            <div class="project-card">
-              <img
-                src="images/projects/v.jpeg"
-                class="project-img"
-                alt="Women Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Women Empowerment</h3>
-                <p>
-                  Empowering women through literacy, training, skill development
-                  and promoting enterpreneurship
-                </p>
+            <div class="col-sm-6 col-lg-4" data-project-cats="women">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/t.jpeg" data-lb-title="Women Empowerment" data-lb-desc="Empowering women through literacy, skill development and promoting entrepreneurship">
+                  <img src="/images/projects/t.jpeg" alt="Women Empowerment" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Women</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Women Empowerment</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Empowering women through literacy, skill development and promoting entrepreneurship</p>
+                  
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- Children Card -->
-          <div class="col-lg-4 col-md-6" data-category="child">
-            <div class="project-card">
-              <img
-                src="images/projects/zg.jpeg"
-                class="project-img"
-                alt="Children Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Children Campaigns</h3>
-                <p>
-                  Promoting children literacy and engagement through various fun
-                  activities
-                </p>
+            <div class="col-sm-6 col-lg-4" data-project-cats="women skill agriculture">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/u.jpeg" data-lb-title="Women Empowerment" data-lb-desc="Empowering women through literacy, skill development and promoting entrepreneurship">
+                  <img src="/images/projects/u.jpeg" alt="Women Empowerment" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Women</span><span class="pf-project-tag">Skills</span><span class="pf-project-tag">Agriculture</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Women Empowerment</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Empowering women through literacy, skill development and promoting entrepreneurship</p>
+                  
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- Women Empowerment Card -->
-          <div
-            class="col-lg-4 col-md-6"
-            data-category="women agriculture"
-            data-category="skill"
-          >
-            <div class="project-card">
-              <img
-                src="images/projects/y.jpeg"
-                class="project-img"
-                alt="Women Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Women Empowerment</h3>
-                <p>
-                  Empowering women through literacy, training, skill development
-                  and promoting enterpreneurship
-                </p>
+            <div class="col-sm-6 col-lg-4" data-project-cats="women agriculture">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/v.jpeg" data-lb-title="Women Empowerment" data-lb-desc="Empowering women through literacy, training, skill development and promoting entrepreneurship">
+                  <img src="/images/projects/v.jpeg" alt="Women Empowerment" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Women</span><span class="pf-project-tag">Agriculture</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Women Empowerment</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Empowering women through literacy, training, skill development and promoting entrepreneurship</p>
+                  
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- Environment -->
-          <div
-            class="col-lg-4 col-md-6"
-            data-category="environment education child"
-          >
-            <div class="project-card">
-              <img
-                src="images/projects/w.jpeg"
-                class="project-img"
-                alt="Environment Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Environment Management</h3>
-                <p>Spread Awareness for Environment Conservation</p>
+            <div class="col-sm-6 col-lg-4" data-project-cats="child">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/zg.jpeg" data-lb-title="Children Campaigns" data-lb-desc="Promoting children literacy and engagement through various fun activities">
+                  <img src="/images/projects/zg.jpeg" alt="Children Campaigns" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Children</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Children Campaigns</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Promoting children literacy and engagement through various fun activities</p>
+                  
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- Women Empowerment Card -->
-          <div
-            class="col-lg-4 col-md-6"
-            data-category="women education"
-            data-category="skill"
-          >
-            <div class="project-card">
-              <img
-                src="images/projects/z.jpeg"
-                class="project-img"
-                alt="Women Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Women Empowerment</h3>
-                <p>
-                  Organising education trips for women from rural areas to
-                  promote literacy with their professions
-                </p>
+            <div class="col-sm-6 col-lg-4" data-project-cats="women agriculture skill">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/y.jpeg" data-lb-title="Women Empowerment" data-lb-desc="Empowering women through literacy, training, skill development and promoting entrepreneurship">
+                  <img src="/images/projects/y.jpeg" alt="Women Empowerment" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Women</span><span class="pf-project-tag">Agriculture</span><span class="pf-project-tag">Skills</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Women Empowerment</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Empowering women through literacy, training, skill development and promoting entrepreneurship</p>
+                  
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- Women Empowerment Card -->
-          <div class="col-lg-4 col-md-6" data-category="women agriculture">
-            <div class="project-card">
-              <img
-                src="images/projects/x.jpeg"
-                class="project-img"
-                alt="Women Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Women Empowerment</h3>
-                <p>
-                  Empowering women through literacy, training, skill development
-                  and promoting enterpreneurship
-                </p>
+            <div class="col-sm-6 col-lg-4" data-project-cats="environment education child">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/w.jpeg" data-lb-title="Environment Management" data-lb-desc="Spread Awareness for Environment Conservation">
+                  <img src="/images/projects/w.jpeg" alt="Environment Management" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Environment</span><span class="pf-project-tag">Education</span><span class="pf-project-tag">Children</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Environment Management</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Spread Awareness for Environment Conservation</p>
+                  
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- Women Empowerment Card -->
-          <div class="col-lg-4 col-md-6" data-category="women aware">
-            <div class="project-card">
-              <img
-                src="images/projects/zc.jpeg"
-                class="project-img"
-                alt="Women Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Women Empowerment and Training</h3>
-                <p>Empowering women through literacy and skill development</p>
+            <div class="col-sm-6 col-lg-4" data-project-cats="women education skill">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/z.jpeg" data-lb-title="Women Empowerment" data-lb-desc="Organising education trips for women from rural areas to promote literacy with their professions">
+                  <img src="/images/projects/z.jpeg" alt="Women Empowerment" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Women</span><span class="pf-project-tag">Education</span><span class="pf-project-tag">Skills</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Women Empowerment</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Organising education trips for women from rural areas to promote literacy with their professions</p>
+                  
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- Children Card -->
-          <div class="col-lg-4 col-md-6" data-category="child aware">
-            <div class="project-card">
-              <img
-                src="images/projects/zd.jpeg"
-                class="project-img"
-                alt="Children Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Children Campaigns</h3>
-                <p>Child education and literacy initiatives</p>
+            <div class="col-sm-6 col-lg-4" data-project-cats="women agriculture">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/x.jpeg" data-lb-title="Women Empowerment" data-lb-desc="Empowering women through literacy, training, skill development and promoting entrepreneurship">
+                  <img src="/images/projects/x.jpeg" alt="Women Empowerment" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Women</span><span class="pf-project-tag">Agriculture</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Women Empowerment</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Empowering women through literacy, training, skill development and promoting entrepreneurship</p>
+                  
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- Children Card -->
-          <div class="col-lg-4 col-md-6" data-category="child">
-            <div class="project-card">
-              <img
-                src="images/projects/ze.jpeg"
-                class="project-img"
-                alt="Children Initiative"
-              />
-              <div class="project-overlay">
-                <h3>Children Campaigns</h3>
-                <p>
-                  Child education and literacy initiatives supported by
-                  maharashtra police
-                </p>
+            <div class="col-sm-6 col-lg-4" data-project-cats="women aware">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/zc.jpeg" data-lb-title="Women Empowerment and Training" data-lb-desc="Empowering women through literacy and skill development">
+                  <img src="/images/projects/zc.jpeg" alt="Women Empowerment and Training" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Women</span><span class="pf-project-tag">Awareness</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Women Empowerment and Training</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Empowering women through literacy and skill development</p>
+                  
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-4" data-project-cats="child aware">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/zd.jpeg" data-lb-title="Children Campaigns" data-lb-desc="Child education and literacy initiatives">
+                  <img src="/images/projects/zd.jpeg" alt="Children Campaigns" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Children</span><span class="pf-project-tag">Awareness</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Children Campaigns</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Child education and literacy initiatives</p>
+                  
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-4" data-project-cats="child">
+              <div class="pf-project-card">
+                <div class="pf-project-media" data-lb-src="/images/projects/ze.jpeg" data-lb-title="Children Campaigns" data-lb-desc="Child education and literacy initiatives supported by Maharashtra Police">
+                  <img src="/images/projects/ze.jpeg" alt="Children Campaigns" loading="lazy" decoding="async" />
+                </div>
+                <div class="pf-project-body">
+                  <div class="pf-project-tags">
+                    <span class="pf-project-tag">Children</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Children Campaigns</h3>
+                  <p class="small flex-grow-1 mb-0" style="color:var(--pf-text-muted)">Child education and literacy initiatives supported by Maharashtra Police</p>
+                  <a href="/premangan" class="pf-btn pf-btn-outline mt-3 w-100" style="padding:7px 14px;min-height:38px;font-size:0.84rem">Explore Premangan <i class="fas fa-arrow-right"></i></a>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <!-- Footer -->
+    <!-- Lightbox Modal -->
+    <div class="modal fade" id="projLightbox" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content" style="background:var(--pf-surface);color:var(--pf-text)">
+          <div class="modal-header" style="border-color:var(--pf-border)">
+            <h5 class="modal-title fw-bold" id="projLbTitle"></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body text-center">
+            <img id="projLbImg" src="" alt="" class="img-fluid rounded-3 mb-3" style="max-height:65vh" />
+            <p class="mb-0" id="projLbDesc" style="color:var(--pf-text-secondary)"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <footer class="prem-footer">
       <div class="prem-container">
         <div class="prem-footer-main">
-          <!-- Brand Column (same as before) -->
           <div class="prem-footer-brand">
             <div class="prem-logo-wrapper">
-              <img
-                src="images/logo.jpg"
-                alt="Prem Foundation"
-                class="prem-logo"
-              />
-              <div class="prem-logo-glow"></div>
+              <img src="/images/logo.jpg" alt="Prem Foundation" class="prem-logo" width="58" height="58" loading="lazy" />
             </div>
-            <p class="prem-tagline">
-              Committed to dignity, care, and community service since 2012.
-            </p>
+            <p class="prem-tagline" data-i18n="footer.tagline">Committed to dignity, care, and community service since 2012.</p>
             <div class="prem-social-proof">
               <div class="prem-trust-badge">
                 <i class="fas fa-certificate"></i>
-                <span>30+ Years Combined Experience</span>
+                <span data-i18n="footer.badge_exp">34+ Years Leadership Experience</span>
+              </div>
+              <div class="prem-trust-badge">
+                <i class="fas fa-calendar-check"></i>
+                <span data-i18n="footer.badge_since">14+ Years of Service (Since 2012)</span>
               </div>
               <div class="prem-trust-badge">
                 <i class="fas fa-heart"></i>
-                <span>10000+ Lives Impacted</span>
+                <span data-i18n="footer.badge_lives">10,000+ Lives Impacted</span>
               </div>
             </div>
+            <div class="prem-social-row">
+              <a href="https://www.facebook.com/premangannashik" target="_blank" rel="noopener noreferrer" class="prem-social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="https://www.instagram.com/premangan_nashik" target="_blank" rel="noopener noreferrer" class="prem-social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="https://www.linkedin.com/company/premfoundation" target="_blank" rel="noopener noreferrer" class="prem-social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="https://twitter.com/PremanganNashik" target="_blank" rel="noopener noreferrer" class="prem-social-icon" aria-label="X / Twitter"><i class="fab fa-twitter"></i></a>
+              <a href="https://maps.app.goo.gl/szsKKdUbtcscyevG7" target="_blank" rel="noopener noreferrer" class="prem-social-icon" aria-label="Google Reviews"><i class="fab fa-google"></i></a>
+            </div>
           </div>
 
-          <!-- Links Column (same as before) -->
           <div class="prem-footer-links">
             <div class="prem-links-column">
-              <h5 class="prem-links-title">Our Initiatives</h5>
+              <h5 class="prem-links-title" data-i18n="footer.initiatives">Our Initiatives</h5>
               <ul class="prem-links-list">
-                <li>
-                  <a href="premangan.html" class="prem-link"
-                    ><i class="fas fa-home"></i> Premangan Old Age Home</a
-                  >
-                </li>
-                <li>
-                  <a href="projects.html" class="prem-link"
-                    ><i class="fas fa-hands-helping"></i> Community Projects</a
-                  >
-                </li>
-                <li>
-                  <a href="donate.html" class="prem-link"
-                    ><i class="fas fa-donate"></i> Donation Programs</a
-                  >
-                </li>
+                <li><a href="/premangan" class="prem-link"><i class="fas fa-home"></i> <span data-i18n="nav.premangan">Premangan Old Age Home</span></a></li>
+                <li><a href="/projects" class="prem-link"><i class="fas fa-hands-helping"></i> <span data-i18n="nav.initiatives">All Initiatives</span></a></li>
+                <li><a href="/updates" class="prem-link"><i class="fas fa-bolt"></i> <span data-i18n="nav.updates">Recent Updates</span></a></li>
+                <li><a href="/donate" class="prem-link"><i class="fas fa-donate"></i> <span data-i18n="nav.donate">Donate</span></a></li>
               </ul>
             </div>
             <div class="prem-links-column">
-              <h5 class="prem-links-title">Organization</h5>
+              <h5 class="prem-links-title" data-i18n="footer.organization">Organization</h5>
               <ul class="prem-links-list">
-                <li>
-                  <a href="about.html" class="prem-link"
-                    ><i class="fas fa-info-circle"></i> About Us</a
-                  >
-                </li>
-                <li>
-                  <a href="team.html" class="prem-link"
-                    ><i class="fas fa-users"></i> Our Team</a
-                  >
-                </li>
-                <li>
-                  <a href="about.html#report" class="prem-link"
-                    ><i class="fas fa-file-alt"></i> Annual Reports</a
-                  >
-                </li>
+                <li><a href="/about" class="prem-link"><i class="fas fa-info-circle"></i> <span data-i18n="nav.about">About Us</span></a></li>
+                <li><a href="/team" class="prem-link"><i class="fas fa-users"></i> <span data-i18n="nav.team">Our Team</span></a></li>
+                <li><a href="/about#report" class="prem-link"><i class="fas fa-file-alt"></i> <span data-i18n="footer.reports">Annual Reports</span></a></li>
+                <li><a href="/volunteer" class="prem-link"><i class="fas fa-heart"></i> <span data-i18n="nav.volunteer">Volunteer</span></a></li>
               </ul>
             </div>
           </div>
 
-          <!-- Contact Column (same as before) -->
           <div class="prem-footer-contact">
-            <h5 class="prem-contact-title">Contact Us</h5>
+            <h5 class="prem-contact-title" data-i18n="footer.contact_title">Contact Us</h5>
             <div class="prem-contact-info">
               <div class="prem-contact-item">
                 <i class="fas fa-map-marker-alt"></i>
-                <span
-                  >4th Floor, Sitaram Chambers, Peth Naka, Panchavati, Nashik,
-                  Maharashtra, India - 422003</span
-                >
+                <span>4th Floor, Sitaram Chambers, Peth Naka, Panchavati, Nashik, Maharashtra, India - 422003</span>
               </div>
               <div class="prem-contact-item">
                 <i class="fas fa-phone-alt"></i>
-                <span>+91 9970559373</span>
+                <a href="tel:+919970559373" style="color:inherit;text-decoration:none">+91 99705 59373</a>
               </div>
               <div class="prem-contact-item">
                 <i class="fas fa-envelope"></i>
-                <span>premfoundation2012@gmail.com</span>
+                <a href="mailto:premfoundation2012@gmail.com" style="color:inherit;text-decoration:none;word-break:break-word">premfoundation2012@gmail.com</a>
               </div>
             </div>
             <div class="prem-contact-buttons">
-              <a href="tel:+919970559373" class="prem-call-button">
-                <i class="fas fa-phone"></i> Call Us
-              </a>
-              <a href="https://wa.me/919970559373" class="prem-whatsapp-button">
-                <i class="fab fa-whatsapp"></i> WhatsApp
-              </a>
-              <a
-                href="mailto:premfoundation2012@gmail.com"
-                class="prem-email-button"
-              >
-                <i class="fas fa-envelope"></i> Email
-              </a>
+              <a href="tel:+919970559373" class="prem-call-button"><i class="fas fa-phone"></i> <span data-i18n="footer.call">Call Us</span></a>
+              <a href="https://wa.me/919970559373" target="_blank" rel="noopener noreferrer" class="prem-whatsapp-button"><i class="fab fa-whatsapp"></i> <span data-i18n="footer.whatsapp">WhatsApp</span></a>
+              <a href="mailto:premfoundation2012@gmail.com" class="prem-email-button"><i class="fas fa-envelope"></i> <span data-i18n="footer.email">Email</span></a>
             </div>
           </div>
         </div>
 
+        <div class="prem-legal-links">
+          <a href="/legal#terms" data-i18n="footer.terms">Terms and Conditions</a>
+          <a href="/legal#privacy" data-i18n="footer.privacy">Privacy Policy</a>
+          <a href="/legal#refunds" data-i18n="footer.refunds">Cancellation and Refund</a>
+          <a href="/legal#shipping" data-i18n="footer.shipping">Shipping and Exchange</a>
+        </div>
+
         <div class="prem-copyright">
-          <p>&copy; 2025 Prem Foundation. All Rights Reserved.</p>
-          <p class="prem-credits">
-            Crafted with <i class="fas fa-heart"></i> for humanity
-          </p>
+          <p data-i18n="footer.rights">&copy; <span data-current-year>2026</span> Prem Foundation. All Rights Reserved.</p>
+          <p class="prem-credits"><span data-i18n="footer.credits">Crafted with</span> <i class="fas fa-heart"></i></p>
         </div>
       </div>
     </footer>
-    <!-- Bootstrap JS -->
+    <div class="pf-fab-stack" aria-label="Quick actions">
+      <a href="/donate" class="pf-fab pf-fab-donate" aria-label="Donate Now" title="Donate Now"><i class="fas fa-hand-holding-heart"></i></a>
+      <a href="https://wa.me/919970559373" target="_blank" rel="noopener noreferrer" class="pf-fab pf-fab-whatsapp" aria-label="Chat on WhatsApp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      <a href="tel:+919970559373" class="pf-fab pf-fab-call" aria-label="Call Prem Foundation" title="Call +91 99705 59373"><i class="fas fa-phone-alt"></i></a>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Custom JS -->
-    <script src="js/main.js"></script>
-
+    <script src="/js/core.js"></script>
+    <script src="/js/i18n.js"></script>
+    <script src="/js/i18n-pages.js"></script>
     <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        const filterButtons = document.querySelectorAll(".filter-buttons .btn");
-        const projectCards = document.querySelectorAll(
-          ".projects-grid > [data-category]"
-        );
-
-        filterButtons.forEach((button) => {
-          button.addEventListener("click", function () {
-            // Remove active class from all buttons
-            filterButtons.forEach((btn) => btn.classList.remove("active"));
-
-            // Add active class to clicked button
-            this.classList.add("active");
-
-            const filterValue = this.getAttribute("data-filter");
-
-            // Show all if 'all' is selected
-            if (filterValue === "all") {
-              projectCards.forEach((card) => {
-                card.style.display = "block";
-              });
-              return;
-            }
-
-            // Filter based on category
-            projectCards.forEach((card) => {
-              const categories = card.getAttribute("data-category").split(" ");
-
-              if (categories.includes(filterValue)) {
-                card.style.display = "block";
-              } else {
-                card.style.display = "none";
-              }
-            });
+      document.addEventListener('DOMContentLoaded', () => {
+        const pills = document.querySelectorAll('[data-proj-filter]');
+        const cards = document.querySelectorAll('#projectsGrid [data-project-cats]');
+        pills.forEach(p => p.addEventListener('click', () => {
+          pills.forEach(x => x.classList.remove('active'));
+          p.classList.add('active');
+          const f = p.getAttribute('data-proj-filter');
+          cards.forEach(c => {
+            const cats = c.getAttribute('data-project-cats').split(' ');
+            c.classList.toggle('d-none', !(f === 'all' || cats.includes(f)));
           });
-        });
+        }));
+        document.querySelectorAll('[data-lb-src]').forEach(el => el.addEventListener('click', () => {
+          document.getElementById('projLbImg').src = el.getAttribute('data-lb-src');
+          document.getElementById('projLbTitle').textContent = el.getAttribute('data-lb-title');
+          document.getElementById('projLbDesc').textContent = el.getAttribute('data-lb-desc');
+          bootstrap.Modal.getOrCreateInstance(document.getElementById('projLightbox')).show();
+        }));
       });
     </script>
   </body>

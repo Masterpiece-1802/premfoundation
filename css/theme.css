@@ -62,7 +62,7 @@
   --pf-radius-lg: 24px;
   --pf-radius-pill: 999px;
   --pf-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --pf-nav-height: 76px;
+  --pf-nav-height: 70px;
 }
 
 /* JEWEL-TONED MIDNIGHT OBSIDIAN DARK THEME */
@@ -188,8 +188,10 @@ html[lang="hi"] body, html[lang="mr"] body { line-height: 1.75; }
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 1050;
+  display: flex;
+  align-items: center;
   min-height: var(--pf-nav-height);
-  padding: 0.65rem 0;
+  padding: 0.5rem 0;
   background: var(--pf-nav-bg);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   backdrop-filter: blur(18px) saturate(160%);
@@ -200,7 +202,7 @@ html[lang="hi"] body, html[lang="mr"] body { line-height: 1.75; }
 .pf-navbar.scrolled {
   background: var(--pf-nav-bg-scrolled);
   box-shadow: var(--pf-shadow-md);
-  padding: 0.45rem 0;
+  padding: 0.38rem 0;
 }
 
 .pf-nav-inner {
@@ -324,6 +326,7 @@ html[lang="hi"] body, html[lang="mr"] body { line-height: 1.75; }
 }
 
 @media (max-width: 1120px) {
+  :root { --pf-nav-height: 64px; }
   .pf-nav-burger { display: inline-flex; }
   .pf-nav-donate-desktop { display: none; }
   .pf-nav-menu-wrap {
@@ -348,6 +351,9 @@ html[lang="hi"] body, html[lang="mr"] body { line-height: 1.75; }
 }
 @media (min-width: 1121px) { .pf-mobile-donate-item { display: none; } }
 @media (max-width: 520px) {
+  :root { --pf-nav-height: 58px; }
+  .pf-navbar { padding: 0.4rem 0; }
+  .pf-navbar.scrolled { padding: 0.34rem 0; }
   .pf-brand-sub { display: none; }
   .pf-brand-name { font-size: 0.94rem; }
   .pf-brand-logo-wrap { width: 38px; height: 38px; }
@@ -552,17 +558,6 @@ header, footer { position: relative; z-index: 2; }
   border-radius: 50%;
   background: radial-gradient(circle, rgba(245, 196, 81, 0.22), rgba(99, 102, 241, 0.12) 55%, transparent 74%);
   animation: pfBreathe 12s ease-in-out infinite alternate;
-}
-
-.pf-m-bubble {
-  border-radius: 50%;
-  border: 1.5px solid rgba(59, 130, 246, 0.28);
-  background: radial-gradient(circle at 32% 32%, rgba(255, 255, 255, 0.45), rgba(56, 189, 248, 0.12));
-  animation: pfBubbleFloat 17s ease-in-out infinite alternate;
-}
-[data-theme="dark"] .pf-m-bubble {
-  border-color: rgba(125, 211, 252, 0.28);
-  background: radial-gradient(circle at 32% 32%, rgba(125, 211, 252, 0.2), rgba(67, 56, 202, 0.08));
 }
 
 /* Volunteer Rising Light Streaks & Soft Glow Beams (NO bubble circles) */
@@ -1296,13 +1291,6 @@ html[data-pf-page="thank-you"] .pf-ab-4 { background: radial-gradient(circle, rg
 }
 .pf-press-outlet-pill i { color: var(--pf-gold); font-size: 0.72rem; }
 
-.pf-tl-thumb {
-  width: 100%; max-width: 340px; aspect-ratio: 16/10;
-  object-fit: cover; border-radius: 12px; margin-top: 12px;
-  border: 1px solid var(--pf-border);
-  box-shadow: var(--pf-shadow-sm);
-}
-
 .pf-team-qual {
   display: inline-block;
   font-size: 0.74rem; font-weight: 700; letter-spacing: 0.02em;
@@ -1411,7 +1399,6 @@ html[data-pf-page="thank-you"] .pf-ab-4 { background: radial-gradient(circle, rg
 .pf-accordion .accordion-body { color: var(--pf-text-secondary); }
 
 @media (max-width: 576px) {
-  .pf-tl-thumb { max-width: 100%; }
   .pf-partner-pill { font-size: 0.76rem; padding: 6px 11px; }
   .pf-press-outlet-pill { font-size: 0.74rem; padding: 5px 10px; }
 }

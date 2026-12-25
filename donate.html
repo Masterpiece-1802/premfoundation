@@ -55,8 +55,8 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/css/theme.css?v=20261225h" />
-    <link rel="stylesheet" href="/css/donate.css?v=20261225h" />
+    <link rel="stylesheet" href="/css/theme.css?v=20261225j" />
+    <link rel="stylesheet" href="/css/donate.css?v=20261225j" />
     <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
     <script type="application/ld+json">
 {
@@ -327,7 +327,7 @@
         <div class="pf-nav-inner">
           <a class="pf-brand" href="/">
             <span class="pf-brand-logo-wrap">
-              <img src="/images/logo.jpg" alt="Prem Foundation Logo" width="44" height="44" />
+              <img src="/images/logo.jpg" alt="Prem Foundation Logo" width="44" height="44" decoding="async" />
             </span>
             <span class="pf-brand-text">
               <span class="pf-brand-name" data-i18n="brand.name">Prem Foundation</span>
@@ -775,20 +775,20 @@
               </div>
               <div class="col-lg-6">
                 <div class="legacy-gallery-stage" id="legacyGalleryStage">
-                  <img src="/images/donate/1.jpeg" class="active" alt="Premangan Igatpuri Project 1" loading="eager" />
-                  <img src="/images/donate/2.jpeg" alt="Premangan Igatpuri Project 2" loading="lazy" />
-                  <img src="/images/donate/3.jpeg" alt="Premangan Igatpuri Project 3" loading="lazy" />
-                  <img src="/images/donate/4.jpeg" alt="Premangan Igatpuri Project 4" loading="lazy" />
-                  <img src="/images/donate/5.jpeg" alt="Premangan Igatpuri Project 5" loading="lazy" />
-                  <img src="/images/donate/6.jpeg" alt="Premangan Igatpuri Project 6" loading="lazy" />
+                  <img src="/images/donate/1.jpeg" class="active" alt="Premangan Igatpuri Project 1" loading="eager" decoding="async" />
+                  <img src="/images/donate/2.jpeg" alt="Premangan Igatpuri Project 2" loading="lazy" decoding="async" />
+                  <img src="/images/donate/3.jpeg" alt="Premangan Igatpuri Project 3" loading="lazy" decoding="async" />
+                  <img src="/images/donate/4.jpeg" alt="Premangan Igatpuri Project 4" loading="lazy" decoding="async" />
+                  <img src="/images/donate/5.jpeg" alt="Premangan Igatpuri Project 5" loading="lazy" decoding="async" />
+                  <img src="/images/donate/6.jpeg" alt="Premangan Igatpuri Project 6" loading="lazy" decoding="async" />
                 </div>
                 <div class="legacy-thumbs">
-                  <button type="button" class="legacy-thumb active" aria-label="View photo 1"><img src="/images/donate/1.jpeg" alt="" loading="lazy" /></button>
-                  <button type="button" class="legacy-thumb" aria-label="View photo 2"><img src="/images/donate/2.jpeg" alt="" loading="lazy" /></button>
-                  <button type="button" class="legacy-thumb" aria-label="View photo 3"><img src="/images/donate/3.jpeg" alt="" loading="lazy" /></button>
-                  <button type="button" class="legacy-thumb" aria-label="View photo 4"><img src="/images/donate/4.jpeg" alt="" loading="lazy" /></button>
-                  <button type="button" class="legacy-thumb" aria-label="View photo 5"><img src="/images/donate/5.jpeg" alt="" loading="lazy" /></button>
-                  <button type="button" class="legacy-thumb" aria-label="View photo 6"><img src="/images/donate/6.jpeg" alt="" loading="lazy" /></button>
+                  <button type="button" class="legacy-thumb active" aria-label="View photo 1"><img src="/images/donate/1.jpeg" alt="" loading="lazy" decoding="async" /></button>
+                  <button type="button" class="legacy-thumb" aria-label="View photo 2"><img src="/images/donate/2.jpeg" alt="" loading="lazy" decoding="async" /></button>
+                  <button type="button" class="legacy-thumb" aria-label="View photo 3"><img src="/images/donate/3.jpeg" alt="" loading="lazy" decoding="async" /></button>
+                  <button type="button" class="legacy-thumb" aria-label="View photo 4"><img src="/images/donate/4.jpeg" alt="" loading="lazy" decoding="async" /></button>
+                  <button type="button" class="legacy-thumb" aria-label="View photo 5"><img src="/images/donate/5.jpeg" alt="" loading="lazy" decoding="async" /></button>
+                  <button type="button" class="legacy-thumb" aria-label="View photo 6"><img src="/images/donate/6.jpeg" alt="" loading="lazy" decoding="async" /></button>
                 </div>
               </div>
             </div>
@@ -809,7 +809,7 @@
             <div class="row g-4 g-lg-5 align-items-center">
               <div class="col-lg-5 text-center">
                 <div class="qr-frame mb-3">
-                  <img src="/images/donate/qrcode.jpeg" alt="Prem Foundation UPI QR Code" loading="lazy" />
+                  <img src="/images/donate/qrcode.jpeg" alt="Prem Foundation UPI QR Code" loading="lazy" decoding="async" />
                 </div>
                 <p class="small fw-semibold mb-3" style="color:var(--pf-text-secondary)" data-i18n="donate.qr_hint">Scan QR code to donate instantly via any UPI app</p>
                 <div class="d-flex flex-wrap justify-content-center gap-2">
@@ -1088,7 +1088,7 @@
     <!-- Image Lightbox -->
     <div class="pf-modal-overlay" id="donateLightbox" role="dialog" aria-modal="true">
       <button type="button" class="pf-modal-close" data-modal-close aria-label="Close" style="position:fixed;top:20px;right:20px">&times;</button>
-      <img id="donateLightboxImg" src="" alt="Premangan Igatpuri" style="max-width:92vw;max-height:86vh;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,0.6)" />
+      <img id="donateLightboxImg" src="" alt="Premangan Igatpuri" style="max-width:92vw;max-height:86vh;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,0.6)" decoding="async" />
     </div>
 
     <footer class="prem-footer">
@@ -1096,7 +1096,7 @@
         <div class="prem-footer-main">
           <div class="prem-footer-brand">
             <div class="prem-logo-wrapper">
-              <img src="/images/logo.jpg" alt="Prem Foundation" class="prem-logo" width="58" height="58" loading="lazy" />
+              <img src="/images/logo.jpg" alt="Prem Foundation" class="prem-logo" width="58" height="58" loading="lazy" decoding="async" />
             </div>
             <p class="prem-tagline" data-i18n="footer.tagline">Committed to dignity, care, and community service since 2012.</p>
             <div class="prem-social-proof">
@@ -1187,10 +1187,10 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
-    <script src="/js/core.js?v=20261225h" defer></script>
-    <script src="/js/i18n.js?v=20261225h" defer></script>
-    <script src="/js/i18n-pages.js?v=20261225h" defer></script>
-    <script src="/js/forms.js?v=20261225h" defer></script>
-    <script src="/js/donate.js?v=20261225h" defer></script>
+    <script src="/js/core.js?v=20261225j" defer></script>
+    <script src="/js/i18n.js?v=20261225j" defer></script>
+    <script src="/js/i18n-pages.js?v=20261225j" defer></script>
+    <script src="/js/forms.js?v=20261225j" defer></script>
+    <script src="/js/donate.js?v=20261225j" defer></script>
   </body>
 </html>

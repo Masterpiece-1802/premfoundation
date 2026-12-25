@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Initialize and set up resize listener
     equalizeCards(true); // true to store original heights
-    window.addEventListener('resize', () => equalizeCards(true));
+    window.addEventListener('resize', () => equalizeCards(true), { passive: true });
 
     // Tab change handler
     document.querySelectorAll('button[data-bs-toggle="tab"]').forEach(tab => {

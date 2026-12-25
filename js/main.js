@@ -56,7 +56,7 @@ window.addEventListener('scroll', function() {
     navbar.style.backgroundColor = `rgba(20, 15, 45, ${opacity})`;
     navbar.style.backdropFilter = 'blur(16px)';
   }
-});
+}, { passive: true });
 
 // Smooth hover effects
 document.querySelectorAll('.nav-link').forEach(link => {
@@ -83,7 +83,7 @@ window.addEventListener('scroll', debounce(function() {
   } else {
     navbar.classList.remove('scrolled');
   }
-}));
+}), { passive: true });
 
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded', function() {
     premAnimateOnScroll();
     
     // Run on scroll
-    window.addEventListener('scroll', premAnimateOnScroll);
+    window.addEventListener('scroll', premAnimateOnScroll, { passive: true });
 
     // Add click effect to buttons
     document.querySelectorAll('.prem-call-button, .prem-whatsapp-button, .prem-email-button').forEach(button => {

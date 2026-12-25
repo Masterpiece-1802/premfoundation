@@ -355,26 +355,92 @@
     });
   }
 
-  /* -------------------- Global Dynamic Aurora Backdrop -------------------- */
+  /* -------------------- Page-Unique Dynamic Ambient Backdrops -------------------- */
+  function detectPageKey() {
+    const raw = (window.location.pathname || '/').replace(/\/+$/, '').replace(/\.html$/i, '') || '/';
+    if (raw === '/' || raw === '/index') return 'home';
+    const slug = raw.split('/').pop().toLowerCase();
+    const known = ['about', 'donate', 'premangan', 'projects', 'volunteer', 'contact', 'team', 'updates', 'legal', 'thank-you'];
+    return known.includes(slug) ? slug : 'home';
+  }
+
   function initGlobalBackdrop() {
+    const page = detectPageKey();
+    document.documentElement.setAttribute('data-pf-page', page);
     if (document.querySelector('.pf-bg-fx')) return;
+
     const fx = document.createElement('div');
-    fx.className = 'pf-bg-fx';
+    fx.className = `pf-bg-fx pf-fx-${page}`;
     fx.setAttribute('aria-hidden', 'true');
+
+    const motifs = {
+      home:
+        '<span class="pf-motif pf-m-ring" style="width:420px;height:420px;top:14%;left:-110px"></span>' +
+        '<span class="pf-motif pf-m-ring" style="width:320px;height:320px;bottom:10%;right:-80px;animation-direction:reverse"></span>' +
+        '<span class="pf-motif pf-m-dot" style="top:24%;right:14%"></span>' +
+        '<span class="pf-motif pf-m-dot pf-m-sm" style="top:68%;left:12%;animation-delay:-4s"></span>',
+      about:
+        '<span class="pf-motif pf-m-arc" style="width:520px;height:520px;top:8%;right:-180px"></span>' +
+        '<span class="pf-motif pf-m-arc" style="width:420px;height:420px;bottom:6%;left:-160px;animation-delay:-6s"></span>' +
+        '<span class="pf-motif pf-m-line-v" style="left:10%"></span>' +
+        '<span class="pf-motif pf-m-line-v" style="right:10%"></span>',
+      donate:
+        '<span class="pf-motif pf-m-facet" style="width:92px;height:92px;top:22%;left:7%"></span>' +
+        '<span class="pf-motif pf-m-facet" style="width:62px;height:62px;top:58%;right:8%;animation-delay:-5s"></span>' +
+        '<span class="pf-motif pf-m-facet" style="width:44px;height:44px;top:76%;left:20%;animation-delay:-9s"></span>' +
+        '<span class="pf-motif pf-m-spark" style="left:16%;animation-delay:-2s"></span>' +
+        '<span class="pf-motif pf-m-spark" style="left:52%;animation-delay:-7s"></span>' +
+        '<span class="pf-motif pf-m-spark" style="left:82%;animation-delay:-4s"></span>',
+      premangan:
+        '<span class="pf-motif pf-m-petal" style="top:18%;left:10%;animation-delay:-1s"></span>' +
+        '<span class="pf-motif pf-m-petal" style="top:46%;right:9%;animation-delay:-5s"></span>' +
+        '<span class="pf-motif pf-m-petal" style="top:74%;left:18%;animation-delay:-8s"></span>' +
+        '<span class="pf-motif pf-m-halo" style="width:480px;height:480px;bottom:-160px;left:50%;margin-left:-240px"></span>',
+      projects:
+        '<span class="pf-motif pf-m-topo" style="width:520px;height:520px;top:12%;left:-160px"></span>' +
+        '<span class="pf-motif pf-m-topo" style="width:460px;height:460px;bottom:8%;right:-150px;animation-delay:-8s"></span>' +
+        '<span class="pf-motif pf-m-pill-float" style="top:34%;right:10%"></span>' +
+        '<span class="pf-motif pf-m-pill-float" style="top:64%;left:8%;animation-delay:-5s"></span>',
+      volunteer:
+        '<span class="pf-motif pf-m-bubble" style="width:90px;height:90px;left:8%;bottom:12%;animation-delay:-2s"></span>' +
+        '<span class="pf-motif pf-m-bubble" style="width:58px;height:58px;right:10%;top:28%;animation-delay:-6s"></span>' +
+        '<span class="pf-motif pf-m-bubble" style="width:42px;height:42px;left:42%;top:18%;animation-delay:-9s"></span>' +
+        '<span class="pf-motif pf-m-bubble" style="width:74px;height:74px;right:22%;bottom:16%;animation-delay:-4s"></span>',
+      contact:
+        '<span class="pf-motif pf-m-beacon" style="top:28%;left:14%"></span>' +
+        '<span class="pf-motif pf-m-beacon" style="bottom:20%;right:14%;animation-delay:-3s"></span>' +
+        '<span class="pf-motif pf-m-dot" style="top:28%;left:14%"></span>' +
+        '<span class="pf-motif pf-m-dot" style="bottom:20%;right:14%;animation-delay:-3s"></span>',
+      team:
+        '<span class="pf-motif pf-m-halo" style="width:400px;height:400px;top:10%;left:6%"></span>' +
+        '<span class="pf-motif pf-m-halo" style="width:360px;height:360px;bottom:8%;right:6%;animation-delay:-6s"></span>' +
+        '<span class="pf-motif pf-m-facet" style="width:68px;height:68px;top:46%;right:12%;animation-delay:-4s"></span>',
+      updates:
+        '<span class="pf-motif pf-m-pulse-dot" style="top:22%;left:10%"></span>' +
+        '<span class="pf-motif pf-m-pulse-dot" style="top:54%;right:11%;animation-delay:-2.5s"></span>' +
+        '<span class="pf-motif pf-m-pulse-dot" style="bottom:22%;left:26%;animation-delay:-4.5s"></span>' +
+        '<span class="pf-motif pf-m-pill-float" style="top:38%;right:24%;animation-delay:-3s"></span>',
+      legal:
+        '<span class="pf-motif pf-m-line-v" style="left:8%"></span>' +
+        '<span class="pf-motif pf-m-line-v" style="right:8%"></span>' +
+        '<span class="pf-motif pf-m-halo" style="width:380px;height:380px;top:18%;right:-120px;opacity:0.45"></span>',
+      'thank-you':
+        '<span class="pf-motif pf-m-spark" style="left:14%;animation-delay:-1s"></span>' +
+        '<span class="pf-motif pf-m-spark" style="left:30%;animation-delay:-4s"></span>' +
+        '<span class="pf-motif pf-m-spark" style="left:58%;animation-delay:-2.5s"></span>' +
+        '<span class="pf-motif pf-m-spark" style="left:76%;animation-delay:-6s"></span>' +
+        '<span class="pf-motif pf-m-spark" style="left:88%;animation-delay:-3.5s"></span>' +
+        '<span class="pf-motif pf-m-ring" style="width:460px;height:460px;top:12%;left:50%;margin-left:-230px"></span>'
+    };
+
     fx.innerHTML =
       '<div class="pf-aurora-blob pf-ab-1"></div>' +
       '<div class="pf-aurora-blob pf-ab-2"></div>' +
       '<div class="pf-aurora-blob pf-ab-3"></div>' +
       '<div class="pf-aurora-blob pf-ab-4"></div>' +
       '<div class="pf-bg-grid"></div>' +
-      '<div class="pf-bg-floaters">' +
-      '<span class="pf-floater pf-fl-1"></span>' +
-      '<span class="pf-floater pf-fl-2"></span>' +
-      '<span class="pf-floater pf-fl-3"></span>' +
-      '<span class="pf-floater pf-fl-4"></span>' +
-      '<span class="pf-floater pf-fl-5"></span>' +
-      '<span class="pf-floater pf-fl-6"></span>' +
-      '</div>';
+      '<div class="pf-bg-motifs">' + (motifs[page] || motifs.home) + '</div>';
+
     document.body.insertBefore(fx, document.body.firstChild);
   }
 

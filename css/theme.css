@@ -478,35 +478,262 @@ header, footer { position: relative; z-index: 2; }
   opacity: 0.42;
 }
 
-/* Floating Soft 3D Diamond & Bokeh Particles */
-.pf-bg-floaters {
-  position: absolute;
-  inset: 0;
+/* Floating Page-Unique Ambient Motifs (GPU-only, calm & tasteful) */
+.pf-bg-motifs { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.pf-motif { position: absolute; pointer-events: none; }
+
+.pf-m-ring {
+  border-radius: 50%;
+  border: 1.5px solid rgba(201, 138, 8, 0.24);
+  box-shadow: inset 0 0 40px rgba(59, 130, 246, 0.08);
+  animation: pfSpinSlow 32s linear infinite;
 }
-.pf-floater {
-  position: absolute;
-  border-radius: 26%;
-  border: 1.5px solid rgba(201, 138, 8, 0.28);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.32), rgba(59, 130, 246, 0.12));
+[data-theme="dark"] .pf-m-ring { border-color: rgba(245, 196, 81, 0.22); }
+
+.pf-m-arc {
+  border-radius: 50%;
+  border: 1.5px dashed rgba(146, 64, 14, 0.22);
+  animation: pfSlowRotate 48s linear infinite;
+}
+[data-theme="dark"] .pf-m-arc { border-color: rgba(251, 191, 36, 0.2); }
+
+.pf-m-topo {
+  border-radius: 44% 56% 52% 48% / 48% 42% 58% 52%;
+  border: 1.5px solid rgba(13, 148, 136, 0.24);
+  animation: pfTopoMorph 24s ease-in-out infinite alternate;
+}
+[data-theme="dark"] .pf-m-topo { border-color: rgba(45, 212, 191, 0.24); }
+
+.pf-m-facet {
+  border-radius: 22%;
+  border: 1.5px solid rgba(201, 138, 8, 0.34);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.34), rgba(245, 185, 33, 0.14));
   transform: rotate(45deg);
-  animation: pfFloatShape 16s ease-in-out infinite alternate;
+  animation: pfFloatShape 18s ease-in-out infinite alternate;
 }
-[data-theme="dark"] .pf-floater {
-  border-color: rgba(245, 196, 81, 0.26);
-  background: linear-gradient(135deg, rgba(96, 165, 250, 0.16), rgba(245, 196, 81, 0.08));
+[data-theme="dark"] .pf-m-facet {
+  border-color: rgba(245, 196, 81, 0.28);
+  background: linear-gradient(135deg, rgba(245, 196, 81, 0.16), rgba(99, 102, 241, 0.1));
 }
-.pf-fl-1 { width: 84px; height: 84px; top: 18%; left: 6%; animation-duration: 15s; }
-.pf-fl-2 { width: 54px; height: 54px; top: 62%; left: 10%; border-radius: 50%; animation-duration: 19s; animation-delay: -5s; }
-.pf-fl-3 { width: 110px; height: 110px; top: 28%; right: 7%; animation-duration: 21s; animation-delay: -9s; }
-.pf-fl-4 { width: 46px; height: 46px; bottom: 18%; right: 14%; border-radius: 50%; animation-duration: 14s; animation-delay: -3s; }
-.pf-fl-5 { width: 68px; height: 68px; top: 76%; left: 46%; animation-duration: 23s; animation-delay: -11s; }
-.pf-fl-6 { width: 38px; height: 38px; top: 44%; left: 78%; border-radius: 50%; animation-duration: 17s; animation-delay: -7s; }
+
+.pf-m-spark {
+  bottom: -16px;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fde047, #f59e0b);
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.65);
+  animation: pfSparkRise 14s linear infinite;
+}
+
+.pf-m-petal {
+  width: 24px; height: 14px;
+  border-radius: 0 85% 0 85%;
+  background: linear-gradient(135deg, rgba(244, 114, 182, 0.32), rgba(251, 191, 36, 0.26));
+  animation: pfPetalDrift 19s ease-in-out infinite alternate;
+}
+[data-theme="dark"] .pf-m-petal {
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.32), rgba(251, 191, 36, 0.22));
+}
+
+.pf-m-halo {
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 196, 81, 0.22), rgba(99, 102, 241, 0.12) 55%, transparent 74%);
+  animation: pfBreathe 12s ease-in-out infinite alternate;
+}
+
+.pf-m-bubble {
+  border-radius: 50%;
+  border: 1.5px solid rgba(59, 130, 246, 0.28);
+  background: radial-gradient(circle at 32% 32%, rgba(255, 255, 255, 0.45), rgba(56, 189, 248, 0.12));
+  animation: pfBubbleFloat 17s ease-in-out infinite alternate;
+}
+[data-theme="dark"] .pf-m-bubble {
+  border-color: rgba(125, 211, 252, 0.28);
+  background: radial-gradient(circle at 32% 32%, rgba(125, 211, 252, 0.2), rgba(67, 56, 202, 0.08));
+}
+
+.pf-m-beacon {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  border: 2px solid rgba(29, 78, 216, 0.4);
+  margin: -12px 0 0 -12px;
+  animation: pfBeaconPulse 5.5s ease-out infinite;
+}
+[data-theme="dark"] .pf-m-beacon { border-color: rgba(96, 165, 250, 0.45); }
+
+.pf-m-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: #f59e0b;
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.7);
+  margin: -5px 0 0 -5px;
+  animation: pfBreathe 6s ease-in-out infinite alternate;
+}
+.pf-m-dot.pf-m-sm { width: 7px; height: 7px; background: #0d9488; box-shadow: 0 0 14px rgba(13, 148, 136, 0.65); }
+
+.pf-m-pulse-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: rgba(59, 130, 246, 0.55);
+  box-shadow: 0 0 0 8px rgba(59, 130, 246, 0.14);
+  animation: pfBreathe 5s ease-in-out infinite alternate;
+}
+
+.pf-m-pill-float {
+  width: 110px; height: 34px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(13, 148, 136, 0.22);
+  background: rgba(255, 255, 255, 0.16);
+  animation: pfBubbleFloat 15s ease-in-out infinite alternate;
+}
+[data-theme="dark"] .pf-m-pill-float { border-color: rgba(94, 234, 212, 0.2); background: rgba(255, 255, 255, 0.04); }
+
+.pf-m-line-v {
+  top: 0; bottom: 0; width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(201, 138, 8, 0.22) 25%, rgba(29, 78, 216, 0.18) 75%, transparent);
+}
 
 @keyframes pfFloatShape {
   0% { transform: translate3d(0, 0, 0) rotate(25deg) scale(1); }
-  50% { transform: translate3d(22px, -32px, 0) rotate(60deg) scale(1.08); }
-  100% { transform: translate3d(-18px, 24px, 0) rotate(95deg) scale(0.94); }
+  50% { transform: translate3d(20px, -28px, 0) rotate(60deg) scale(1.06); }
+  100% { transform: translate3d(-16px, 22px, 0) rotate(95deg) scale(0.95); }
 }
+@keyframes pfSlowRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes pfTopoMorph {
+  0% { transform: translate3d(0,0,0) scale(1) rotate(0deg); border-radius: 44% 56% 52% 48% / 48% 42% 58% 52%; }
+  100% { transform: translate3d(26px,-22px,0) scale(1.08) rotate(18deg); border-radius: 58% 42% 46% 54% / 42% 58% 44% 56%; }
+}
+@keyframes pfSparkRise {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  18% { opacity: 0.85; }
+  82% { opacity: 0.7; }
+  100% { transform: translateY(-95vh) translateX(28px) scale(1.1); opacity: 0; }
+}
+@keyframes pfPetalDrift {
+  0% { transform: translate3d(0,0,0) rotate(-18deg); }
+  100% { transform: translate3d(28px, 34px, 0) rotate(26deg); }
+}
+@keyframes pfBreathe {
+  0% { transform: scale(0.92); opacity: 0.55; }
+  100% { transform: scale(1.08); opacity: 0.92; }
+}
+@keyframes pfBubbleFloat {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(22px, -30px, 0); }
+}
+@keyframes pfBeaconPulse {
+  0% { transform: scale(0.7); opacity: 0.8; }
+  100% { transform: scale(9.5); opacity: 0; }
+}
+
+/* ==========================================================================
+   UNIQUE COLOR PALETTES & TEXTURES PER PAGE (LIGHT & DARK!)
+   ========================================================================== */
+
+/* ABOUT: Warm Archival Parchment + Sepia Amber + Indigo Linen Diagonal Texture */
+html[data-pf-page="about"] .pf-ab-1 { background: radial-gradient(circle, rgba(217, 119, 6, 0.48), rgba(245, 158, 11, 0.18) 58%, transparent 72%); }
+html[data-pf-page="about"] .pf-ab-2 { background: radial-gradient(circle, rgba(67, 56, 202, 0.36), rgba(99, 102, 241, 0.18) 58%, transparent 72%); }
+html[data-pf-page="about"] .pf-ab-3 { background: radial-gradient(circle, rgba(180, 83, 9, 0.3), rgba(251, 191, 36, 0.16) 58%, transparent 72%); }
+html[data-pf-page="about"] .pf-ab-4 { background: radial-gradient(circle, rgba(51, 65, 85, 0.24), transparent 72%); }
+html[data-pf-page="about"] .pf-bg-grid {
+  background-image: repeating-linear-gradient(135deg, rgba(180, 83, 9, 0.08) 0 1px, transparent 1px 28px);
+  background-size: auto; opacity: 0.7;
+}
+html[data-theme="dark"][data-pf-page="about"] .pf-bg-grid {
+  background-image: repeating-linear-gradient(135deg, rgba(251, 191, 36, 0.07) 0 1px, transparent 1px 28px);
+}
+
+/* DONATE: Champagne Gold + Coral Rose + Emerald Generosity */
+html[data-pf-page="donate"] .pf-ab-1 { background: radial-gradient(circle, rgba(251, 191, 36, 0.62), rgba(245, 158, 11, 0.28) 56%, transparent 72%); }
+html[data-pf-page="donate"] .pf-ab-2 { background: radial-gradient(circle, rgba(244, 63, 94, 0.38), rgba(251, 113, 133, 0.18) 58%, transparent 72%); }
+html[data-pf-page="donate"] .pf-ab-3 { background: radial-gradient(circle, rgba(16, 185, 129, 0.42), rgba(45, 212, 191, 0.18) 58%, transparent 72%); }
+html[data-pf-page="donate"] .pf-ab-4 { background: radial-gradient(circle, rgba(234, 179, 8, 0.36), transparent 70%); }
+html[data-pf-page="donate"] .pf-bg-grid {
+  background-image:
+    radial-gradient(rgba(217, 119, 6, 0.18) 1.4px, transparent 1.4px),
+    radial-gradient(rgba(16, 185, 129, 0.12) 1.1px, transparent 1.1px);
+  background-size: 36px 36px; background-position: 0 0, 18px 18px; opacity: 0.6;
+}
+
+/* PREMANGAN: Serene Sage Emerald + Lotus Peach + Misty Sky */
+html[data-pf-page="premangan"] .pf-ab-1 { background: radial-gradient(circle, rgba(52, 211, 153, 0.46), rgba(16, 185, 129, 0.2) 58%, transparent 72%); }
+html[data-pf-page="premangan"] .pf-ab-2 { background: radial-gradient(circle, rgba(251, 146, 60, 0.34), rgba(253, 186, 116, 0.16) 58%, transparent 72%); }
+html[data-pf-page="premangan"] .pf-ab-3 { background: radial-gradient(circle, rgba(125, 211, 252, 0.42), transparent 70%); }
+html[data-pf-page="premangan"] .pf-ab-4 { background: radial-gradient(circle, rgba(244, 114, 182, 0.28), transparent 70%); }
+html[data-pf-page="premangan"] .pf-bg-grid {
+  background-image: radial-gradient(ellipse 100% 60% at 50% 0%, rgba(16, 185, 129, 0.08), transparent 70%);
+  background-size: 100% 180px; opacity: 0.6;
+}
+
+/* PROJECTS: Living Botanical Teal + Terracotta + Fresh Sky + Topographic Rings */
+html[data-pf-page="projects"] .pf-ab-1 { background: radial-gradient(circle, rgba(20, 184, 166, 0.52), rgba(13, 148, 136, 0.22) 58%, transparent 72%); }
+html[data-pf-page="projects"] .pf-ab-2 { background: radial-gradient(circle, rgba(249, 115, 22, 0.36), rgba(251, 191, 36, 0.18) 58%, transparent 72%); }
+html[data-pf-page="projects"] .pf-ab-3 { background: radial-gradient(circle, rgba(14, 165, 233, 0.42), transparent 70%); }
+html[data-pf-page="projects"] .pf-ab-4 { background: radial-gradient(circle, rgba(132, 204, 22, 0.3), transparent 70%); }
+html[data-pf-page="projects"] .pf-bg-grid {
+  background-image:
+    linear-gradient(rgba(13, 148, 136, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 148, 136, 0.09) 1px, transparent 1px);
+  background-size: 48px 48px; opacity: 0.55;
+}
+
+/* VOLUNTEER: Youth Electric Cyan + Royal Indigo + Marigold */
+html[data-pf-page="volunteer"] .pf-ab-1 { background: radial-gradient(circle, rgba(6, 182, 212, 0.5), rgba(56, 189, 248, 0.22) 58%, transparent 72%); }
+html[data-pf-page="volunteer"] .pf-ab-2 { background: radial-gradient(circle, rgba(99, 102, 241, 0.48), rgba(139, 92, 246, 0.2) 58%, transparent 72%); }
+html[data-pf-page="volunteer"] .pf-ab-3 { background: radial-gradient(circle, rgba(250, 204, 21, 0.42), transparent 70%); }
+html[data-pf-page="volunteer"] .pf-ab-4 { background: radial-gradient(circle, rgba(236, 72, 153, 0.3), transparent 70%); }
+html[data-pf-page="volunteer"] .pf-bg-grid {
+  background-image: repeating-linear-gradient(45deg, rgba(37, 99, 235, 0.07) 0 1px, transparent 1px 32px);
+  background-size: auto; opacity: 0.65;
+}
+
+/* CONTACT: Steel Sapphire + Warm Gold + Slate Teal Signal Rings */
+html[data-pf-page="contact"] .pf-ab-1 { background: radial-gradient(circle, rgba(37, 99, 235, 0.48), rgba(29, 78, 216, 0.2) 58%, transparent 72%); }
+html[data-pf-page="contact"] .pf-ab-2 { background: radial-gradient(circle, rgba(245, 158, 11, 0.42), transparent 70%); }
+html[data-pf-page="contact"] .pf-ab-3 { background: radial-gradient(circle, rgba(15, 118, 110, 0.38), transparent 70%); }
+html[data-pf-page="contact"] .pf-ab-4 { background: radial-gradient(circle, rgba(100, 116, 139, 0.3), transparent 70%); }
+
+/* TEAM: Regal Indigo + Brushed Gold + Pearl Violet Cross-Hatch */
+html[data-pf-page="team"] .pf-ab-1 { background: radial-gradient(circle, rgba(79, 70, 229, 0.48), rgba(129, 140, 248, 0.2) 58%, transparent 72%); }
+html[data-pf-page="team"] .pf-ab-2 { background: radial-gradient(circle, rgba(217, 119, 6, 0.44), rgba(251, 191, 36, 0.18) 58%, transparent 72%); }
+html[data-pf-page="team"] .pf-ab-3 { background: radial-gradient(circle, rgba(192, 132, 252, 0.36), transparent 70%); }
+html[data-pf-page="team"] .pf-ab-4 { background: radial-gradient(circle, rgba(59, 130, 246, 0.3), transparent 70%); }
+html[data-pf-page="team"] .pf-bg-grid {
+  background-image:
+    repeating-linear-gradient(45deg, rgba(79, 70, 229, 0.06) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(-45deg, rgba(201, 138, 8, 0.06) 0 1px, transparent 1px 28px);
+  background-size: auto; opacity: 0.65;
+}
+
+/* UPDATES: Newsroom Azure + Coral + Bright Amber Horizontal Journal Lines */
+html[data-pf-page="updates"] .pf-ab-1 { background: radial-gradient(circle, rgba(14, 165, 233, 0.48), transparent 70%); }
+html[data-pf-page="updates"] .pf-ab-2 { background: radial-gradient(circle, rgba(251, 113, 133, 0.36), transparent 70%); }
+html[data-pf-page="updates"] .pf-ab-3 { background: radial-gradient(circle, rgba(251, 191, 36, 0.4), transparent 70%); }
+html[data-pf-page="updates"] .pf-ab-4 { background: radial-gradient(circle, rgba(99, 102, 241, 0.3), transparent 70%); }
+html[data-pf-page="updates"] .pf-bg-grid {
+  background-image: repeating-linear-gradient(0deg, rgba(14, 165, 233, 0.09) 0 1px, transparent 1px 34px);
+  background-size: auto; opacity: 0.55;
+}
+
+/* LEGAL: Ultra-Calm Statutory Slate & Whisper Teal */
+html[data-pf-page="legal"] .pf-aurora-blob { opacity: 0.34; }
+html[data-theme="dark"][data-pf-page="legal"] .pf-aurora-blob { opacity: 0.28; }
+html[data-pf-page="legal"] .pf-ab-1 { background: radial-gradient(circle, rgba(71, 85, 105, 0.42), transparent 70%); }
+html[data-pf-page="legal"] .pf-ab-2 { background: radial-gradient(circle, rgba(15, 118, 110, 0.34), transparent 70%); }
+html[data-pf-page="legal"] .pf-ab-3 { background: radial-gradient(circle, rgba(30, 58, 138, 0.3), transparent 70%); }
+html[data-pf-page="legal"] .pf-ab-4 { background: radial-gradient(circle, rgba(148, 163, 184, 0.26), transparent 70%); }
+html[data-pf-page="legal"] .pf-bg-grid {
+  background-image:
+    linear-gradient(rgba(71, 85, 105, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(71, 85, 105, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px; opacity: 0.45;
+}
+
+/* THANK YOU: Quiet Celebratory Mint & Champagne Gold */
+html[data-pf-page="thank-you"] .pf-ab-1 { background: radial-gradient(circle, rgba(16, 185, 129, 0.54), transparent 70%); }
+html[data-pf-page="thank-you"] .pf-ab-2 { background: radial-gradient(circle, rgba(251, 191, 36, 0.54), transparent 70%); }
+html[data-pf-page="thank-you"] .pf-ab-3 { background: radial-gradient(circle, rgba(45, 212, 191, 0.42), transparent 70%); }
+html[data-pf-page="thank-you"] .pf-ab-4 { background: radial-gradient(circle, rgba(96, 165, 250, 0.32), transparent 70%); }
 
 .pf-eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
@@ -686,7 +913,7 @@ header, footer { position: relative; z-index: 2; }
 
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
-  .pf-ambient-orb, .pf-3d-ring, .prem-footer::before, .pf-footer-orb, .pf-aurora-blob, .pf-floater { animation: none !important; }
+  .pf-ambient-orb, .pf-3d-ring, .prem-footer::before, .pf-footer-orb, .pf-aurora-blob, .pf-motif { animation: none !important; }
   html { scroll-behavior: auto; }
 }
 

@@ -149,8 +149,11 @@ a:hover { color: var(--pf-gold); }
 html[lang="hi"] body, html[lang="mr"] body { line-height: 1.75; }
 
 /* Ensure Bootstrap modals ALWAYS sit above the fixed navbar (Safari fix!) */
-.modal-backdrop { z-index: 2040 !important; }
-.modal { z-index: 2050 !important; }
+.modal-backdrop { z-index: 2040 !important; background-color: rgba(6, 12, 28, 0.78) !important; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.modal-backdrop.show { opacity: 1 !important; }
+.modal { z-index: 2050 !important; --bs-modal-zindex: 2050; }
+.modal .modal-dialog { margin-top: max(1.25rem, calc(var(--pf-nav-height) * 0.45)); }
+.pf-search-input { padding-left: 2.75rem !important; }
 
 .pf-skip-link {
   position: fixed;

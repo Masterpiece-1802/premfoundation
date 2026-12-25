@@ -1,9 +1,10 @@
 /* ==========================================================================
    ABOUT PAGE CONTROLLER
-   - 45 real press images (Swiper carousel + Safari-safe fallback strip + Modal)
+   - 54 real press images with searchable metadata & topic filters
+     (Swiper carousel + Safari-safe fallback strip + Lightbox with captions)
    - Collapsible Annual Reports, Audit Reports, & Resource Library archives
    - Live searchable & filterable Resource Library (auto-expands matching items!)
-   - Smart preview modal (PDF inline, DOCX/PPTX clean download card)
+   - Smart preview modal (PDF inline + lazy HTML reader for DOCX & PPTX)
    ========================================================================== */
 (function () {
   'use strict';
@@ -14,47 +15,82 @@
     try { return JSON.parse(el.textContent); } catch (e) { return []; }
   }
 
+  function esc(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
   function initPress() {
     const wrapper = document.getElementById('pressSwiperWrapper');
     const swiperEl = document.querySelector('.pressSwiper');
     const grid = document.getElementById('pressGrid');
-    const files = getJsonData('pressFilesData');
-    if (!files.length) return;
+    const metaList = getJsonData('pressMetaData');
+    const fallbackFiles = getJsonData('pressFilesData');
+    const items = metaList.length
+      ? metaList
+      : fallbackFiles.map((fn, i) => ({
+          file: fn,
+          outlet: 'Press Coverage',
+          date: '',
+          title: `Prem Foundation media highlight ${i + 1}`,
+          topic: 'all'
+        }));
+    if (!items.length) return;
 
-    const openLb = (fn) => {
+    const openLb = (item) => {
       const content = document.getElementById('lightboxContent');
+      const cap = document.getElementById('lightboxCaption');
       const dl = document.getElementById('downloadMedia');
       const modalEl = document.getElementById('lightboxModal');
       if (!content || !modalEl || typeof bootstrap === 'undefined') return;
-      const src = `/images/press/${fn}`;
-      content.innerHTML = `<img src="${src}" alt="Press coverage" class="img-fluid rounded-4 mx-auto d-block" style="max-height:82vh;">`;
+      const src = `/images/press/${item.file}`;
+      const altTxt = `${item.outlet}${item.date ? ' (' + item.date + ')' : ''} — ${item.title}`;
+      content.innerHTML = `<img src="${esc(src)}" alt="${esc(altTxt)}" class="img-fluid rounded-4 mx-auto d-block" style="max-height:76vh;">`;
+      if (cap) {
+        cap.classList.remove('d-none');
+        cap.innerHTML = `<strong style="color:#ffd66b">${esc(item.outlet)}${item.date ? ' • ' + esc(item.date) : ''}</strong><div class="small mt-1">${esc(item.title)}</div>`;
+      }
       if (dl) {
         dl.onclick = () => {
           const a = document.createElement('a');
           a.href = src;
-          a.download = fn;
+          a.download = item.file;
           a.click();
         };
       }
       bootstrap.Modal.getOrCreateInstance(modalEl).show();
     };
 
+    const makeCard = (item, i, eagerCount) => {
+      const card = document.createElement('div');
+      card.className = 'press-slide-card';
+      card.setAttribute('data-press-topic', item.topic || 'other');
+      const img = document.createElement('img');
+      img.src = `/images/press/${item.file}`;
+      img.alt = `${item.outlet}${item.date ? ' (' + item.date + ')' : ''} — ${item.title}`;
+      img.loading = i < eagerCount ? 'eager' : 'lazy';
+      img.decoding = i < eagerCount ? 'sync' : 'async';
+      card.appendChild(img);
+
+      const cap = document.createElement('div');
+      cap.className = 'press-slide-cap';
+      const head = item.date ? `${item.outlet} • ${item.date}` : item.outlet;
+      cap.innerHTML = `<strong>${esc(head)}</strong><span>${esc(item.title)}</span>`;
+      card.appendChild(cap);
+      return card;
+    };
+
     if (wrapper) {
       wrapper.innerHTML = '';
       const frag = document.createDocumentFragment();
-      files.forEach((fn, i) => {
+      items.forEach((item, i) => {
         const slide = document.createElement('div');
         slide.className = 'swiper-slide';
-        const card = document.createElement('div');
-        card.className = 'press-slide-card';
-        const img = document.createElement('img');
-        img.src = `/images/press/${fn}`;
-        img.alt = `Prem Foundation media highlight ${i + 1}`;
-        img.loading = i < 6 ? 'eager' : 'lazy';
-        img.decoding = i < 6 ? 'sync' : 'async';
-        card.appendChild(img);
-        slide.appendChild(card);
-        slide.addEventListener('click', () => openLb(fn));
+        slide.appendChild(makeCard(item, i, 6));
+        slide.addEventListener('click', () => openLb(item));
         frag.appendChild(slide);
       });
       wrapper.appendChild(frag);
@@ -63,22 +99,50 @@
     if (grid) {
       grid.innerHTML = '';
       const frag = document.createDocumentFragment();
-      files.forEach((fn, i) => {
-        const item = document.createElement('div');
-        item.className = 'press-slide-card';
-        const img = document.createElement('img');
-        img.src = `/images/press/${fn}`;
-        img.alt = `Press coverage ${i + 1}`;
-        img.loading = i < 12 ? 'eager' : 'lazy';
-        img.decoding = 'async';
-        item.appendChild(img);
-        item.addEventListener('click', () => {
+      const gridItems = [];
+      items.forEach((item, i) => {
+        const card = makeCard(item, i, 12);
+        card.addEventListener('click', () => {
           bootstrap.Modal.getInstance(document.getElementById('viewAllModal'))?.hide();
-          openLb(fn);
+          openLb(item);
         });
-        frag.appendChild(item);
+        gridItems.push({ el: card, item });
+        frag.appendChild(card);
       });
       grid.appendChild(frag);
+
+      // Search & topic filter inside All Media modal
+      const pSearch = document.getElementById('pressSearchInput');
+      const pPills = document.querySelectorAll('[data-press-filter]');
+      const pCount = document.getElementById('pressMatchCount');
+      const pEmpty = document.getElementById('pressEmptyState');
+      let pTopic = 'all';
+
+      const applyPressFilter = () => {
+        const q = (pSearch?.value || '').trim().toLowerCase();
+        let shown = 0;
+        gridItems.forEach(({ el, item }) => {
+          const okTopic = pTopic === 'all' || item.topic === pTopic;
+          const hay = `${item.outlet} ${item.date} ${item.title} ${item.topic}`.toLowerCase();
+          const okQ = !q || hay.includes(q);
+          const show = okTopic && okQ;
+          el.classList.toggle('d-none', !show);
+          if (show) shown++;
+        });
+        if (pCount) pCount.textContent = `${shown} / ${items.length}`;
+        if (pEmpty) pEmpty.classList.toggle('d-none', shown > 0);
+      };
+
+      pPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          pPills.forEach((p) => p.classList.remove('active'));
+          pill.classList.add('active');
+          pTopic = pill.getAttribute('data-press-filter') || 'all';
+          applyPressFilter();
+        });
+      });
+      if (pSearch) pSearch.addEventListener('input', applyPressFilter);
+      applyPressFilter();
     }
 
     if (swiperEl) {
@@ -88,7 +152,7 @@
           new window.Swiper('.pressSwiper', {
             slidesPerView: 1.2,
             spaceBetween: 16,
-            loop: files.length > 4,
+            loop: items.length > 4,
             observer: true,
             observeParents: true,
             autoplay: { delay: 3200, disableOnInteraction: false },
@@ -110,15 +174,72 @@
     }
   }
 
+  let docPreviewsCache = null;
+
+  async function loadDocPreviews() {
+    if (docPreviewsCache) return docPreviewsCache;
+    try {
+      const res = await fetch('/data/doc-previews.json');
+      if (!res.ok) return null;
+      docPreviewsCache = await res.json();
+      return docPreviewsCache;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function renderRichPreview(entry) {
+    if (!entry) return '';
+    let html = `<div class="mb-3 pb-2" style="border-bottom:1px solid var(--pf-border)">
+      <h3 class="h5 fw-bold mb-1">${esc(entry.heading)}</h3>
+      <p class="small mb-0" style="color:var(--pf-text-muted)">${esc(entry.subtitle)}</p>
+    </div>`;
+
+    if (entry.kind === 'stories' && Array.isArray(entry.sections)) {
+      entry.sections.forEach((sec) => {
+        html += `<div class="pf-doc-reader-section"><h4>${esc(sec.title)}</h4>`;
+        if (sec.images && sec.images.length) {
+          html += '<div class="pf-doc-reader-imgs">';
+          sec.images.forEach((src) => {
+            html += `<img src="${esc(src)}" alt="${esc(sec.title)}" loading="lazy" decoding="async" />`;
+          });
+          html += '</div>';
+        }
+        (sec.paragraphs || []).forEach((p) => {
+          html += `<p>${esc(p)}</p>`;
+        });
+        html += '</div>';
+      });
+    } else if (entry.kind === 'slides' && Array.isArray(entry.slides)) {
+      entry.slides.forEach((sl) => {
+        html += `<div class="pf-doc-reader-section"><h4>Slide ${esc(sl.slide)}</h4>`;
+        (sl.lines || []).forEach((ln) => {
+          html += `<p>${esc(ln)}</p>`;
+        });
+        (sl.tables || []).forEach((tbl) => {
+          html += '<div class="table-responsive mb-2"><table class="pf-data-table">';
+          tbl.forEach((row, rIdx) => {
+            const tag = rIdx === 0 ? 'th' : 'td';
+            html += '<tr>' + row.map((cell) => `<${tag}>${esc(cell)}</${tag}>`).join('') + '</tr>';
+          });
+          html += '</table></div>';
+        });
+        html += '</div>';
+      });
+    }
+    return html;
+  }
+
   function initDocPreview() {
     const modalEl = document.getElementById('pdfModal');
     const iframe = document.getElementById('pdfPreview');
+    const htmlBox = document.getElementById('docHtmlPreview');
     const fallback = document.getElementById('docPreviewFallback');
     const dlBtn = document.getElementById('pdfDownloadBtn');
     const titleEl = document.getElementById('pdfModalLabel');
     if (!modalEl) return;
 
-    document.addEventListener('click', (e) => {
+    document.addEventListener('click', async (e) => {
       const btn = e.target.closest('[data-doc-preview]');
       if (!btn) return;
       const url = btn.getAttribute('data-doc-preview');
@@ -129,30 +250,49 @@
       if (dlBtn) dlBtn.href = url;
 
       if (ext === 'pdf') {
+        if (htmlBox) { htmlBox.classList.add('d-none'); htmlBox.innerHTML = ''; }
+        if (fallback) fallback.classList.add('d-none');
         if (iframe) {
           iframe.parentElement.classList.remove('d-none');
           iframe.src = encodeURI(url) + '#view=FitH';
         }
-        if (fallback) fallback.classList.add('d-none');
-      } else {
-        if (iframe) {
-          iframe.src = '';
-          iframe.parentElement.classList.add('d-none');
+        if (typeof bootstrap !== 'undefined') {
+          bootstrap.Modal.getOrCreateInstance(modalEl).show();
         }
+        return;
+      }
+
+      // Inline readable HTML preview for DOCX / PPTX (falls back cleanly if unavailable)
+      if (iframe) {
+        iframe.src = '';
+        iframe.parentElement.classList.add('d-none');
+      }
+      if (fallback) fallback.classList.add('d-none');
+      if (htmlBox) {
+        htmlBox.classList.remove('d-none');
+        htmlBox.innerHTML = '<div class="text-center py-5" style="color:var(--pf-text-muted)"><i class="fas fa-spinner fa-spin fa-2x mb-2"></i><p class="small mb-0">Loading readable preview...</p></div>';
+      }
+      if (typeof bootstrap !== 'undefined') {
+        bootstrap.Modal.getOrCreateInstance(modalEl).show();
+      }
+
+      const data = await loadDocPreviews();
+      const entry = data && data[url];
+      if (entry && htmlBox) {
+        htmlBox.innerHTML = renderRichPreview(entry);
+      } else {
+        if (htmlBox) { htmlBox.classList.add('d-none'); htmlBox.innerHTML = ''; }
         if (fallback) {
           fallback.classList.remove('d-none');
           const info = fallback.querySelector('#docFallbackMeta');
           if (info) info.textContent = `${ext.toUpperCase()} presentation/document files are best viewed after downloading.`;
         }
       }
-
-      if (typeof bootstrap !== 'undefined') {
-        bootstrap.Modal.getOrCreateInstance(modalEl).show();
-      }
     });
 
     modalEl.addEventListener('hidden.bs.modal', () => {
       if (iframe) iframe.src = '';
+      if (htmlBox) { htmlBox.innerHTML = ''; htmlBox.classList.add('d-none'); }
     });
   }
 

@@ -30,7 +30,7 @@
     <meta property="og:title" content="Recent Activities & Updates | Prem Foundation Nashik" />
     <meta property="og:description" content="Explore Prem Foundation Nashik's latest events, community drives, rural women workshops, health camps, and Premangan Old Age Home activity updates." />
     <meta property="og:image" content="https://premfoundation.co.in/images/hero-bg.jpeg" />
-    <meta property=\"og:image:alt\" content=\"Recent Activities & Updates | Prem Foundation Nashik\" />
+    <meta property="og:image:alt" content="Recent Activities & Updates | Prem Foundation Nashik" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:site_name" content="Prem Foundation" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -55,8 +55,8 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/css/theme.css?v=20261225m" />
-    <link rel="stylesheet" href="/css/pages.css?v=20261225m" />
+    <link rel="stylesheet" href="/css/theme.css?v=20261225o" />
+    <link rel="stylesheet" href="/css/pages.css?v=20261225o" />
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
 <style>
@@ -861,8 +861,8 @@
       /* Notification */
       .notification {
         position: fixed;
-        top: 30px;
-        right: 30px;
+        top: calc(var(--pf-nav-height, 70px) + 14px);
+        right: 20px;
         padding: 1rem 1.5rem;
         border-radius: var(--border-radius);
         background: var(--success);
@@ -1266,6 +1266,7 @@
         box-shadow: 0 8px 22px rgba(15, 23, 42, 0.28) !important;
         z-index: 970 !important;
       }
+      @media (max-width: 768px) { .admin-floating-btn { left: 12px !important; bottom: calc(66px + env(safe-area-inset-bottom, 0px)) !important; } }
       .modal, .share-modal, .admin-panel { color: var(--pf-text); }
     </style>
     <script type="application/ld+json">
@@ -1574,6 +1575,22 @@
           <p class="pf-section-subtitle" data-i18n="upd.hl_sub">Official activities, press features, workshops, and published reports compiled from our archives.</p>
         </div>
         <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <article class="pf-card h-100 overflow-hidden d-flex flex-column">
+              <div style="width:100%;aspect-ratio:16/10;background:#09142c;overflow:hidden">
+                <video controls playsinline preload="none" poster="/images/events/nari-paddy-harvester-poster.jpg" style="width:100%;height:100%;object-fit:cover;display:block" aria-label="NARI Adivasi Women FPC Paddy Harvesting Machine Launch Video">
+                  <source src="/videos/events/nari-paddy-harvester-2026.mp4" type="video/mp4" />
+                  Your browser does not support video playback.
+                </video>
+              </div>
+              <div class="p-4 flex-grow-1 d-flex flex-column">
+                <div class="small fw-bold mb-1" style="color:var(--pf-gold)"><i class="fas fa-video me-1"></i> <span data-i18n="upd.vid_badge">Phase 2 Video • Igatpuri</span></div>
+                <h3 class="h6 fw-bold mb-2" data-i18n="upd.h19_t">NARI Women FPC — Paddy Harvester Machine Launch</h3>
+                <p class="small flex-grow-1 mb-3" style="color:var(--pf-text-muted)" data-i18n="upd.h19_p">Inauguration and live field demonstration of the Krishitek paddy-harvesting machine purchased by NARI Adivasi Women Farmer Producer Company (Igatpuri) under Phase 2, supported by IndiGo Airlines CSR &amp; AFARM Pune.</p>
+                <a href="/projects#flagship" class="pf-btn pf-btn-outline w-100" style="padding:8px 14px;min-height:38px;font-size:0.84rem"><i class="fas fa-seedling"></i> <span data-i18n="upd.view_flagship">Explore Igatpuri Flagship →</span></a>
+              </div>
+            </article>
+          </div>
           <div class="col-md-6 col-lg-4">
             <article class="pf-card h-100 overflow-hidden d-flex flex-column">
               <img src="/images/events/afarm-drought-2026-1.jpg" alt="AFARM Pune Drought Relief Planning Consultation Meeting" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;cursor:pointer" decoding="async" data-ev-gallery="afarmdrought" />
@@ -2055,9 +2072,9 @@
       <a href="tel:+919970559373" class="pf-fab pf-fab-call" aria-label="Call Prem Foundation" title="Call +91 99705 59373"><i class="fas fa-phone-alt"></i></a>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
-    <script src="/js/core.js?v=20261225m" defer></script>
-    <script src="/js/i18n.js?v=20261225m" defer></script>
-    <script src="/js/i18n-pages.js?v=20261225m" defer></script>
+    <script src="/js/core.js?v=20261225o" defer></script>
+    <script src="/js/i18n.js?v=20261225o" defer></script>
+    <script src="/js/i18n-pages.js?v=20261225o" defer></script>
     <script>
       // Firebase Configuration
       const firebaseConfig = {

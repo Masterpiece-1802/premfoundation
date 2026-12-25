@@ -52,8 +52,8 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/css/theme.css?v=20261225b" />
-    <link rel="stylesheet" href="/css/donate.css?v=20261225b" />
+    <link rel="stylesheet" href="/css/theme.css?v=20261225c" />
+    <link rel="stylesheet" href="/css/donate.css?v=20261225c" />
     <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
     <script type="application/ld+json">
 {
@@ -107,7 +107,7 @@
         "@type": "Person",
         "name": "Mr. Raju Keshav Shirsath",
         "jobTitle": "Founder & President",
-        "description": "Social work leader since 1992 with 34+ years of experience driving community development across Maharashtra.",
+        "description": "Social work leader since 1994 with 32+ years of experience driving community development across Maharashtra.",
         "sameAs": [
           "https://www.facebook.com/raju.shirsath.948"
         ]
@@ -466,15 +466,6 @@
                     <input type="number" id="custom-amount" class="form-control" min="100" value="1000" placeholder="Enter amount" required />
                   </div>
 
-                  <!-- Live 80G Tax Savings Calculator -->
-                  <div class="donate-tax-calc" aria-live="polite">
-                    <div class="d-flex justify-content-between align-items-center gap-2">
-                      <span class="small fw-semibold"><i class="fas fa-calculator me-1" style="color:var(--pf-gold)"></i><span data-i18n="donate.tax_calc_label">Eligible 80G Deduction (50%)</span></span>
-                      <strong id="taxDeductionAmount" style="color:var(--pf-emerald);font-size:1.05rem">₹500</strong>
-                    </div>
-                    <div class="donate-tax-disclaimer" data-i18n="donate.tax_calc_note">Estimated deduction under Section 80G • Subject to Income Tax Act rules</div>
-                  </div>
-
                   <!-- Creative Occasion / Dedication Selector -->
                   <div class="mb-3">
                     <label class="form-label small fw-bold mb-2" data-i18n="donate.occasion_label">Dedicate Your Gift (Optional)</label>
@@ -653,10 +644,10 @@
               <table class="campaign-table-modern">
                 <thead>
                   <tr>
-                    <th>Campaign</th>
-                    <th>Details</th>
-                    <th>Amount</th>
-                    <th>Action</th>
+                    <th data-i18n="donate.th_campaign">Campaign</th>
+                    <th data-i18n="donate.th_details">Details</th>
+                    <th data-i18n="donate.th_amount">Amount</th>
+                    <th data-i18n="donate.th_action">Action</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -905,11 +896,11 @@
             <p class="pf-section-subtitle" data-i18n="donate.certs_sub">Prem Foundation is a trusted, registered, and transparent organization.</p>
           </div>
           <div class="row g-4 justify-content-center">
-            <div class="col-sm-6 col-lg-4" data-reveal><div class="cert-card-modern"><div class="cert-card-icon"><i class="fas fa-file-invoice-dollar"></i></div><h3 class="h5 fw-bold">80G Certification</h3><p class="small flex-grow-1" style="color:var(--pf-text-muted)">Tax exemption under Section 80G of the Income Tax Act (AACTP1680MF20218)</p><button type="button" class="pf-btn pf-btn-outline mt-2" data-cert="80g" data-i18n="donate.view_cert">View Certificate</button></div></div>
-            <div class="col-sm-6 col-lg-4" data-reveal data-reveal-delay="60"><div class="cert-card-modern"><div class="cert-card-icon"><i class="fas fa-hand-holding-heart"></i></div><h3 class="h5 fw-bold">12A Registration</h3><p class="small flex-grow-1" style="color:var(--pf-text-muted)">Perpetual tax exemption on charitable income (AACTP1680ME20210)</p><button type="button" class="pf-btn pf-btn-outline mt-2" data-cert="12a" data-i18n="donate.view_cert">View Certificate</button></div></div>
-            <div class="col-sm-6 col-lg-4" data-reveal data-reveal-delay="120"><div class="cert-card-modern"><div class="cert-card-icon"><i class="fas fa-award"></i></div><h3 class="h5 fw-bold">NITI Aayog Darpan ID</h3><p class="small flex-grow-1" style="color:var(--pf-text-muted)">Officially recognized by Government of India (MH/2017/0118695)</p><button type="button" class="pf-btn pf-btn-outline mt-2" data-cert="darpan" data-i18n="donate.view_cert">View Certificate</button></div></div>
-            <div class="col-sm-6 col-lg-4" data-reveal><div class="cert-card-modern"><div class="cert-card-icon"><i class="fas fa-building"></i></div><h3 class="h5 fw-bold">CSR-1 Approved</h3><p class="small flex-grow-1" style="color:var(--pf-text-muted)">Eligible for Corporate Social Responsibility funding (CSR00000768)</p><button type="button" class="pf-btn pf-btn-outline mt-2" data-cert="csr" data-i18n="donate.view_cert">View Certificate</button></div></div>
-            <div class="col-sm-6 col-lg-4" data-reveal data-reveal-delay="60"><div class="cert-card-modern"><div class="cert-card-icon"><i class="fas fa-landmark"></i></div><h3 class="h5 fw-bold">Trust Registration</h3><p class="small flex-grow-1" style="color:var(--pf-text-muted)">Maharashtra Public Trusts Act, 1950 (F/13525/NASHIK • 21 Feb 2012)</p><button type="button" class="pf-btn pf-btn-outline mt-2" data-cert="registration" data-i18n="donate.view_cert">View Certificate</button></div></div>
+            <div class="col-sm-6 col-lg-4" data-reveal><div class="cert-card-modern"><div class="cert-card-icon"><i class="fas fa-file-invoice-dollar"></i></div><h3 class="h5 fw-bold" data-i18n="donate.cert1_t">80G Certification</h3><p class="small flex-grow-1" style="color:var(--pf-text-muted)" data-i18n="donate.cert1_p">Tax exemption under Section 80G of the Income Tax Act (AACTP1680MF20218)</p><button type="button" class="pf-btn pf-btn-outline mt-2" data-cert="80g" data-i18n="donate.view_cert">View Certificate</button></div></div>
+            <div class="col-sm-6 col-lg-4" data-reveal data-reveal-delay="60"><div class="cert-card-modern"><div class="cert-card-icon"><i class="fas fa-hand-holding-heart"></i></div><h3 class="h5 fw-bold" data-i18n="donate.cert2_t">12A Registration</h3><p class="small flex-grow-1" style="color:var(--pf-text-muted)" data-i18n="donate.cert2_p">Perpetual tax exemption on charitable income (AACTP1680ME20210)</p><button type="button" class="pf-btn pf-btn-outline mt-2" data-cert="12a" data-i18n="donate.view_cert">View Certificate</button></div></div>
+            <div class="col-sm-6 col-lg-4" data-reveal data-reveal-delay="120"><div class="cert-card-modern"><div class="cert-card-icon"><i class="fas fa-award"></i></div><h3 class="h5 fw-bold" data-i18n="donate.cert3_t">NITI Aayog Darpan ID</h3><p class="small flex-grow-1" style="color:var(--pf-text-muted)" data-i18n="donate.cert3_p">Officially recognized by Government of India (MH/2017/0118695)</p><button type="button" class="pf-btn pf-btn-outline mt-2" data-cert="darpan" data-i18n="donate.view_cert">View Certificate</button></div></div>
+            <div class="col-sm-6 col-lg-4" data-reveal><div class="cert-card-modern"><div class="cert-card-icon"><i class="fas fa-building"></i></div><h3 class="h5 fw-bold" data-i18n="donate.cert4_t">CSR-1 Approved</h3><p class="small flex-grow-1" style="color:var(--pf-text-muted)" data-i18n="donate.cert4_p">Eligible for Corporate Social Responsibility funding (CSR00000768)</p><button type="button" class="pf-btn pf-btn-outline mt-2" data-cert="csr" data-i18n="donate.view_cert">View Certificate</button></div></div>
+            <div class="col-sm-6 col-lg-4" data-reveal data-reveal-delay="60"><div class="cert-card-modern"><div class="cert-card-icon"><i class="fas fa-landmark"></i></div><h3 class="h5 fw-bold" data-i18n="donate.cert5_t">Trust Registration</h3><p class="small flex-grow-1" style="color:var(--pf-text-muted)" data-i18n="donate.cert5_p">Maharashtra Public Trusts Act, 1950 (F/13525/NASHIK • 21 Feb 2012)</p><button type="button" class="pf-btn pf-btn-outline mt-2" data-cert="registration" data-i18n="donate.view_cert">View Certificate</button></div></div>
           </div>
         </div>
       </section>
@@ -1031,7 +1022,12 @@
           <div class="mb-3"><label for="phone" class="form-label" data-i18n="donate.m_phone">Phone Number</label><input type="tel" id="phone" class="form-control" required placeholder="Enter your phone number" /></div>
           <div class="mb-3"><label for="amount" class="form-label" data-i18n="donate.m_amount">Amount (₹)</label><input type="number" id="amount" class="form-control" min="100" required placeholder="Enter amount" /></div>
           <div class="mb-3" id="premangan-field" style="display:none"><label for="room-name" class="form-label" data-i18n="donate.m_room">Room Name (for Premangan)</label><input type="text" id="room-name" class="form-control" placeholder="Name to display on the room" /></div>
-          <div class="mb-4"><label for="pan" class="form-label" data-i18n="donate.m_pan">PAN Number (optional, for 80G)</label><input type="text" id="pan" class="form-control text-uppercase" placeholder="ABCDE1234F" /></div>
+          <div class="mb-3"><label for="pan" class="form-label" data-i18n="donate.m_pan">PAN Number (optional, for 80G)</label><input type="text" id="pan" class="form-control text-uppercase" placeholder="ABCDE1234F" /></div>
+          <div class="form-check mb-4 p-3 rounded-3" style="background:var(--pf-surface-2);border:1px solid var(--pf-border);padding-left:2.4rem!important">
+            <input type="checkbox" class="form-check-input" id="anonymous-donor" />
+            <label class="form-check-label small fw-semibold d-block" for="anonymous-donor" data-i18n="donate.m_anon">Hide my name as donor (Anonymous donation)</label>
+            <span class="d-block" style="font-size:0.74rem;color:var(--pf-text-muted)" data-i18n="donate.m_anon_hint">Your real name &amp; PAN remain private for receipt records; you will be shown as Anonymous Donor.</span>
+          </div>
           <button type="button" id="razorpay-btn" class="pf-btn pf-btn-gold w-100" style="padding:13px">
             <i class="fas fa-lock"></i> <span data-i18n="donate.modal_pay">Proceed to Secure Payment</span>
           </button>
@@ -1050,7 +1046,7 @@
         <div id="cert-modal-content"></div>
         <div class="mt-4 text-center">
           <a href="#" id="cert-pdf-link" target="_blank" rel="noopener noreferrer" class="pf-btn pf-btn-primary">
-            <i class="fas fa-file-pdf"></i> View Full Certificate PDF
+            <i class="fas fa-file-pdf"></i> <span data-i18n="donate.view_cert_pdf">View Full Certificate PDF</span>
           </a>
         </div>
       </div>
@@ -1073,7 +1069,7 @@
             <div class="prem-social-proof">
               <div class="prem-trust-badge">
                 <i class="fas fa-certificate"></i>
-                <span data-i18n="footer.badge_exp">34+ Years Leadership Experience</span>
+                <span data-i18n="footer.badge_exp">32+ Years Leadership Experience</span>
               </div>
               <div class="prem-trust-badge">
                 <i class="fas fa-calendar-check"></i>
@@ -1158,10 +1154,10 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="/js/core.js?v=20261225b"></script>
-    <script src="/js/i18n.js?v=20261225b"></script>
-    <script src="/js/i18n-pages.js?v=20261225b"></script>
-    <script src="/js/forms.js?v=20261225b"></script>
-    <script src="/js/donate.js?v=20261225b"></script>
+    <script src="/js/core.js?v=20261225c"></script>
+    <script src="/js/i18n.js?v=20261225c"></script>
+    <script src="/js/i18n-pages.js?v=20261225c"></script>
+    <script src="/js/forms.js?v=20261225c"></script>
+    <script src="/js/donate.js?v=20261225c"></script>
   </body>
 </html>

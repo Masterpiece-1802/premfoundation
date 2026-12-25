@@ -135,20 +135,6 @@
   flex-shrink: 0;
 }
 
-.donate-tax-calc {
-  background: linear-gradient(135deg, var(--pf-gold-soft), var(--pf-emerald-soft));
-  border: 1px solid rgba(200, 150, 30, 0.32);
-  border-radius: 14px;
-  padding: 11px 14px;
-  margin-bottom: 14px;
-}
-
-.donate-tax-disclaimer {
-  font-size: 0.71rem;
-  color: var(--pf-text-muted);
-  margin-top: 3px;
-}
-
 .occasion-pills {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

@@ -280,18 +280,29 @@
     const wrap = document.getElementById('pmFallingLeaves');
     if (!wrap) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const count = 14;
-    for (let i = 0; i < count; i++) {
+    const classes = ['lf-amber', 'lf-gold', 'lf-green'];
+    for (let i = 0; i < 16; i++) {
       const leaf = document.createElement('span');
-      leaf.className = 'pm-leaf';
-      const size = 9 + (i % 5) * 2;
-      leaf.style.left = `${(i * 7.3) % 100}%`;
+      leaf.className = `pm-leaf ${classes[i % 3]}`;
+      const size = 10 + (i % 5) * 2.5;
+      leaf.style.left = `${(i * 6.4) % 98}%`;
       leaf.style.width = `${size}px`;
       leaf.style.height = `${size}px`;
-      leaf.style.animationDuration = `${8 + (i % 6) * 2.1}s`;
-      leaf.style.animationDelay = `-${(i * 1.3) % 9}s`;
+      leaf.style.animationDuration = `${9 + (i % 6) * 2.2}s`;
+      leaf.style.animationDelay = `-${(i * 1.4) % 11}s`;
       wrap.appendChild(leaf);
     }
+  }
+
+  function initIgatpuriMiniGallery() {
+    const imgs = document.querySelectorAll('#pmIgaMiniGallery .gallery-image');
+    if (imgs.length < 2) return;
+    let idx = 0;
+    setInterval(() => {
+      imgs[idx].classList.remove('active');
+      idx = (idx + 1) % imgs.length;
+      imgs[idx].classList.add('active');
+    }, 3400);
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -300,5 +311,6 @@
     initAdmissionPayment();
     initIgatpuriDonation();
     initFallingLeaves();
+    initIgatpuriMiniGallery();
   });
 })();

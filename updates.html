@@ -52,8 +52,8 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/css/theme.css?v=20261225b" />
-    <link rel="stylesheet" href="/css/pages.css?v=20261225b" />
+    <link rel="stylesheet" href="/css/theme.css?v=20261225c" />
+    <link rel="stylesheet" href="/css/pages.css?v=20261225c" />
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
 <style>
@@ -1317,7 +1317,7 @@
         "@type": "Person",
         "name": "Mr. Raju Keshav Shirsath",
         "jobTitle": "Founder & President",
-        "description": "Social work leader since 1992 with 34+ years of experience driving community development across Maharashtra.",
+        "description": "Social work leader since 1994 with 32+ years of experience driving community development across Maharashtra.",
         "sameAs": [
           "https://www.facebook.com/raju.shirsath.948"
         ]
@@ -1533,15 +1533,15 @@
     </header>
     <main id="main-content">
     <div class="page-container">
-      <h1 class="page-title">Our Recent Activities</h1>
+      <h1 class="page-title" data-i18n="upd.title">Our Recent Activities</h1>
 
       <div class="controls-container">
         <div class="sort-controls">
           <button id="sort-newest" class="sort-btn active">
-            <i class="fas fa-arrow-down"></i> Newest
+            <i class="fas fa-arrow-down"></i> <span data-i18n="upd.newest">Newest</span>
           </button>
           <button id="sort-oldest" class="sort-btn">
-            <i class="fas fa-arrow-up"></i> Oldest
+            <i class="fas fa-arrow-up"></i> <span data-i18n="upd.oldest">Oldest</span>
           </button>
         </div>
 
@@ -1552,6 +1552,7 @@
             id="search-input"
             class="search-input"
             placeholder="Search activities..."
+            data-i18n-placeholder="upd.search_ph"
           />
         </div>
       </div>
@@ -1853,7 +1854,7 @@
             <div class="prem-social-proof">
               <div class="prem-trust-badge">
                 <i class="fas fa-certificate"></i>
-                <span data-i18n="footer.badge_exp">34+ Years Leadership Experience</span>
+                <span data-i18n="footer.badge_exp">32+ Years Leadership Experience</span>
               </div>
               <div class="prem-trust-badge">
                 <i class="fas fa-calendar-check"></i>
@@ -1937,9 +1938,9 @@
       <a href="tel:+919970559373" class="pf-fab pf-fab-call" aria-label="Call Prem Foundation" title="Call +91 99705 59373"><i class="fas fa-phone-alt"></i></a>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="/js/core.js?v=20261225b"></script>
-    <script src="/js/i18n.js?v=20261225b"></script>
-    <script src="/js/i18n-pages.js?v=20261225b"></script>
+    <script src="/js/core.js?v=20261225c"></script>
+    <script src="/js/i18n.js?v=20261225c"></script>
+    <script src="/js/i18n-pages.js?v=20261225c"></script>
     <script>
       // Firebase Configuration
       const firebaseConfig = {

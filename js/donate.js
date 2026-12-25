@@ -120,7 +120,9 @@
     const rawAmt = parseFloat(document.getElementById('amount').value);
     const pan = document.getElementById('pan').value.trim().toUpperCase();
     const roomName = document.getElementById('room-name').value.trim();
-    const donationType = document.getElementById('donation-type').value;
+    const baseDonationType = document.getElementById('donation-type').value;
+    const isAnonymous = Boolean(document.getElementById('anonymous-donor')?.checked);
+    const donationType = isAnonymous ? `${baseDonationType} [Anonymous Donor]` : baseDonationType;
 
     if (!name || !email || !phone || isNaN(rawAmt)) {
       window.pfToast('Please fill all required fields.', 'fas fa-exclamation-circle');
@@ -156,6 +158,7 @@
           roomName,
           paymentId: response.razorpay_payment_id,
           donationType,
+          anonymous: isAnonymous,
           razorpayOrderId: response.razorpay_order_id,
           razorpaySignature: response.razorpay_signature
         });
@@ -197,7 +200,6 @@
     const customInput = document.getElementById('custom-amount');
     const impactBox = document.getElementById('impactPreviewText');
     const impactIcon = document.getElementById('impactPreviewIcon');
-    const taxOut = document.getElementById('taxDeductionAmount');
     const chips = document.querySelectorAll('.amount-chip');
     const occasionPills = document.querySelectorAll('.occasion-pill');
     const dedWrap = document.getElementById('dedicationInputWrap');
@@ -209,10 +211,6 @@
       const info = getImpactText(amt);
       if (impactBox) impactBox.textContent = info.text;
       if (impactIcon) impactIcon.className = info.icon;
-      if (taxOut) {
-        const relief = Math.round(amt * 0.5);
-        taxOut.textContent = `₹${relief.toLocaleString('en-IN')}`;
-      }
     }
 
     occasionPills.forEach((pill) => {

@@ -52,8 +52,8 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/css/theme.css?v=20261225b" />
-    <link rel="stylesheet" href="/css/premangan.css?v=20261225b" />
+    <link rel="stylesheet" href="/css/theme.css?v=20261225c" />
+    <link rel="stylesheet" href="/css/premangan.css?v=20261225c" />
     <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
     <script type="application/ld+json">
 {
@@ -107,7 +107,7 @@
         "@type": "Person",
         "name": "Mr. Raju Keshav Shirsath",
         "jobTitle": "Founder & President",
-        "description": "Social work leader since 1992 with 34+ years of experience driving community development across Maharashtra.",
+        "description": "Social work leader since 1994 with 32+ years of experience driving community development across Maharashtra.",
         "sameAs": [
           "https://www.facebook.com/raju.shirsath.948"
         ]
@@ -942,41 +942,76 @@
         </div>
       </section>
 
-      <!-- Premangan Igatpuri Upcoming Project (Restored Animated Nature Scenery!) -->
-      <section id="new-premangan" class="pf-section">
-        <div class="container">
-          <div class="pm-igatpuri" data-reveal="scale">
-            <div class="pm-scenery" aria-hidden="true">
-              <div class="pm-cloud pm-cloud-1"></div>
-              <div class="pm-cloud pm-cloud-2"></div>
-              <div class="pm-cloud pm-cloud-3"></div>
-              <div class="pm-mountain pm-mountain-back"></div>
-              <div class="pm-mountain pm-mountain-front"></div>
-              <div class="pm-leaves" id="pmFallingLeaves"></div>
-            </div>
-            <div class="row g-4 g-lg-5 align-items-center position-relative" style="z-index:2">
-              <div class="col-lg-6">
-                <span class="pf-hero-eyebrow mb-3" style="background:rgba(45,212,191,0.18);border-color:rgba(45,212,191,0.48);color:#5eead4"><i class="fas fa-mountain"></i> <span data-i18n="pm.iga_badge">Coming Soon</span></span>
-                <h2 class="pf-section-title text-white mb-2" data-i18n="pm.iga_title">Premangan Igatpuri</h2>
-                <p class="lead mb-3" style="color:#ccfbf1" data-i18n="pm.iga_sub">A new sanctuary for golden years amidst nature's embrace</p>
-                <ul class="list-unstyled mb-4" style="color:#e2e8f0">
-                  <li class="mb-2"><i class="fas fa-mountain text-warning me-2"></i> <span data-i18n="pm.iga_l1">Serene location in Ambewadi, Igatpuri</span></li>
-                  <li class="mb-2"><i class="fas fa-tree text-warning me-2"></i> <span data-i18n="pm.iga_l2">Surrounded by lush greenery and hills</span></li>
-                  <li class="mb-2"><i class="fas fa-home text-warning me-2"></i> <span data-i18n="pm.iga_l3">Modern facilities with traditional warmth</span></li>
-                </ul>
-                <div class="d-flex flex-wrap gap-2">
-                  <button type="button" class="pf-btn pf-btn-gold" data-bs-toggle="modal" data-bs-target="#newPremanganModal"><i class="fas fa-hand-holding-heart"></i> <span data-i18n="pm.iga_support">Support Igatpuri Project</span></button>
-                  <a href="https://maps.app.goo.gl/bN1GivVcyx4Lr6PH6" target="_blank" rel="noopener noreferrer" class="pf-btn pf-btn-ghost-light"><i class="fas fa-map-marker-alt"></i> <span data-i18n="pm.iga_map">View Site Map</span></a>
+      <!-- Premangan Igatpuri Upcoming Project (Restored Full-Bleed Original Layout!) -->
+      <section id="new-premangan" class="pm-igatpuri-full position-relative overflow-hidden">
+        <!-- Animated Scenery Background -->
+        <div class="premangan-bg" aria-hidden="true">
+          <div class="mountain-range-back"></div>
+          <div class="mountain-range"></div>
+          <div class="clouds">
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+          </div>
+          <div class="greenery">
+            <div class="tree tree-1"></div>
+            <div class="tree tree-2"></div>
+            <div class="tree tree-3"></div>
+            <div class="bush bush-1"></div>
+            <div class="bush bush-2"></div>
+          </div>
+          <div class="falling-leaves" id="pmFallingLeaves"></div>
+        </div>
+
+        <div class="container position-relative" style="z-index:2">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-7">
+              <div class="new-premangan-content">
+                <span class="pre-badge" data-i18n="pm.iga_badge">Coming Soon</span>
+                <h2 class="display-5 fw-bold mb-2" data-i18n="pm.iga_title">Premangan Igatpuri</h2>
+                <p class="lead mb-3" style="color:#e6f9f0" data-i18n="pm.iga_sub">A new sanctuary for golden years amidst nature's embrace</p>
+
+                <div class="project-highlights mb-3">
+                  <div class="highlight-item"><i class="fas fa-mountain"></i> <span data-i18n="pm.iga_l1">Serene location in Ambewadi, Igatpuri</span></div>
+                  <div class="highlight-item"><i class="fas fa-tree"></i> <span data-i18n="pm.iga_l2">Surrounded by lush greenery and hills</span></div>
+                  <div class="highlight-item"><i class="fas fa-home"></i> <span data-i18n="pm.iga_l3">Modern facilities with traditional warmth</span></div>
+                </div>
+
+                <p class="mb-3" style="color:#d7efe5" data-i18n="pm.iga_desc">
+                  We're expanding our mission to create another haven for seniors. With your support, we can build a home where elders can live with dignity, surrounded by nature's tranquility.
+                </p>
+
+                <!-- Cross-Fading Mini Gallery -->
+                <div class="mini-gallery" id="pmIgaMiniGallery">
+                  <div class="gallery-container">
+                    <img src="/images/donate/1.jpeg" class="gallery-image active" alt="Premangan Igatpuri Site 1" loading="lazy" data-pm-lightbox />
+                    <img src="/images/donate/2.jpeg" class="gallery-image" alt="Premangan Igatpuri Site 2" loading="lazy" data-pm-lightbox />
+                    <img src="/images/donate/3.jpeg" class="gallery-image" alt="Premangan Igatpuri Site 3" loading="lazy" data-pm-lightbox />
+                    <img src="/images/donate/4.jpeg" class="gallery-image" alt="Premangan Igatpuri Site 4" loading="lazy" data-pm-lightbox />
+                    <img src="/images/donate/5.jpeg" class="gallery-image" alt="Premangan Igatpuri Site 5" loading="lazy" data-pm-lightbox />
+                    <img src="/images/donate/6.jpeg" class="gallery-image" alt="Premangan Igatpuri Site 6" loading="lazy" data-pm-lightbox />
+                  </div>
                 </div>
               </div>
-              <div class="col-lg-6">
-                <div class="pm-iga-gallery">
-                  <img src="/images/donate/1.jpeg" alt="Premangan Igatpuri Site 1" loading="lazy" data-pm-lightbox />
-                  <img src="/images/donate/2.jpeg" alt="Premangan Igatpuri Site 2" loading="lazy" data-pm-lightbox />
-                  <img src="/images/donate/3.jpeg" alt="Premangan Igatpuri Site 3" loading="lazy" data-pm-lightbox />
-                  <img src="/images/donate/4.jpeg" alt="Premangan Igatpuri Site 4" loading="lazy" data-pm-lightbox />
-                  <img src="/images/donate/5.jpeg" alt="Premangan Igatpuri Site 5" loading="lazy" data-pm-lightbox />
-                  <img src="/images/donate/6.jpeg" alt="Premangan Igatpuri Site 6" loading="lazy" data-pm-lightbox />
+            </div>
+
+            <div class="col-lg-5">
+              <div class="premangan-sidebar">
+                <div class="location-map mb-3">
+                  <h3 class="h5 mb-2 text-white"><i class="fas fa-map-marker-alt me-2 text-warning"></i><span data-i18n="pm.loc_title">Location</span></h3>
+                  <div class="map-container">
+                    <iframe title="Premangan Igatpuri Location Map" src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d7516.996817591107!2d73.65374089281893!3d19.605978540930728!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTnCsDM2JzIxLjUiTiA3M8KwMzknMjYuOCJF!5e0!3m2!1sen!2sin!4v1758736493496!5m2!1sen!2sin" width="100%" height="210" style="border:0;display:block;border-radius:10px" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                  </div>
+                </div>
+
+                <div class="donation-cta">
+                  <h3 class="h5 fw-bold mb-2" data-i18n="pm.iga_cta_t">Name a Room &amp; Create a Legacy</h3>
+                  <p class="small mb-3" style="color:#e6f9f0" data-i18n="pm.iga_cta_p">
+                    Donate ₹50,000 or more to name a room in our new facility. Your chosen name will be permanently displayed, creating a lasting tribute to your generosity.
+                  </p>
+                  <button type="button" class="pf-btn pf-btn-gold w-100" data-bs-toggle="modal" data-bs-target="#newPremanganModal">
+                    <i class="fas fa-hands-helping"></i> <span data-i18n="pm.iga_support">Support This Project</span>
+                  </button>
                 </div>
               </div>
             </div>
@@ -1152,7 +1187,7 @@
             <div class="prem-social-proof">
               <div class="prem-trust-badge">
                 <i class="fas fa-certificate"></i>
-                <span data-i18n="footer.badge_exp">34+ Years Leadership Experience</span>
+                <span data-i18n="footer.badge_exp">32+ Years Leadership Experience</span>
               </div>
               <div class="prem-trust-badge">
                 <i class="fas fa-calendar-check"></i>
@@ -1237,10 +1272,10 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="/js/core.js?v=20261225b"></script>
-    <script src="/js/i18n.js?v=20261225b"></script>
-    <script src="/js/i18n-pages.js?v=20261225b"></script>
-    <script src="/js/forms.js?v=20261225b"></script>
-    <script src="/js/premangan.js?v=20261225b"></script>
+    <script src="/js/core.js?v=20261225c"></script>
+    <script src="/js/i18n.js?v=20261225c"></script>
+    <script src="/js/i18n-pages.js?v=20261225c"></script>
+    <script src="/js/forms.js?v=20261225c"></script>
+    <script src="/js/premangan.js?v=20261225c"></script>
   </body>
 </html>

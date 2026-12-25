@@ -77,9 +77,14 @@
       slides[activeIdx].classList.add('active');
       if (thumbs[activeIdx]) {
         thumbs[activeIdx].classList.add('active');
+        // Scroll ONLY the horizontal thumbnail strip — NEVER the main page window!
+        const th = thumbs[activeIdx];
+        const targetLeft = th.offsetLeft - (strip.clientWidth / 2) + (th.offsetWidth / 2);
         try {
-          thumbs[activeIdx].scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
-        } catch (e) {}
+          strip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+        } catch (e) {
+          strip.scrollLeft = Math.max(0, targetLeft);
+        }
       }
     }
 

@@ -49,8 +49,8 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/css/theme.css?v=20261225b" />
-    <link rel="stylesheet" href="/css/pages.css?v=20261225b" />
+    <link rel="stylesheet" href="/css/theme.css?v=20261225c" />
+    <link rel="stylesheet" href="/css/pages.css?v=20261225c" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
     <!-- Google Analytics -->
@@ -180,14 +180,14 @@
               </div>
               <div class="table-responsive">
                 <table class="table table-sm mb-2" style="color:var(--pf-text)">
-                  <thead><tr><th>Description</th><th class="text-end">Amount (₹)</th></tr></thead>
+                  <thead><tr><th data-i18n="ty.th_desc">Description</th><th class="text-end" data-i18n="ty.th_amt">Amount (₹)</th></tr></thead>
                   <tbody>
                     <tr><td><div id="invoiceDescription" class="fw-semibold">Donation</div><div class="small" style="color:var(--pf-text-muted)" id="amountInWords">Zero Rupees Only</div></td><td class="text-end" id="invoiceAmount">0.00</td></tr>
-                    <tr><td class="fw-bold">Total Amount</td><td class="text-end fw-bold" id="invoiceTotal">0.00</td></tr>
+                    <tr><td class="fw-bold" data-i18n="ty.total">Total Amount</td><td class="text-end fw-bold" id="invoiceTotal">0.00</td></tr>
                   </tbody>
                 </table>
               </div>
-              <div class="small text-center pt-2" style="color:var(--pf-text-muted)">This is a computer-generated invoice. No signature required.</div>
+              <div class="small text-center pt-2" style="color:var(--pf-text-muted)" data-i18n="ty.invoice_note">This is a computer-generated invoice. No signature required.</div>
             </div>
 
             <div class="d-flex flex-wrap justify-content-center gap-2">
@@ -212,7 +212,7 @@
             <div class="prem-social-proof">
               <div class="prem-trust-badge">
                 <i class="fas fa-certificate"></i>
-                <span data-i18n="footer.badge_exp">34+ Years Leadership Experience</span>
+                <span data-i18n="footer.badge_exp">32+ Years Leadership Experience</span>
               </div>
               <div class="prem-trust-badge">
                 <i class="fas fa-calendar-check"></i>
@@ -292,9 +292,9 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="/js/core.js?v=20261225b"></script>
-    <script src="/js/i18n.js?v=20261225b"></script>
-    <script src="/js/i18n-pages.js?v=20261225b"></script>
+    <script src="/js/core.js?v=20261225c"></script>
+    <script src="/js/i18n.js?v=20261225c"></script>
+    <script src="/js/i18n-pages.js?v=20261225c"></script>
     <script>
     // Initialize jsPDF
     const { jsPDF } = window.jspdf;
@@ -396,12 +396,14 @@
             document.getElementById('invoiceTotal').textContent = amount.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
             document.getElementById('amountInWords').textContent = amountToWords(amount);
             
-            // Customer details
-            document.getElementById('invoiceCustomerName').textContent = donationData.name || 'Anonymous Donor';
-            document.getElementById('invoiceCustomerDetails').innerHTML = 
-                (donationData.email ? `${donationData.email}<br>` : '') + 
-                (donationData.phone ? `${donationData.phone}<br>` : '') + 
-                (donationData.pan ? `PAN: ${donationData.pan}` : '');
+            // Customer details (respect anonymous donor display while keeping private record intact)
+            const displayDonor = donationData.anonymous ? 'Anonymous Donor' : (donationData.name || 'Anonymous Donor');
+            document.getElementById('invoiceCustomerName').textContent = displayDonor;
+            document.getElementById('invoiceCustomerDetails').innerHTML = donationData.anonymous
+                ? '<span style="opacity:0.8">Donor identity kept confidential (saved privately for official 80G receipt records).</span>'
+                : ((donationData.email ? `${donationData.email}<br>` : '') + 
+                   (donationData.phone ? `${donationData.phone}<br>` : '') + 
+                   (donationData.pan ? `PAN: ${donationData.pan}` : ''));
             
             // Show Premangan specific fields if applicable
             if (donationData.roomName) {

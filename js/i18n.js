@@ -16,7 +16,7 @@
     const y = window.PF_YEARS || {
       current: new Date().getFullYear(),
       foundation: Math.max(14, new Date().getFullYear() - 2012),
-      raju: Math.max(34, new Date().getFullYear() - 1992)
+      raju: Math.max(32, new Date().getFullYear() - 1994)
     };
     return y;
   }

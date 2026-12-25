@@ -7,12 +7,12 @@
 
   const CURRENT_YEAR = new Date().getFullYear();
   const PF_FOUNDED_YEAR = 2012;
-  const RAJU_START_YEAR = 1992;
+  const RAJU_START_YEAR = 1994;
 
   window.PF_YEARS = {
     current: CURRENT_YEAR,
     foundation: Math.max(14, CURRENT_YEAR - PF_FOUNDED_YEAR),
-    raju: Math.max(34, CURRENT_YEAR - RAJU_START_YEAR)
+    raju: Math.max(32, CURRENT_YEAR - RAJU_START_YEAR)
   };
 
   /* -------------------- Theme Management -------------------- */
@@ -355,10 +355,34 @@
     });
   }
 
+  /* -------------------- Global Dynamic Aurora Backdrop -------------------- */
+  function initGlobalBackdrop() {
+    if (document.querySelector('.pf-bg-fx')) return;
+    const fx = document.createElement('div');
+    fx.className = 'pf-bg-fx';
+    fx.setAttribute('aria-hidden', 'true');
+    fx.innerHTML =
+      '<div class="pf-aurora-blob pf-ab-1"></div>' +
+      '<div class="pf-aurora-blob pf-ab-2"></div>' +
+      '<div class="pf-aurora-blob pf-ab-3"></div>' +
+      '<div class="pf-aurora-blob pf-ab-4"></div>' +
+      '<div class="pf-bg-grid"></div>' +
+      '<div class="pf-bg-floaters">' +
+      '<span class="pf-floater pf-fl-1"></span>' +
+      '<span class="pf-floater pf-fl-2"></span>' +
+      '<span class="pf-floater pf-fl-3"></span>' +
+      '<span class="pf-floater pf-fl-4"></span>' +
+      '<span class="pf-floater pf-fl-5"></span>' +
+      '<span class="pf-floater pf-fl-6"></span>' +
+      '</div>';
+    document.body.insertBefore(fx, document.body.firstChild);
+  }
+
   /* -------------------- Bootstrap Smooth Init -------------------- */
   function boot() {
     // Re-sync toggle icon state after DOM loads
     applyTheme(document.documentElement.getAttribute('data-theme') || getInitialTheme(), false);
+    initGlobalBackdrop();
 
     // Wire theme toggles
     document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {

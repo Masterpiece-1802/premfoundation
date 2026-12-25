@@ -565,6 +565,42 @@ header, footer { position: relative; z-index: 2; }
   background: radial-gradient(circle at 32% 32%, rgba(125, 211, 252, 0.2), rgba(67, 56, 202, 0.08));
 }
 
+/* Volunteer Rising Light Streaks & Soft Glow Beams (NO bubble circles) */
+.pf-m-streak {
+  width: 2px;
+  height: 180px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, transparent, rgba(6, 182, 212, 0.55), rgba(99, 102, 241, 0.35), transparent);
+  transform: rotate(32deg);
+  animation: pfStreakGlide 11s ease-in-out infinite;
+}
+[data-theme="dark"] .pf-m-streak {
+  background: linear-gradient(180deg, transparent, rgba(56, 189, 248, 0.52), rgba(251, 191, 36, 0.36), transparent);
+}
+.pf-st-1 { left: 14%; top: -40px; height: 220px; animation-duration: 12s; }
+.pf-st-2 { right: 18%; top: 18%; height: 260px; animation-duration: 15s; animation-delay: -5s; }
+.pf-st-3 { left: 52%; bottom: -20px; height: 200px; animation-duration: 14s; animation-delay: -8s; }
+
+.pf-m-glow-bar {
+  height: 160px;
+  width: min(46vw, 520px);
+  border-radius: 999px;
+  filter: blur(54px);
+  -webkit-filter: blur(54px);
+  opacity: 0.34;
+  transform: rotate(-18deg);
+  animation: pfBreathe 13s ease-in-out infinite alternate;
+}
+.pf-gb-1 { top: 20%; left: -80px; background: linear-gradient(90deg, rgba(6, 182, 212, 0.55), rgba(99, 102, 241, 0.32), transparent); }
+.pf-gb-2 { bottom: 14%; right: -80px; background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.42), rgba(20, 184, 166, 0.35)); animation-delay: -6s; }
+
+@keyframes pfStreakGlide {
+  0% { transform: translate3d(-40px, -20px, 0) rotate(32deg); opacity: 0; }
+  30% { opacity: 0.72; }
+  70% { opacity: 0.58; }
+  100% { transform: translate3d(90px, 180px, 0) rotate(32deg); opacity: 0; }
+}
+
 .pf-m-beacon {
   width: 24px; height: 24px;
   border-radius: 50%;
@@ -572,7 +608,43 @@ header, footer { position: relative; z-index: 2; }
   margin: -12px 0 0 -12px;
   animation: pfBeaconPulse 5.5s ease-out infinite;
 }
-[data-theme="dark"] .pf-m-beacon { border-color: rgba(96, 165, 250, 0.45); }
+[data-theme="dark"] /* Volunteer Rising Light Streaks & Soft Glow Beams (NO bubble circles) */
+.pf-m-streak {
+  width: 2px;
+  height: 180px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, transparent, rgba(6, 182, 212, 0.55), rgba(99, 102, 241, 0.35), transparent);
+  transform: rotate(32deg);
+  animation: pfStreakGlide 11s ease-in-out infinite;
+}
+[data-theme="dark"] .pf-m-streak {
+  background: linear-gradient(180deg, transparent, rgba(56, 189, 248, 0.52), rgba(251, 191, 36, 0.36), transparent);
+}
+.pf-st-1 { left: 14%; top: -40px; height: 220px; animation-duration: 12s; }
+.pf-st-2 { right: 18%; top: 18%; height: 260px; animation-duration: 15s; animation-delay: -5s; }
+.pf-st-3 { left: 52%; bottom: -20px; height: 200px; animation-duration: 14s; animation-delay: -8s; }
+
+.pf-m-glow-bar {
+  height: 160px;
+  width: min(46vw, 520px);
+  border-radius: 999px;
+  filter: blur(54px);
+  -webkit-filter: blur(54px);
+  opacity: 0.34;
+  transform: rotate(-18deg);
+  animation: pfBreathe 13s ease-in-out infinite alternate;
+}
+.pf-gb-1 { top: 20%; left: -80px; background: linear-gradient(90deg, rgba(6, 182, 212, 0.55), rgba(99, 102, 241, 0.32), transparent); }
+.pf-gb-2 { bottom: 14%; right: -80px; background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.42), rgba(20, 184, 166, 0.35)); animation-delay: -6s; }
+
+@keyframes pfStreakGlide {
+  0% { transform: translate3d(-40px, -20px, 0) rotate(32deg); opacity: 0; }
+  30% { opacity: 0.72; }
+  70% { opacity: 0.58; }
+  100% { transform: translate3d(90px, 180px, 0) rotate(32deg); opacity: 0; }
+}
+
+.pf-m-beacon { border-color: rgba(96, 165, 250, 0.45); }
 
 .pf-m-dot {
   width: 10px; height: 10px;
@@ -690,14 +762,16 @@ html[data-pf-page="projects"] .pf-bg-grid {
   background-size: 48px 48px; opacity: 0.55;
 }
 
-/* VOLUNTEER: Youth Electric Cyan + Royal Indigo + Marigold */
-html[data-pf-page="volunteer"] .pf-ab-1 { background: radial-gradient(circle, rgba(6, 182, 212, 0.5), rgba(56, 189, 248, 0.22) 58%, transparent 72%); }
-html[data-pf-page="volunteer"] .pf-ab-2 { background: radial-gradient(circle, rgba(99, 102, 241, 0.48), rgba(139, 92, 246, 0.2) 58%, transparent 72%); }
-html[data-pf-page="volunteer"] .pf-ab-3 { background: radial-gradient(circle, rgba(250, 204, 21, 0.42), transparent 70%); }
-html[data-pf-page="volunteer"] .pf-ab-4 { background: radial-gradient(circle, rgba(236, 72, 153, 0.3), transparent 70%); }
+/* VOLUNTEER: Youth Electric Cyan + Royal Indigo + Marigold Aurora (Crisp Sheen, No Circles) */
+html[data-pf-page="volunteer"] .pf-ab-1 { background: radial-gradient(circle, rgba(6, 182, 212, 0.46), rgba(56, 189, 248, 0.2) 58%, transparent 72%); }
+html[data-pf-page="volunteer"] .pf-ab-2 { background: radial-gradient(circle, rgba(99, 102, 241, 0.44), rgba(139, 92, 246, 0.18) 58%, transparent 72%); }
+html[data-pf-page="volunteer"] .pf-ab-3 { background: radial-gradient(circle, rgba(250, 204, 21, 0.38), transparent 70%); }
+html[data-pf-page="volunteer"] .pf-ab-4 { background: radial-gradient(circle, rgba(20, 184, 166, 0.32), transparent 70%); }
 html[data-pf-page="volunteer"] .pf-bg-grid {
-  background-image: repeating-linear-gradient(45deg, rgba(37, 99, 235, 0.07) 0 1px, transparent 1px 32px);
-  background-size: auto; opacity: 0.65;
+  background-image:
+    linear-gradient(125deg, rgba(6, 182, 212, 0.08) 1px, transparent 1px),
+    linear-gradient(-55deg, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px; opacity: 0.55;
 }
 
 /* CONTACT: Steel Sapphire + Warm Gold + Slate Teal Signal Rings */

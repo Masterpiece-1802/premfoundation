@@ -136,8 +136,14 @@
     return document.documentElement.getAttribute('lang') || 'en';
   };
 
+  window.pfReapplyLang = function () {
+    applyLang(getInitialLang());
+  };
+
   function boot() {
     document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+      if (btn.dataset.pfLangWired) return;
+      btn.dataset.pfLangWired = '1';
       btn.addEventListener('click', () => {
         window.pfSetLang(btn.getAttribute('data-lang-btn'), true);
       });
@@ -145,11 +151,16 @@
     applyLang(getInitialLang());
   }
 
+  // Always re-apply once DOM + deferred i18n-pages.js finish, and on Safari bfcache restore
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot);
   } else {
     boot();
+    document.addEventListener('DOMContentLoaded', boot);
   }
+  window.addEventListener('pageshow', () => {
+    applyLang(getInitialLang());
+  });
 })();
 
 /* ==========================================================================

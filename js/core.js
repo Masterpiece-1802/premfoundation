@@ -404,10 +404,11 @@
         '<span class="pf-motif pf-m-pill-float" style="top:34%;right:10%"></span>' +
         '<span class="pf-motif pf-m-pill-float" style="top:64%;left:8%;animation-delay:-5s"></span>',
       volunteer:
-        '<span class="pf-motif pf-m-bubble" style="width:90px;height:90px;left:8%;bottom:12%;animation-delay:-2s"></span>' +
-        '<span class="pf-motif pf-m-bubble" style="width:58px;height:58px;right:10%;top:28%;animation-delay:-6s"></span>' +
-        '<span class="pf-motif pf-m-bubble" style="width:42px;height:42px;left:42%;top:18%;animation-delay:-9s"></span>' +
-        '<span class="pf-motif pf-m-bubble" style="width:74px;height:74px;right:22%;bottom:16%;animation-delay:-4s"></span>',
+        '<span class="pf-motif pf-m-streak pf-st-1"></span>' +
+        '<span class="pf-motif pf-m-streak pf-st-2"></span>' +
+        '<span class="pf-motif pf-m-streak pf-st-3"></span>' +
+        '<span class="pf-motif pf-m-glow-bar pf-gb-1"></span>' +
+        '<span class="pf-motif pf-m-glow-bar pf-gb-2"></span>',
       contact:
         '<span class="pf-motif pf-m-beacon" style="top:28%;left:14%"></span>' +
         '<span class="pf-motif pf-m-beacon" style="bottom:20%;right:14%;animation-delay:-3s"></span>' +

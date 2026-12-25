@@ -385,12 +385,14 @@
         '<span class="pf-motif pf-m-line-v" style="left:10%"></span>' +
         '<span class="pf-motif pf-m-line-v" style="right:10%"></span>',
       donate:
-        '<span class="pf-motif pf-m-facet" style="width:92px;height:92px;top:22%;left:7%"></span>' +
-        '<span class="pf-motif pf-m-facet" style="width:62px;height:62px;top:58%;right:8%;animation-delay:-5s"></span>' +
-        '<span class="pf-motif pf-m-facet" style="width:44px;height:44px;top:76%;left:20%;animation-delay:-9s"></span>' +
-        '<span class="pf-motif pf-m-spark" style="left:16%;animation-delay:-2s"></span>' +
-        '<span class="pf-motif pf-m-spark" style="left:52%;animation-delay:-7s"></span>' +
-        '<span class="pf-motif pf-m-spark" style="left:82%;animation-delay:-4s"></span>',
+        '<span class="pf-motif pf-m-halo" style="width:320px;height:320px;top:16%;left:-80px;opacity:0.5"></span>' +
+        '<span class="pf-motif pf-m-halo" style="width:280px;height:280px;bottom:14%;right:-60px;animation-delay:-5s;opacity:0.45"></span>' +
+        '<span class="pf-motif pf-m-spark" style="left:12%;animation-delay:-2s"></span>' +
+        '<span class="pf-motif pf-m-spark pf-m-spark-coral" style="left:28%;animation-delay:-8s"></span>' +
+        '<span class="pf-motif pf-m-spark" style="left:48%;animation-delay:-5s"></span>' +
+        '<span class="pf-motif pf-m-spark pf-m-spark-mint" style="left:68%;animation-delay:-11s"></span>' +
+        '<span class="pf-motif pf-m-spark" style="left:84%;animation-delay:-3s"></span>' +
+        '<span class="pf-motif pf-m-spark pf-m-spark-coral" style="left:92%;animation-delay:-9s"></span>',
       premangan:
         '<span class="pf-motif pf-m-petal" style="top:18%;left:10%;animation-delay:-1s"></span>' +
         '<span class="pf-motif pf-m-petal" style="top:46%;right:9%;animation-delay:-5s"></span>' +

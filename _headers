@@ -1,5 +1,7 @@
 /*
   Cache-Control: public, max-age=0, must-revalidate
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
 /css/*
   Cache-Control: public, max-age=0, must-revalidate
 /js/*
@@ -10,3 +12,9 @@
   Cache-Control: public, max-age=0, must-revalidate
 /images/*
   Cache-Control: public, max-age=604800
+/documents/*
+  Cache-Control: public, max-age=2592000
+/certificates/*
+  Cache-Control: public, max-age=2592000
+/videos/*
+  Cache-Control: public, max-age=2592000

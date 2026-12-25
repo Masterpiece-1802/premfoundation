@@ -387,6 +387,7 @@ header, footer { position: relative; z-index: 2; }
   pointer-events: none;
   overflow: hidden;
   z-index: 0;
+  contain: strict;
 }
 
 .pf-aurora-blob {
@@ -523,6 +524,18 @@ header, footer { position: relative; z-index: 2; }
   background: radial-gradient(circle, #fde047, #f59e0b);
   box-shadow: 0 0 14px rgba(245, 158, 11, 0.65);
   animation: pfSparkRise 14s linear infinite;
+}
+.pf-m-spark-coral {
+  width: 6px; height: 6px;
+  background: radial-gradient(circle, #fda4af, #f43f5e);
+  box-shadow: 0 0 12px rgba(244, 63, 94, 0.52);
+  animation-duration: 18s;
+}
+.pf-m-spark-mint {
+  width: 8px; height: 8px;
+  background: radial-gradient(circle, #6ee7b7, #10b981);
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.55);
+  animation-duration: 16s;
 }
 
 .pf-m-petal {
@@ -909,7 +922,7 @@ html[data-pf-page="thank-you"] .pf-ab-4 { background: radial-gradient(circle, rg
 [data-reveal="left"] { transform: translate3d(-26px, 0, 0); }
 [data-reveal="right"] { transform: translate3d(26px, 0, 0); }
 [data-reveal="scale"] { transform: scale(0.94); }
-[data-reveal].revealed { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+[data-reveal].revealed { opacity: 1; transform: translate3d(0, 0, 0) scale(1); will-change: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }

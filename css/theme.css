@@ -1234,3 +1234,184 @@ html[data-pf-page="thank-you"] .pf-ab-4 { background: radial-gradient(circle, rg
 }
 
 @media (max-width: 576px) { .modal-dialog { margin: 0.75rem; } }
+
+/* ==========================================================================
+   ROUND 7 CONTENT SHOWCASE HELPERS (Recognition, Partners, Press, Stories)
+   ========================================================================== */
+.pf-recog-card {
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: 18px;
+  padding: 20px;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.28s var(--pf-ease), box-shadow 0.28s var(--pf-ease), border-color 0.28s var(--pf-ease);
+}
+.pf-recog-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--pf-primary), var(--pf-gold), var(--pf-emerald));
+}
+.pf-recog-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--pf-shadow-md);
+  border-color: var(--pf-border-strong);
+}
+.pf-recog-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--pf-gold-soft); color: var(--pf-gold);
+  font-size: 1.15rem; margin-bottom: 12px;
+}
+.pf-partner-cloud {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+}
+.pf-partner-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 14px; border-radius: 999px;
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  color: var(--pf-text-secondary);
+  font-size: 0.82rem; font-weight: 600;
+  box-shadow: var(--pf-shadow-sm);
+  transition: transform 0.22s var(--pf-ease), border-color 0.22s var(--pf-ease), color 0.22s var(--pf-ease);
+}
+.pf-partner-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--pf-gold);
+  color: var(--pf-text);
+}
+.pf-partner-pill i { color: var(--pf-primary); font-size: 0.78rem; }
+[data-theme="dark"] .pf-partner-pill i { color: var(--pf-gold); }
+
+.pf-press-outlet-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 13px; border-radius: 999px;
+  background: var(--pf-surface-2);
+  border: 1px solid var(--pf-border);
+  color: var(--pf-text);
+  font-size: 0.8rem; font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.pf-press-outlet-pill i { color: var(--pf-gold); font-size: 0.72rem; }
+
+.pf-tl-thumb {
+  width: 100%; max-width: 340px; aspect-ratio: 16/10;
+  object-fit: cover; border-radius: 12px; margin-top: 12px;
+  border: 1px solid var(--pf-border);
+  box-shadow: var(--pf-shadow-sm);
+}
+
+.pf-team-qual {
+  display: inline-block;
+  font-size: 0.74rem; font-weight: 700; letter-spacing: 0.02em;
+  padding: 3px 10px; border-radius: 999px;
+  background: var(--pf-gold-soft); color: var(--pf-gold);
+  margin: 4px auto 8px;
+}
+
+.pf-story-card {
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: 20px;
+  padding: 22px;
+  height: 100%;
+  display: flex; flex-direction: column;
+  position: relative; overflow: hidden;
+  transition: transform 0.28s var(--pf-ease), box-shadow 0.28s var(--pf-ease), border-color 0.28s var(--pf-ease);
+}
+.pf-story-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--pf-emerald), var(--pf-gold));
+  opacity: 0.75;
+}
+.pf-story-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--pf-shadow-md);
+  border-color: var(--pf-border-strong);
+}
+.pf-story-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.74rem; font-weight: 700;
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--pf-emerald-soft); color: var(--pf-emerald);
+  width: fit-content; margin-bottom: 10px;
+}
+.pf-story-metric {
+  margin-top: auto; padding-top: 12px;
+  border-top: 1px dashed var(--pf-border-strong);
+  font-size: 0.84rem; font-weight: 700; color: var(--pf-primary);
+}
+[data-theme="dark"] .pf-story-metric { color: #ffd66b; }
+
+.pf-kpi-tile {
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: 16px;
+  padding: 16px 14px;
+  text-align: center;
+  height: 100%;
+}
+.pf-kpi-tile strong {
+  display: block; font-size: clamp(1.3rem, 2.5vw, 1.65rem);
+  font-weight: 800; color: var(--pf-primary); line-height: 1.2;
+}
+[data-theme="dark"] .pf-kpi-tile strong { color: #ffd66b; }
+.pf-kpi-tile span {
+  display: block; font-size: 0.78rem; color: var(--pf-text-muted); margin-top: 4px; line-height: 1.35;
+}
+
+.pf-data-table {
+  width: 100%; border-collapse: separate; border-spacing: 0;
+  font-size: 0.86rem;
+}
+.pf-data-table th {
+  background: var(--pf-surface-2); color: var(--pf-text);
+  font-weight: 700; padding: 10px 12px;
+  border-bottom: 2px solid var(--pf-border-strong);
+  white-space: nowrap;
+}
+.pf-data-table td {
+  padding: 9px 12px; color: var(--pf-text-secondary);
+  border-bottom: 1px solid var(--pf-border);
+}
+.pf-data-table tbody tr:last-child td { border-bottom: none; }
+
+.pf-feature-banner {
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--pf-shadow-md);
+}
+.pf-feature-photo {
+  width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 14px;
+  border: 1px solid var(--pf-border);
+}
+.pf-accordion .accordion-item {
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: 14px !important;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.pf-accordion .accordion-button {
+  background: var(--pf-surface);
+  color: var(--pf-text);
+  font-weight: 700; font-size: 0.96rem;
+  box-shadow: none !important;
+}
+.pf-accordion .accordion-button:not(.collapsed) {
+  background: var(--pf-surface-2);
+  color: var(--pf-primary);
+}
+[data-theme="dark"] .pf-accordion .accordion-button:not(.collapsed) { color: #ffd66b; }
+[data-theme="dark"] .pf-accordion .accordion-button::after { filter: invert(1) brightness(1.8); }
+.pf-accordion .accordion-body { color: var(--pf-text-secondary); }
+
+@media (max-width: 576px) {
+  .pf-tl-thumb { max-width: 100%; }
+  .pf-partner-pill { font-size: 0.76rem; padding: 6px 11px; }
+  .pf-press-outlet-pill { font-size: 0.74rem; padding: 5px 10px; }
+}

@@ -4,10 +4,10 @@
 
 .pm-hero {
   position: relative;
-  min-height: min(82vh, 720px);
+  min-height: min(58vh, 500px);
   display: flex;
   align-items: center;
-  padding: calc(var(--pf-nav-height) + 48px) 0 64px;
+  padding: calc(var(--pf-nav-height) + 32px) 0 44px;
   background: url('/images/premangan/hero-bg.jpg') center/cover no-repeat;
   color: #ffffff;
   overflow: hidden;

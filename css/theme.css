@@ -1180,6 +1180,8 @@ html[data-pf-page="thank-you"] .pf-ab-4 { background: radial-gradient(circle, rg
 .prem-copyright { text-align: center; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.1); color: var(--pf-footer-muted); font-size: 0.84rem; }
 .prem-copyright p { margin: 4px 0; }
 .prem-credits i { color: #fb7185; }
+.prem-credits a { color: #ffd66b; font-weight: 600; text-decoration: none; border-bottom: 1px dotted rgba(255, 214, 107, 0.5); transition: color 0.2s, border-color 0.2s; }
+.prem-credits a:hover { color: #ffffff; border-bottom-color: #ffffff; }
 
 .visitor-counter {
   display: inline-flex; align-items: center; gap: 12px; margin: 10px auto 18px; padding: 10px 22px;

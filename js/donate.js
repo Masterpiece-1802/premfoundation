@@ -21,24 +21,26 @@
 
   const CERTS = {
     '80g': {
-      title: '80G Tax Exemption Certificate',
+      title: '80G Tax Exemption Certificate (Form 107)',
       pdf: '/certificates/80g.pdf',
       fields: [
-        ['Registration Number', 'AACTP1680MF20218'],
-        ['Validity', 'Perpetual'],
-        ['Tax Deduction', '50% of Donation']
+        ['URN / Approval No.', 'AACTP1680M26PN02'],
+        ['Order Date', '19 Sep 2026'],
+        ['Validity (5 Years)', 'TY 2025-26 to 2029-30'],
+        ['Section', '354(3)(a), Income-tax Act, 2025']
       ],
-      desc: 'Donations made to Prem Foundation are eligible for 50% tax deduction under Section 80G of the Income Tax Act, 1961.'
+      desc: 'Renewed 80G approval issued by CIT (Exemption), Pune (DIN: ITBA/EXM/F/EXM55/2026-27/1093663092(1)). Eligible donations qualify for 50% tax deduction.'
     },
     '12a': {
-      title: '12A Registration Certificate',
+      title: '12A / 12AB Registration (Form 10AD)',
       pdf: '/certificates/12a.pdf',
       fields: [
-        ['Registration Number', 'AACTP1680ME20210'],
-        ['Validity', 'Perpetual'],
-        ['Section', '12A, Income Tax Act']
+        ['URN / Reg. No.', 'AACTP1680M26PN01'],
+        ['Order Date', '22 Aug 2026'],
+        ['Validity (10 Years)', 'AY 2027-28 to 2036-37'],
+        ['Section', '12AB(1)(b), Income Tax Act, 1961']
       ],
-      desc: 'Grants Prem Foundation tax exemption on charitable income, ensuring funds go toward community welfare.'
+      desc: 'Renewed 10-year charitable trust tax-exemption registration issued by CIT (Exemption), Pune (DIN: ITBA/EXM/F/EXM44/2026-27/1092472514(1)).'
     },
     'darpan': {
       title: 'NITI Aayog Darpan ID',
@@ -69,6 +71,36 @@
         ['Governing Act', 'Maharashtra Public Trusts Act, 1950']
       ],
       desc: 'Legally registered public charitable trust operating transparently since 2012.'
+    },
+    'pan': {
+      title: 'e-PAN Card (Income Tax Dept.)',
+      pdf: '/certificates/pan.pdf',
+      fields: [
+        ['PAN Number', 'AACTP1680M'],
+        ['Incorporated On', '21 Feb 2012'],
+        ['Entity Name', 'PREM Foundation']
+      ],
+      desc: 'Permanent Account Number card issued by the Income Tax Department, Government of India, in the name of PREM (Participatory Research and Environment Management) Foundation.'
+    },
+    'pt': {
+      title: 'Professional Tax Registration (Form I-A)',
+      pdf: '/certificates/pt-registration.pdf',
+      fields: [
+        ['Certificate Number', '27181875635P'],
+        ['Effective From', '09 Jun 2021'],
+        ['Authority', 'Maharashtra Sales Tax Dept.']
+      ],
+      desc: 'Employer registration certificate under the Maharashtra State Tax on Professions, Trades, Callings and Employment Act, 1975.'
+    },
+    'namechange': {
+      title: 'Charity Commissioner Name-Change Order',
+      pdf: '/certificates/change-report-name-change.pdf',
+      fields: [
+        ['Change Report No.', 'C.R. No. 1606/2020'],
+        ['Order Date', '30 Mar 2021'],
+        ['Trust Reg. No.', 'F/13525/NASHIK']
+      ],
+      desc: 'Official judgment by the Assistant Charity Commissioner, Nashik Region, approving the name update from Prem Bahuuddeshiya Sanstha to Prem (Participatory Research and Environment Management) Foundation.'
     }
   };
 

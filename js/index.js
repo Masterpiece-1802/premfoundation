@@ -28,12 +28,14 @@
       const list = [];
       const count = type === 'photos' ? PHOTO_COUNT : VIDEO_COUNT;
       if (type === 'photos') {
-        // Show freshest highlights first in the hero stage while keeping all 305 in modal
+        // Show freshest highlights first using lightweight WebP stage & strip copies (keeps full JPEG for lightbox!)
         for (let i = 273; i <= PHOTO_COUNT; i++) {
+          const isHomeSlice = i <= 292;
           list.push({
             type,
             path: `/images/journey/${i}.jpeg`,
-            thumb: `/images/thumbs/journey/${i}.webp`,
+            stageSrc: isHomeSlice ? `/images/thumbs/home/${i}.webp` : `/images/thumbs/journey/${i}.webp`,
+            thumb: isHomeSlice ? `/images/thumbs/home-strip/${i}.webp` : `/images/thumbs/journey/${i}.webp`,
             caption: `Rural Women Livelihood & Community Action — Photo ${i}`
           });
         }
@@ -41,6 +43,7 @@
           list.push({
             type,
             path: `/images/journey/${i}.jpeg`,
+            stageSrc: `/images/thumbs/journey/${i}.webp`,
             thumb: `/images/thumbs/journey/${i}.webp`,
             caption: `Prem Foundation Journey — Photo ${i}`
           });
@@ -131,11 +134,19 @@
           slide.appendChild(cap);
         } else {
           const img = document.createElement('img');
-          img.src = item.path;
+          const stageSrc = item.stageSrc || item.path;
+          if (idx === 0) {
+            img.src = stageSrc;
+            img.loading = 'eager';
+            img.decoding = 'async';
+            img.setAttribute('fetchpriority', 'high');
+          } else {
+            // Defer non-active slides completely so mobile only downloads ~55 KB instead of 4+ MB!
+            img.dataset.src = stageSrc;
+            img.loading = 'lazy';
+            img.decoding = 'async';
+          }
           img.alt = item.caption;
-          img.loading = idx < 2 ? 'eager' : 'lazy';
-          img.decoding = idx < 2 ? 'sync' : 'async';
-          if (idx === 0) img.setAttribute('fetchpriority', 'high');
           img.onerror = () => {
             slide.style.background = 'linear-gradient(135deg,#0d1b3e,#1e3a8a)';
             img.style.opacity = '0';

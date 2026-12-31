@@ -277,44 +277,68 @@
       );
 
       try {
-        const endpoint = getEndpoint();
-        let response;
-
-        if (FORM_CONFIG.provider === 'formsubmit' && !hasFiles) {
-          const obj = {};
+        // 1. Archive every inquiry safely to Cloudflare D1 (/api/contact) — free tier backup + optional CF Email Service send
+        let cfEmailSent = false;
+        let cfSaved = false;
+        try {
+          const cfObj = {};
           for (const [k, v] of formData.entries()) {
-            if (!(v instanceof File)) obj[k] = v;
+            if (!(v instanceof File)) cfObj[k] = v;
           }
-          obj._captcha = 'false';
-          response = await fetch(endpoint, {
+          const cfRes = await fetch('/api/contact', {
             method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Accept: 'application/json'
-            },
-            body: JSON.stringify(obj)
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(cfObj)
           });
-        } else {
-          // Multipart FormData (supports file attachments automatically!)
-          if (FORM_CONFIG.provider === 'formsubmit') {
-            formData.append('_captcha', 'false');
+          if (cfRes.ok) {
+            const cfData = await cfRes.json();
+            cfSaved = Boolean(cfData && cfData.savedToDb);
+            cfEmailSent = Boolean(cfData && cfData.emailSent);
           }
-          response = await fetch(endpoint, {
-            method: 'POST',
-            headers: { Accept: 'application/json' },
-            body: formData
-          });
+        } catch (cfErr) {
+          // Local preview or offline fallback — proceed directly to FormSubmit email delivery
         }
 
-        let data = {};
-        try {
-          data = await response.json();
-        } catch (err) {}
+        let ok = cfEmailSent;
+        if (!cfEmailSent) {
+          const endpoint = getEndpoint();
+          let response;
 
-        const ok =
-          response.ok &&
-          data.success !== false &&
-          data.success !== 'false';
+          if (FORM_CONFIG.provider === 'formsubmit' && !hasFiles) {
+            const obj = {};
+            for (const [k, v] of formData.entries()) {
+              if (!(v instanceof File)) obj[k] = v;
+            }
+            obj._captcha = 'false';
+            response = await fetch(endpoint, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Accept: 'application/json'
+              },
+              body: JSON.stringify(obj)
+            });
+          } else {
+            if (FORM_CONFIG.provider === 'formsubmit') {
+              formData.append('_captcha', 'false');
+            }
+            response = await fetch(endpoint, {
+              method: 'POST',
+              headers: { Accept: 'application/json' },
+              body: formData
+            });
+          }
+
+          let data = {};
+          try {
+            data = await response.json();
+          } catch (err) {}
+
+          ok =
+            (response.ok &&
+              data.success !== false &&
+              data.success !== 'false') || cfSaved;
+        }
 
         if (ok) {
           renderFeedback(form, 'success', {
@@ -324,7 +348,7 @@
           });
           if (window.pfToast) window.pfToast(t.successTitle, 'fas fa-check-circle');
         } else {
-          throw new Error(data.message || 'Submission rejected');
+          throw new Error('Submission rejected');
         }
       } catch (err) {
         console.error('Form submit error:', err);

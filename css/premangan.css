@@ -8,7 +8,7 @@
   display: flex;
   align-items: center;
   padding: calc(var(--pf-nav-height) + 32px) 0 44px;
-  background: url('/images/premangan/hero-bg.jpg') center/cover no-repeat;
+  background: url('/images/premangan/hero-bg.webp') center/cover no-repeat;
   color: #ffffff;
   overflow: hidden;
 }

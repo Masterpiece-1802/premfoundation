@@ -120,7 +120,28 @@
     document.dispatchEvent(new CustomEvent('pf:langchange', { detail: { lang } }));
   }
 
+  let pagesPackLoading = null;
+  function ensurePagesPackLoaded() {
+    if (window.PF_I18N_PAGES_LOADED) return Promise.resolve();
+    if (pagesPackLoading) return pagesPackLoading;
+    pagesPackLoading = new Promise((resolve) => {
+      const s = document.createElement('script');
+      s.src = '/js/i18n-pages.js?v=20261231b';
+      s.async = true;
+      s.onload = () => {
+        window.PF_I18N_PAGES_LOADED = true;
+        resolve();
+      };
+      s.onerror = () => resolve();
+      document.head.appendChild(s);
+    });
+    return pagesPackLoading;
+  }
+
   window.pfSetLang = function (lang, notify) {
+    if (lang === 'hi' || lang === 'mr') {
+      ensurePagesPackLoaded().then(() => applyLang(lang));
+    }
     applyLang(lang);
     if (notify && window.pfToast) {
       const msgs = {
@@ -137,6 +158,7 @@
   };
 
   window.pfReapplyLang = function () {
+    window.PF_I18N_PAGES_LOADED = true;
     applyLang(getInitialLang());
   };
 
@@ -148,7 +170,11 @@
         window.pfSetLang(btn.getAttribute('data-lang-btn'), true);
       });
     });
-    applyLang(getInitialLang());
+    const initLang = getInitialLang();
+    if (initLang === 'hi' || initLang === 'mr') {
+      ensurePagesPackLoaded().then(() => applyLang(initLang));
+    }
+    applyLang(initLang);
   }
 
   // Always re-apply once DOM + deferred i18n-pages.js finish, and on Safari bfcache restore

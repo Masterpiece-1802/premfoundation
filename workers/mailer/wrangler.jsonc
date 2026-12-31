@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "premfoundation-mailer",
+  "main": "index.js",
+  "compatibility_date": "2026-12-31",
+  "workers_dev": false,
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "premfoundation2012@gmail.com"
+    }
+  ]
+}

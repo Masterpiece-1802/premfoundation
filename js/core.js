@@ -478,6 +478,8 @@
     initReveals();
     initCounters();
     initAvatarFallbacks();
+    initMobileScrollThumb();
+    registerServiceWorker();
 
     // Smooth anchor scrolling for in-page links
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
@@ -497,6 +499,114 @@
     if (typeof window.AOS !== 'undefined') {
       window.AOS.init({ duration: 650, easing: 'ease-out-cubic', once: true, offset: 40 });
     }
+  }
+
+  /* -------------------- Mobile Fast-Scroll Thumb -------------------- */
+  function initMobileScrollThumb() {
+    if (!window.matchMedia || !window.matchMedia('(max-width: 991px)').matches) return;
+    if (document.body.scrollHeight < window.innerHeight * 2) return;
+    if (document.querySelector('.pf-scroll-thumb')) return;
+
+    const thumb = document.createElement('button');
+    thumb.type = 'button';
+    thumb.className = 'pf-scroll-thumb';
+    thumb.setAttribute('aria-label', 'Fast scroll');
+    thumb.innerHTML = '<i class="fas fa-arrows-alt-v"></i>';
+
+    const hint = document.createElement('div');
+    hint.className = 'pf-scroll-hint';
+    document.body.appendChild(thumb);
+    document.body.appendChild(hint);
+
+    const TOP_OFF = 72;
+    const BOT_OFF = 86;
+    const H = 42;
+    let dragging = false;
+    let hideTimer = null;
+
+    function getHint(ratio) {
+      if (ratio <= 0.03) return 'Top';
+      if (ratio >= 0.97) return 'Footer';
+      const heads = document.querySelectorAll('main h2');
+      const pivot = window.innerHeight * 0.35;
+      let label = '';
+      for (let i = 0; i < heads.length; i++) {
+        const r = heads[i].getBoundingClientRect();
+        if (r.height > 0 && r.top <= pivot) {
+          label = (heads[i].textContent || '').replace(/\s+/g, ' ').trim();
+        } else if (r.top > pivot) break;
+      }
+      const pct = `${Math.round(ratio * 100)}%`;
+      if (!label) return pct;
+      return `${pct} · ${label.length > 18 ? label.slice(0, 17).trim() + '…' : label}`;
+    }
+
+    function sync(show) {
+      if (document.body.classList.contains('modal-open')) {
+        thumb.classList.remove('is-visible');
+        hint.classList.remove('is-visible');
+        return;
+      }
+      const vh = window.innerHeight;
+      const max = Math.max(1, document.documentElement.scrollHeight - vh);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / max));
+      const travel = Math.max(1, vh - TOP_OFF - BOT_OFF - H);
+      const y = TOP_OFF + ratio * travel;
+      thumb.style.transform = `translate3d(0, ${y}px, 0)`;
+      hint.style.top = `${y + H / 2}px`;
+      hint.textContent = getHint(ratio);
+      if (show) {
+        thumb.classList.add('is-visible');
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+          if (!dragging) {
+            thumb.classList.remove('is-visible');
+            hint.classList.remove('is-visible');
+          }
+        }, 1400);
+      }
+    }
+
+    function scrollToClientY(clientY) {
+      const vh = window.innerHeight;
+      const travel = Math.max(1, vh - TOP_OFF - BOT_OFF - H);
+      const ratio = Math.min(1, Math.max(0, (clientY - TOP_OFF - H / 2) / travel));
+      const max = Math.max(0, document.documentElement.scrollHeight - vh);
+      window.scrollTo({ top: ratio * max, behavior: 'auto' });
+      sync(true);
+    }
+
+    thumb.addEventListener('touchstart', (e) => {
+      dragging = true;
+      thumb.classList.add('is-dragging', 'is-visible');
+      hint.classList.add('is-visible');
+      clearTimeout(hideTimer);
+      if (e.touches[0]) scrollToClientY(e.touches[0].clientY);
+    }, { passive: true });
+    thumb.addEventListener('touchmove', (e) => {
+      if (!dragging || !e.touches[0]) return;
+      e.preventDefault();
+      scrollToClientY(e.touches[0].clientY);
+    }, { passive: false });
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      thumb.classList.remove('is-dragging');
+      hint.classList.remove('is-visible');
+      sync(true);
+    };
+    window.addEventListener('touchend', endDrag, { passive: true });
+    window.addEventListener('touchcancel', endDrag, { passive: true });
+    window.addEventListener('scroll', () => sync(true), { passive: true });
+  }
+
+  /* -------------------- Read-Only Offline Service Worker -------------------- */
+  function registerServiceWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    });
   }
 
   if (document.readyState === 'loading') {

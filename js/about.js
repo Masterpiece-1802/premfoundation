@@ -69,10 +69,12 @@
       card.className = 'press-slide-card';
       card.setAttribute('data-press-topic', item.topic || 'other');
       const img = document.createElement('img');
-      img.src = `/images/press/${item.file}`;
+      const stem = item.file.replace(/\.[^.]+$/, '');
+      img.src = `/images/thumbs/press/${stem}.webp`;
       img.alt = `${item.outlet}${item.date ? ' (' + item.date + ')' : ''} — ${item.title}`;
       img.loading = i < eagerCount ? 'eager' : 'lazy';
       img.decoding = i < eagerCount ? 'sync' : 'async';
+      img.onerror = () => { img.onerror = null; img.src = `/images/press/${item.file}`; };
       card.appendChild(img);
 
       const cap = document.createElement('div');

@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "premfoundation",
+  "compatibility_date": "2026-12-31",
+  "pages_build_output_dir": ".",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "premfoundation-db",
+      "database_id": "9bdfb4e3-cded-43b0-8804-e8688bb2f3b8"
+    }
+  ],
+  "services": [
+    {
+      "binding": "MAILER",
+      "service": "premfoundation-mailer"
+    }
+  ]
+}

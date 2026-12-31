@@ -8,7 +8,7 @@
   display: flex;
   align-items: center;
   padding: calc(var(--pf-nav-height) + 44px) 0 70px;
-  background: url('/images/hero-bg.jpeg') center/cover no-repeat;
+  background: url('/images/hero-bg.webp') center/cover no-repeat;
   overflow: hidden;
   color: #f8fafc;
 }

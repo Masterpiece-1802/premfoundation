@@ -1,9 +1,23 @@
 {
   "name": "Prem Foundation Nashik",
   "short_name": "Prem Foundation",
-  "description": "Empowering communities through compassion, service, and elderly care since 2012.",
+  "description": "Empowering communities through compassion, elderly care (Premangan), tribal women's livelihoods, education, healthcare, and environment since 2012.",
   "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#1e3a8a",
+  "background_color": "#faf8f4",
   "icons": [
+    {
+      "src": "/images/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/images/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "/images/web-app-manifest-192x192.png",
       "sizes": "192x192",
@@ -14,10 +28,13 @@
       "src": "/images/web-app-manifest-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "maskable"
     }
-  ],
-  "theme_color": "#1e3a8a",
-  "background_color": "#faf8f4",
-  "display": "standalone"
+  ]
 }

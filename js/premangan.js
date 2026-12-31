@@ -27,6 +27,7 @@
     const cap = document.getElementById('pmLightboxCaption');
     if (!modalEl || !img) return;
     img.src = src;
+    img.alt = caption || 'Premangan Old Age Home photo';
     if (cap) cap.textContent = caption || '';
     bootstrap.Modal.getOrCreateInstance(modalEl).show();
   }
@@ -45,9 +46,11 @@
       const frag = document.createDocumentFragment();
       next.forEach((fn, i) => {
         const src = `/images/premangan/gallery/${fn}`;
+        const stem = fn.replace(/\.[^.]+$/, '');
+        const thumb = `/images/thumbs/premangan/${stem}.webp`;
         const tile = document.createElement('div');
         tile.className = 'pm-gallery-tile';
-        tile.innerHTML = `<img src="${src}" alt="Life at Premangan Photo ${shown + i + 1}" loading="lazy" decoding="async">`;
+        tile.innerHTML = `<img src="${thumb}" alt="Life at Premangan Photo ${shown + i + 1}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${src}'">`;
         tile.addEventListener('click', () => openLightbox(src, `Life at Premangan — Photo ${shown + i + 1}`));
         frag.appendChild(tile);
       });

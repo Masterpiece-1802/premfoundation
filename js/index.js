@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HOME PAGE — FAST, SAFARI-SAFE GALLERY & FIREBASE VISITOR COUNTER
+   HOME PAGE — FAST, SAFARI-SAFE GALLERY & CLOUDFLARE D1 VISITOR COUNTER
    ========================================================================== */
 (function () {
   'use strict';
@@ -33,6 +33,7 @@
           list.push({
             type,
             path: `/images/journey/${i}.jpeg`,
+            thumb: `/images/thumbs/journey/${i}.webp`,
             caption: `Rural Women Livelihood & Community Action — Photo ${i}`
           });
         }
@@ -40,6 +41,7 @@
           list.push({
             type,
             path: `/images/journey/${i}.jpeg`,
+            thumb: `/images/thumbs/journey/${i}.webp`,
             caption: `Prem Foundation Journey — Photo ${i}`
           });
         }
@@ -156,10 +158,11 @@
           thumb.innerHTML = '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#ffd66b;"><i class="fas fa-play"></i></div>';
         } else {
           const timg = document.createElement('img');
-          timg.src = item.path;
+          timg.src = item.thumb || item.path;
           timg.alt = item.caption;
           timg.loading = idx < 6 ? 'eager' : 'lazy';
           timg.decoding = 'async';
+          timg.onerror = () => { timg.onerror = null; timg.src = item.path; };
           thumb.appendChild(timg);
         }
         thumb.addEventListener('click', () => {
@@ -229,7 +232,7 @@
           if (item.type === 'videos') {
             col.innerHTML = `<div class="position-relative rounded-3 overflow-hidden" style="aspect-ratio:4/3;cursor:pointer;background:linear-gradient(135deg,#0f172a,#1e3a8a);border:1px solid rgba(245,196,81,0.35);"><div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center text-warning gap-2"><i class="fas fa-play-circle fa-2x"></i><small class="text-white fw-semibold">${item.caption}</small></div></div>`;
           } else {
-            col.innerHTML = `<div class="position-relative rounded-3 overflow-hidden" style="aspect-ratio:4/3;cursor:pointer;background:#0f172a;"><img src="${item.path}" alt="${item.caption}" loading="lazy" decoding="async" class="w-100 h-100" style="object-fit:cover;"></div>`;
+            col.innerHTML = `<div class="position-relative rounded-3 overflow-hidden" style="aspect-ratio:4/3;cursor:pointer;background:#0f172a;"><img src="${item.thumb || item.path}" alt="${item.caption}" loading="lazy" decoding="async" class="w-100 h-100" style="object-fit:cover;" onerror="this.onerror=null;this.src='${item.path}'"></div>`;
           }
           col.addEventListener('click', () => {
             bootstrap.Modal.getInstance(modalEl)?.hide();
@@ -278,37 +281,33 @@
 
   function initVisitorCounter() {
     const el = document.getElementById('visitorCounter');
-    if (!el || typeof window.firebase === 'undefined') return;
+    if (!el) return;
+    const out = el.querySelector('.counter-value');
+
+    let alreadyCounted = false;
     try {
-      const cfg = {
-        apiKey: 'AIzaSyAt37YeGbaMSZVqYyzm7IgDsRzmwccYZsk',
-        authDomain: 'prem-1802.firebaseapp.com',
-        databaseURL: 'https://prem-1802-default-rtdb.asia-southeast1.firebasedatabase.app',
-        projectId: 'prem-1802',
-        storageBucket: 'prem-1802.firebasestorage.app',
-        messagingSenderId: '713300815317',
-        appId: '1:713300815317:web:defa02a5c3804c70b5a15c',
-        measurementId: 'G-5BYKKN4NQ7'
-      };
-      if (!window.firebase.apps.length) window.firebase.initializeApp(cfg);
-      const ref = window.firebase.database().ref('visitors/total');
-      ref.transaction((v) => (v || 0) + 1);
-      ref.on(
-        'value',
-        (snap) => {
-          const val = snap.val();
-          const out = el.querySelector('.counter-value');
-          if (out && val !== null) out.textContent = Number(val).toLocaleString('en-IN');
-        },
-        () => {
-          const out = el.querySelector('.counter-value');
-          if (out) out.textContent = '10,000+';
+      alreadyCounted = sessionStorage.getItem('pf_visited') === '1';
+    } catch (e) {}
+
+    // Primary: Cloudflare D1 atomic counter (/api/visitors) — session-deduplicated + bot-filtered!
+    fetch('/api/visitors', {
+      method: alreadyCounted ? 'GET' : 'POST',
+      headers: { Accept: 'application/json' }
+    })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('non-200'))))
+      .then((data) => {
+        if (data && data.ok && data.total !== undefined && out) {
+          out.textContent = Number(data.total).toLocaleString('en-IN');
+          if (!alreadyCounted) {
+            try { sessionStorage.setItem('pf_visited', '1'); } catch (e) {}
+          }
+          return;
         }
-      );
-    } catch (e) {
-      const out = el.querySelector('.counter-value');
-      if (out) out.textContent = '10,000+';
-    }
+        throw new Error('bad payload');
+      })
+      .catch(() => {
+        if (out) out.textContent = '2,620+';
+      });
   }
 
   if (document.readyState === 'loading') {

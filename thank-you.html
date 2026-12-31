@@ -301,8 +301,10 @@
     <script src="/js/core.js?v=20261231h" defer></script>
     <script src="/js/i18n.js?v=20261231h" defer></script>
     <script>
-    // Initialize jsPDF
-    const { jsPDF } = window.jspdf;
+    // Resolve jsPDF lazily (scripts are deferred for fast first paint)
+    function getJsPDF() {
+        return window.jspdf && window.jspdf.jsPDF ? window.jspdf.jsPDF : null;
+    }
     
     // Function to convert amount to words
     function amountToWords(num) {
@@ -508,7 +510,9 @@
     
     // Function to generate and download the invoice PDF
     function generateInvoice() {
-        const doc = new jsPDF({
+        const JsPDFCtor = getJsPDF();
+        if (!JsPDFCtor) { alert('PDF library is still loading. Please try again in a second.'); return; }
+        const doc = new JsPDFCtor({
             orientation: 'portrait',
             unit: 'mm',
             format: 'a4'

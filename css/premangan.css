@@ -72,8 +72,6 @@
   overflow: hidden;
   height: 100%;
   box-shadow: var(--pf-shadow-md);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
   transform: perspective(900px) translateZ(0);
   transition: transform 0.35s var(--pf-ease), box-shadow 0.35s, border-color 0.35s;
 }
@@ -156,8 +154,6 @@
   display: flex;
   flex-direction: column;
   box-shadow: var(--pf-shadow-md);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
   transform: perspective(1000px) translateZ(0);
   transition: transform 0.35s var(--pf-ease), border-color 0.35s, box-shadow 0.35s;
 }

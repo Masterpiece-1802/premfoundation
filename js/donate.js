@@ -364,7 +364,7 @@
       mainImgs.forEach((img) => {
         img.addEventListener('click', () => {
           const lb = document.getElementById('donateLightbox');
-          document.getElementById('donateLightboxImg').src = img.src;
+          document.getElementById('donateLightboxImg').src = img.getAttribute('data-full') || img.src;
           lb.classList.add('active');
           document.body.style.overflow = 'hidden';
         });

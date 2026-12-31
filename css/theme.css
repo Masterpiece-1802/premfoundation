@@ -328,7 +328,13 @@ html[lang="hi"] body, html[lang="mr"] body { line-height: 1.75; }
   align-items: center; justify-content: center; cursor: pointer; font-size: 1.1rem; flex-shrink: 0;
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1280px) and (min-width: 1181px) {
+  .pf-nav-link { padding: 8px 10px; font-size: 0.86rem; }
+  .pf-nav-menu { gap: 2px; }
+  .pf-brand-name { font-size: 0.98rem; }
+}
+
+@media (max-width: 1180px) {
   :root { --pf-nav-height: 64px; }
   .pf-nav-burger { display: inline-flex; }
   .pf-nav-donate-desktop { display: none; }
@@ -352,7 +358,7 @@ html[lang="hi"] body, html[lang="mr"] body { line-height: 1.75; }
   .pf-mobile-donate-item { margin-top: 12px; }
   .pf-mobile-donate-item .pf-nav-donate { width: 100%; justify-content: center; padding: 13px 20px; font-size: 1rem; }
 }
-@media (min-width: 1121px) { .pf-mobile-donate-item { display: none; } }
+@media (min-width: 1181px) { .pf-mobile-donate-item { display: none; } }
 @media (max-width: 520px) {
   :root { --pf-nav-height: 58px; }
   .pf-navbar { padding: 0.4rem 0; }
@@ -381,8 +387,6 @@ header, footer { position: relative; z-index: 2; }
 
 .pf-section-alt {
   background: var(--pf-bg-alt-mesh);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
   border-top: 1px solid var(--pf-border);
   border-bottom: 1px solid var(--pf-border);
 }
@@ -402,10 +406,10 @@ header, footer { position: relative; z-index: 2; }
 .pf-aurora-blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(78px);
-  -webkit-filter: blur(78px);
+  filter: blur(56px);
+  -webkit-filter: blur(56px);
   will-change: transform;
-  opacity: 0.68;
+  opacity: 0.65;
 }
 
 .pf-ab-1 {

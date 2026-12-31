@@ -70,7 +70,7 @@
 
     // Facility & Igatpuri image enlarge
     document.querySelectorAll('[data-pm-lightbox]').forEach((img) => {
-      img.addEventListener('click', () => openLightbox(img.src, img.alt));
+      img.addEventListener('click', () => openLightbox(img.getAttribute('data-full') || img.src, img.alt));
     });
   }
 

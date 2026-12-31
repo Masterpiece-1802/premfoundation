@@ -476,6 +476,20 @@
     showNotification('Sharing dialog opened', 'info');
   }
 
+  function ensureAdminDashboardLink() {
+    if (!adminPanel || adminPanel.querySelector('[data-admin-dash-link]')) return;
+    const hdr = adminPanel.querySelector('.admin-header');
+    if (!hdr || !closeAdminBtn) return;
+    const a = document.createElement('a');
+    a.setAttribute('data-admin-dash-link', '1');
+    a.href = '/admin';
+    a.rel = 'nofollow noopener noreferrer';
+    a.className = 'btn btn-sm btn-outline-light me-2';
+    a.style.cssText = 'font-size:0.78rem;padding:4px 10px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,255,255,0.4);color:#fff';
+    a.innerHTML = '<i class="fas fa-chart-line me-1"></i>Inquiries Dashboard';
+    hdr.insertBefore(a, closeAdminBtn);
+  }
+
   // Event wiring
   window.addEventListener('DOMContentLoaded', () => {
     fetch('/api/admin/auth', { credentials: 'same-origin' })
@@ -484,6 +498,7 @@
         if (d && d.authenticated) {
           isAdmin = true;
           if (adminFloatingBtn) adminFloatingBtn.innerHTML = '<i class="fas fa-unlock"></i>';
+          ensureAdminDashboardLink();
         }
       })
       .catch(() => {});
@@ -540,6 +555,7 @@
         adminFloatingBtn.innerHTML = '<i class="fas fa-unlock"></i>';
         passkeyInput.value = '';
         adminPanel.classList.add('active');
+        ensureAdminDashboardLink();
         loadActivitiesForAdmin();
         showNotification('Admin access granted', 'success');
       } else {

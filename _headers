@@ -40,6 +40,14 @@
 /api/*
   Cache-Control: no-store
 
+/admin
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/admin.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
 /images/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=2592000
 

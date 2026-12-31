@@ -34,8 +34,8 @@
           list.push({
             type,
             path: `/images/journey/${i}.jpeg`,
-            stageSrc: isHomeSlice ? `/images/thumbs/home/${i}.webp` : `/images/thumbs/journey/${i}.webp`,
-            thumb: isHomeSlice ? `/images/thumbs/home-strip/${i}.webp` : `/images/thumbs/journey/${i}.webp`,
+            stageSrc: isHomeSlice ? `/images/thumbs/home/${i}.webp?v=20261231j` : `/images/thumbs/journey/${i}.webp`,
+            thumb: isHomeSlice ? `/images/thumbs/home-strip/${i}.webp?v=20261231j` : `/images/thumbs/journey/${i}.webp`,
             caption: `Rural Women Livelihood & Community Action — Photo ${i}`
           });
         }

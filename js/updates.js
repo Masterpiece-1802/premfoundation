@@ -220,6 +220,7 @@
     const imgs = images.map(safeImgSrc).filter(Boolean);
     if (imgs.length < 2) return;
     let idx = 0;
+    let loadingNext = false;
     const el = document.querySelector(`.activity-main-image[data-id="${CSS.escape ? CSS.escape(activityId) : activityId}"]`);
     if (!el) return;
     imageCycles[activityId] = setInterval(() => {
@@ -228,9 +229,20 @@
         delete imageCycles[activityId];
         return;
       }
-      idx = (idx + 1) % imgs.length;
-      el.src = imgs[idx];
-    }, 5000);
+      if (loadingNext || !el.complete || !el.naturalWidth) return;
+      const nextIdx = (idx + 1) % imgs.length;
+      loadingNext = true;
+      const pre = new Image();
+      pre.onload = () => {
+        loadingNext = false;
+        if (document.body.contains(el)) {
+          idx = nextIdx;
+          el.src = imgs[nextIdx];
+        }
+      };
+      pre.onerror = () => { loadingNext = false; };
+      pre.src = imgs[nextIdx];
+    }, 5500);
   }
 
   function loadActivitiesForAdmin() {

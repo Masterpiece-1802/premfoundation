@@ -132,11 +132,14 @@
     };
 
     const nativeBtn = m.querySelector('#pfShareNative');
+    const actionsWrap = m.querySelector('.pf-share-actions');
     if (navigator.share) {
       nativeBtn.classList.remove('d-none');
       nativeBtn.onclick = () => navigator.share({ title: p.title.en, text, url: shareUrl }).catch(() => {});
+      if (actionsWrap) actionsWrap.classList.remove('is-odd');
     } else {
       nativeBtn.classList.add('d-none');
+      if (actionsWrap) actionsWrap.classList.add('is-odd');
     }
 
     m.classList.add('is-open');

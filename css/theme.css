@@ -1555,6 +1555,9 @@ html[data-pf-page="thank-you"] .pf-ab-4 { background: radial-gradient(circle, rg
 .pf-share-actions {
   display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
 }
+.pf-share-actions .pf-btn:not(.d-none):last-child:nth-child(odd),
+.pf-share-actions > a:last-child { grid-column: auto; }
+.pf-share-actions.is-odd > :not(.d-none):last-child { grid-column: 1 / -1; }
 .pf-share-actions .pf-btn { min-height: 40px; padding: 8px 12px; font-size: 0.86rem; justify-content: center; }
 @media (max-width: 576px) {
   .pf-search-kbd, .pf-search-foot { display: none; }

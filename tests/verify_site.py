@@ -136,11 +136,14 @@ def main():
     for nf in ("index.html", "updates.html", "js/updates.js", "js/index.js"):
         if "firebase" in open(os.path.join(ROOT, nf), encoding="utf-8").read().lower():
             ERRORS.append(f"Leftover Firebase reference found in {nf}")
-    # Verify zero leftover cdnjs Font Awesome references
+    # Verify zero leftover external Font Awesome or Bootstrap CSS CDN references
     for hp in html_files:
         fn = os.path.basename(hp)
-        if "cdnjs.cloudflare.com/ajax/libs/font-awesome" in open(hp, encoding="utf-8").read():
+        htxt = open(hp, encoding="utf-8").read()
+        if "cdnjs.cloudflare.com/ajax/libs/font-awesome" in htxt:
             ERRORS.append(f"External cdnjs Font Awesome still linked in {fn}")
+        if "cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" in htxt:
+            ERRORS.append(f"External jsDelivr Bootstrap CSS still linked in {fn}")
     try:
         tree = ET.fromstring(open(os.path.join(ROOT, "sitemap.xml"), "rb").read())
         locs = [el.text for el in tree.iter() if el.tag.endswith("loc")]

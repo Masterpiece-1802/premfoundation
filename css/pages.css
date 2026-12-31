@@ -394,7 +394,6 @@
 }
 
 .pf-project-card:hover {
-  transform: translateY(-5px);
   border-color: var(--pf-gold);
   box-shadow: var(--pf-shadow-md);
 }
@@ -415,7 +414,7 @@
 }
 
 .pf-project-card:hover .pf-project-media img {
-  transform: scale(1.06);
+  opacity: 0.96;
 }
 
 .pf-project-body {

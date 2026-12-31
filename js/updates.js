@@ -624,6 +624,9 @@
 
   if (cancelEditBtn) cancelEditBtn.addEventListener('click', resetForm);
   if (closeGallery) closeGallery.addEventListener('click', () => { galleryModal.style.display = 'none'; });
+  if (galleryModal) galleryModal.addEventListener('click', (e) => {
+    if (e.target === galleryModal) galleryModal.style.display = 'none';
+  });
   if (prevImage) prevImage.addEventListener('click', () => {
     if (currentGalleryIndex > 0) {
       currentGalleryIndex--;

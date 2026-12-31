@@ -478,6 +478,7 @@
     initReveals();
     initCounters();
     initAvatarFallbacks();
+    initVisitorCounter();
     initMobileScrollThumb();
     registerServiceWorker();
 
@@ -598,6 +599,37 @@
     window.addEventListener('touchend', endDrag, { passive: true });
     window.addEventListener('touchcancel', endDrag, { passive: true });
     window.addEventListener('scroll', () => sync(true), { passive: true });
+  }
+
+  /* -------------------- Shared D1 Visitor Counter (Session-Deduplicated) -------------------- */
+  function initVisitorCounter() {
+    const el = document.getElementById('visitorCounter');
+    if (!el) return;
+    const out = el.querySelector('.counter-value');
+
+    let alreadyCounted = false;
+    try {
+      alreadyCounted = sessionStorage.getItem('pf_visited') === '1';
+    } catch (e) {}
+
+    fetch('/api/visitors', {
+      method: alreadyCounted ? 'GET' : 'POST',
+      headers: { Accept: 'application/json' }
+    })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('non-200'))))
+      .then((data) => {
+        if (data && data.ok && data.total !== undefined && out) {
+          out.textContent = Number(data.total).toLocaleString('en-IN');
+          if (!alreadyCounted) {
+            try { sessionStorage.setItem('pf_visited', '1'); } catch (e) {}
+          }
+          return;
+        }
+        throw new Error('bad payload');
+      })
+      .catch(() => {
+        if (out) out.textContent = '2,620+';
+      });
   }
 
   /* -------------------- Read-Only Offline Service Worker -------------------- */

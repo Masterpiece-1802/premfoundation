@@ -193,8 +193,8 @@
       }
 
       .activity-card:hover {
-        transform: translateY(-8px);
-        box-shadow: var(--card-hover-shadow);
+        border-color: var(--pf-gold) !important;
+        box-shadow: var(--pf-shadow-md);
       }
 
       .activity-images {
@@ -211,7 +211,7 @@
       }
 
       .activity-card:hover .activity-main-image {
-        transform: scale(1.08);
+        opacity: 0.96;
       }
 
       .image-counter {
@@ -661,10 +661,30 @@
       }
 
       .gallery-controls {
-        position: absolute;
-        top: 20px;
-        right: 20px;
-        z-index: 10;
+        position: fixed;
+        top: 18px;
+        right: 18px;
+        z-index: 2120;
+      }
+      .gallery-close-btn {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(255, 255, 255, 0.35);
+        background: rgba(15, 23, 42, 0.85);
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        cursor: pointer;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        transition: background 0.2s, transform 0.2s;
+      }
+      .gallery-close-btn:hover {
+        background: #dc2626;
+        border-color: #ef4444;
+        transform: scale(1.06);
       }
 
       .gallery-nav {
@@ -917,12 +937,18 @@
         z-index: 1030; /* Ensure navbar stays above other content */
       }
 
-      /* Ensure gallery modals are above navbar */
+      /* Ensure gallery modals ALWAYS sit above fixed navbar (z-index 1050) */
       .gallery-modal,
       .gallery-grid-view,
       .share-modal,
+      .passkey-modal,
       .modal {
-        z-index: 1060; /* Higher than navbar z-index */
+        z-index: 2100 !important;
+      }
+      .gallery-grid-header {
+        position: sticky;
+        top: 0;
+        z-index: 2120;
       }
 
       /* Responsive adjustments */

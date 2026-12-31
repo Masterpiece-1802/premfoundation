@@ -1,6 +1,6 @@
 /* Prem Foundation Offline-Ready Read-Only Service Worker (v1) */
-const STATIC_CACHE = 'pf-static-v2';
-const PAGE_CACHE = 'pf-pages-v2';
+const STATIC_CACHE = 'pf-static-v3';
+const PAGE_CACHE = 'pf-pages-v3';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

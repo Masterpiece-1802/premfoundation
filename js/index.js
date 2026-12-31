@@ -279,44 +279,9 @@
     render('photos');
   }
 
-  function initVisitorCounter() {
-    const el = document.getElementById('visitorCounter');
-    if (!el) return;
-    const out = el.querySelector('.counter-value');
-
-    let alreadyCounted = false;
-    try {
-      alreadyCounted = sessionStorage.getItem('pf_visited') === '1';
-    } catch (e) {}
-
-    // Primary: Cloudflare D1 atomic counter (/api/visitors) — session-deduplicated + bot-filtered!
-    fetch('/api/visitors', {
-      method: alreadyCounted ? 'GET' : 'POST',
-      headers: { Accept: 'application/json' }
-    })
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('non-200'))))
-      .then((data) => {
-        if (data && data.ok && data.total !== undefined && out) {
-          out.textContent = Number(data.total).toLocaleString('en-IN');
-          if (!alreadyCounted) {
-            try { sessionStorage.setItem('pf_visited', '1'); } catch (e) {}
-          }
-          return;
-        }
-        throw new Error('bad payload');
-      })
-      .catch(() => {
-        if (out) out.textContent = '2,620+';
-      });
-  }
-
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
-      initHomeGallery();
-      initVisitorCounter();
-    });
+    document.addEventListener('DOMContentLoaded', initHomeGallery);
   } else {
     initHomeGallery();
-    initVisitorCounter();
   }
 })();

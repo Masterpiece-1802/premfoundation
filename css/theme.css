@@ -847,43 +847,20 @@ html[data-pf-page="thank-you"] .pf-ab-4 { background: radial-gradient(circle, rg
   color: var(--pf-text-muted); max-width: 680px; margin-inline: auto;
 }
 
-/* 3D Glass Card with Diagonal Sheen Sweep */
+/* Clean Flat-Glass Card (zero jarring 3D tilt/sheen, instant GPU scroll) */
 .pf-card {
   position: relative;
   background: var(--pf-surface);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
   border: 1px solid var(--pf-border);
   border-radius: var(--pf-radius-lg);
   box-shadow: var(--pf-shadow-sm);
   overflow: hidden;
-  transform: perspective(1000px) translateZ(0);
-  transition: transform 0.4s var(--pf-ease), box-shadow 0.4s var(--pf-ease), border-color 0.35s var(--pf-ease);
-}
-
-.pf-card::after {
-  content: '';
-  position: absolute;
-  top: 0; left: -120%;
-  width: 60%; height: 100%;
-  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-  transform: skewX(-18deg);
-  transition: left 0.75s var(--pf-ease);
-  pointer-events: none;
-}
-
-[data-theme="dark"] .pf-card::after {
-  background: linear-gradient(110deg, transparent, rgba(255, 224, 125, 0.12), transparent);
+  transition: box-shadow 0.25s var(--pf-ease), border-color 0.25s var(--pf-ease);
 }
 
 .pf-card:hover {
-  transform: perspective(1000px) translateY(-7px) rotateX(2.2deg);
   box-shadow: var(--pf-shadow-md);
-  border-color: rgba(201, 138, 8, 0.45);
-}
-
-.pf-card:hover::after {
-  left: 140%;
+  border-color: rgba(201, 138, 8, 0.55);
 }
 
 /* Buttons with Shimmer Hover */

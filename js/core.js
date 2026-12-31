@@ -637,7 +637,20 @@
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
     window.addEventListener('load', () => {
+      const hadController = Boolean(navigator.serviceWorker.controller);
       navigator.serviceWorker.register('/sw.js').catch(() => {});
+      if (hadController) {
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (window.__pfSwToastShown) return;
+          window.__pfSwToastShown = true;
+          const bar = document.createElement('div');
+          bar.className = 'pf-toast';
+          bar.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:2200;display:flex;align-items:center;gap:10px;padding:10px 16px';
+          bar.innerHTML = '<i class="fas fa-sync-alt" style="color:#f0c048"></i><span>New version ready</span><button type="button" class="btn btn-sm btn-warning fw-bold py-0 px-2" style="border-radius:999px;font-size:0.78rem">Refresh</button>';
+          bar.querySelector('button').addEventListener('click', () => location.reload());
+          document.body.appendChild(bar);
+        });
+      }
     });
   }
 

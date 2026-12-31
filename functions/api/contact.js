@@ -1,7 +1,9 @@
 import { jsonRes } from '../_lib/auth.js';
 
-const MAX_BODY_BYTES = 128 * 1024;
+const MAX_BODY_BYTES = 10 * 1024 * 1024; // 10 MB for inquiries with up to 5 MB file attachments
 const ALLOWED_RECIPIENT = 'premfoundation2012@gmail.com';
+const MAX_ATTACHMENTS = 3;
+const MAX_FILE_BYTES = 5 * 1024 * 1024;
 
 function sanitizeStr(v, maxLen = 4000) {
   return String(v ?? '').trim().slice(0, maxLen);
@@ -15,21 +17,50 @@ function escapeHtml(s) {
     .replace(/"/g, '&quot;');
 }
 
+function arrayBufferToBase64(buf) {
+  const bytes = new Uint8Array(buf);
+  let bin = '';
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  }
+  return btoa(bin);
+}
+
 export async function onRequestPost({ request, env }) {
   try {
     const contentLen = Number(request.headers.get('content-length') || 0);
     if (contentLen > MAX_BODY_BYTES) {
-      return jsonRes({ ok: false, error: 'Payload too large' }, 413);
+      return jsonRes({ ok: false, error: 'Payload too large (max 10 MB)' }, 413);
     }
 
     const ct = (request.headers.get('content-type') || '').toLowerCase();
-    let payload = {};
+    const payload = {};
+    const attachments = [];
+    const attachmentNames = [];
+
     if (ct.includes('application/json')) {
-      payload = await request.json();
+      Object.assign(payload, await request.json());
     } else if (ct.includes('multipart/form-data') || ct.includes('application/x-www-form-urlencoded')) {
       const fd = await request.formData();
       for (const [k, v] of fd.entries()) {
-        if (typeof v === 'string') payload[k] = v;
+        if (typeof v === 'string') {
+          payload[k] = v;
+        } else if (v && typeof v.arrayBuffer === 'function' && v.size > 0) {
+          if (v.size > MAX_FILE_BYTES) {
+            return jsonRes({ ok: false, error: `File "${v.name}" exceeds 5 MB limit` }, 413);
+          }
+          if (attachments.length < MAX_ATTACHMENTS) {
+            const buf = await v.arrayBuffer();
+            attachments.push({
+              filename: sanitizeStr(v.name || 'attachment', 140),
+              type: sanitizeStr(v.type || 'application/octet-stream', 100),
+              content: arrayBufferToBase64(buf),
+              disposition: 'attachment'
+            });
+            attachmentNames.push(`${sanitizeStr(v.name || 'file', 100)} (${Math.max(1, Math.round(v.size / 1024))} KB)`);
+          }
+        }
       }
     } else {
       return jsonRes({ ok: false, error: 'Unsupported content type' }, 415);
@@ -47,11 +78,13 @@ export async function onRequestPost({ request, env }) {
     const phone = sanitizeStr(payload.Phone || payload.phone, 40);
     const subject = sanitizeStr(payload._subject || payload.Subject || `Website Inquiry (${refId})`, 200);
 
-    // Strip internal control fields before archiving
     const clean = {};
     for (const [k, v] of Object.entries(payload)) {
       if (k.startsWith('_')) continue;
       clean[sanitizeStr(k, 80)] = sanitizeStr(v, 3000);
+    }
+    if (attachmentNames.length) {
+      clean.Attachments = attachmentNames.join(', ');
     }
 
     let savedToDb = false;
@@ -66,7 +99,6 @@ export async function onRequestPost({ request, env }) {
       savedToDb = true;
     }
 
-    // Build clean plain-text + HTML message bodies
     const textLines = Object.entries(clean).map(([k, v]) => `${k}: ${v}`);
     const htmlRows = Object.entries(clean)
       .map(
@@ -78,7 +110,6 @@ export async function onRequestPost({ request, env }) {
     const mailText = textLines.join('\n');
     const mailHtml = `<div style="font-family:Arial,sans-serif;max-width:640px;color:#0f172a"><h2 style="margin:0 0 12px;color:#0c2b59">${escapeHtml(subject)}</h2><p style="margin:0 0 16px;font-size:13px;color:#475569">Reference ID: <strong>${escapeHtml(refId)}</strong> • Form Type: <strong>${escapeHtml(formType)}</strong></p><table style="border-collapse:collapse;width:100%;font-size:14px">${htmlRows}</table><p style="margin:18px 0 0;font-size:12px;color:#64748b">Archived automatically in Prem Foundation D1 database • View in /admin</p></div>`;
 
-    // Primary: private companion Worker Service Binding `MAILER` (Cloudflare Email Service — 100% free!)
     let emailSent = false;
     let emailError = null;
     if (env.MAILER && typeof env.MAILER.fetch === 'function') {
@@ -90,7 +121,8 @@ export async function onRequestPost({ request, env }) {
             subject: mailSubject,
             text: mailText,
             html: mailHtml,
-            replyTo: email || undefined
+            replyTo: email || undefined,
+            attachments: attachments.length ? attachments : undefined
           })
         });
         const mJson = await mRes.json().catch(() => ({}));
@@ -106,14 +138,16 @@ export async function onRequestPost({ request, env }) {
       }
     } else if (env.EMAIL && typeof env.EMAIL.send === 'function') {
       try {
-        await env.EMAIL.send({
+        const msg = {
           to: env.CONTACT_TO_EMAIL || ALLOWED_RECIPIENT,
           from: { email: env.CONTACT_FROM_EMAIL || 'noreply@premfoundation.co.in', name: 'Prem Foundation Website' },
           subject: mailSubject,
           text: mailText,
           html: mailHtml,
-          ...(email ? { replyTo: email } : {})
-        });
+          ...(email ? { replyTo: email } : {}),
+          ...(attachments.length ? { attachments } : {})
+        };
+        await env.EMAIL.send(msg);
         emailSent = true;
       } catch (err) {
         emailError = err && err.code ? String(err.code) : 'EMAIL_SEND_FAILED';
@@ -125,7 +159,7 @@ export async function onRequestPost({ request, env }) {
       await env.DB.prepare('UPDATE inquiries SET email_sent = 1 WHERE ref_id = ?').bind(refId).run();
     }
 
-    return jsonRes({ ok: true, refId, savedToDb, emailSent, ...(emailError ? { emailFallback: true } : {}) });
+    return jsonRes({ ok: true, refId, savedToDb, emailSent, attachmentsSent: attachments.length, ...(emailError ? { emailFallback: true } : {}) });
   } catch (err) {
     console.error('contact POST error', err);
     return jsonRes({ ok: false, error: 'Failed to process inquiry' }, 500);

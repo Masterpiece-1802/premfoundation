@@ -33,8 +33,32 @@
     'Premangan FAQ': 'fa-question-circle'
   };
 
+  function getLang() {
+    const l = document.documentElement.getAttribute('lang');
+    return (l === 'hi' || l === 'mr') ? l : 'en';
+  }
+
+  const UI_T = {
+    en: {
+      ph: 'Search initiatives, Premangan, 80G, press, team, updates…',
+      nav: 'Navigate', open: 'Open', toggle: 'Toggle', loading: 'Loading search index…',
+      none: (q) => `No matches for "<strong>${esc(q)}</strong>". Try "80G", "Premangan", "IndiGo", or "Volunteer".`
+    },
+    hi: {
+      ph: 'पहल, प्रेमांगण, 80G, प्रेस, टीम या अपडेट खोजें…',
+      nav: 'जाएँ', open: 'खोलें', toggle: 'खोज', loading: 'खोज सूची लोड हो रही है…',
+      none: (q) => `"<strong>${esc(q)}</strong>" के लिए कोई परिणाम नहीं। "80G", "Premangan" या "Volunteer" आज़माएँ।`
+    },
+    mr: {
+      ph: 'उपक्रम, प्रेमांगण, 80G, वृत्तपत्रे, टीम किंवा अपडेट्स शोधा…',
+      nav: 'नेव्हिगेट', open: 'उघडा', toggle: 'शोध', loading: 'शोध यादी लोड होत आहे…',
+      none: (q) => `"<strong>${esc(q)}</strong>" साठी परिणाम नाहीत. "80G", "Premangan" किंवा "Volunteer" शोधा.`
+    }
+  };
+
   function ensureModal() {
     if (overlay) return;
+    const t = UI_T[getLang()];
     overlay = document.createElement('div');
     overlay.id = 'pfSearchModal';
     overlay.className = 'pf-search-overlay';
@@ -45,15 +69,15 @@
       <div class="pf-search-panel">
         <div class="pf-search-bar">
           <i class="fas fa-search pf-search-icon" aria-hidden="true"></i>
-          <input type="search" id="pfSearchInput" class="pf-search-input" placeholder="Search initiatives, Premangan, 80G, press, team, updates…" autocomplete="off" spellcheck="false" />
+          <input type="search" id="pfSearchInput" class="pf-search-input" placeholder="${esc(t.ph)}" autocomplete="off" spellcheck="false" />
           <kbd class="pf-search-kbd">ESC</kbd>
           <button type="button" class="pf-search-close" aria-label="Close search"><i class="fas fa-times"></i></button>
         </div>
         <div id="pfSearchResults" class="pf-search-results" role="listbox"></div>
         <div class="pf-search-foot">
-          <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
-          <span><kbd>Enter</kbd> Open</span>
-          <span><kbd>Ctrl/⌘ K</kbd> Toggle</span>
+          <span><kbd>↑</kbd><kbd>↓</kbd> ${esc(t.nav)}</span>
+          <span><kbd>Enter</kbd> ${esc(t.open)}</span>
+          <span><kbd>Ctrl/⌘ K</kbd> ${esc(t.toggle)}</span>
         </div>
       </div>
     `;
@@ -107,8 +131,9 @@
 
   function renderResults(query) {
     if (!resultsEl) return;
+    const t = UI_T[getLang()];
     if (!indexData) {
-      resultsEl.innerHTML = '<div class="pf-search-empty"><i class="fas fa-spinner fa-spin me-2"></i>Loading search index…</div>';
+      resultsEl.innerHTML = `<div class="pf-search-empty"><i class="fas fa-spinner fa-spin me-2"></i>${esc(t.loading)}</div>`;
       return;
     }
 
@@ -128,7 +153,7 @@
 
     activeIdx = 0;
     if (!lastFiltered.length) {
-      resultsEl.innerHTML = `<div class="pf-search-empty"><i class="fas fa-search me-2"></i>No matches for "<strong>${esc(query)}</strong>". Try "80G", "Premangan", "IndiGo", or "Volunteer".</div>`;
+      resultsEl.innerHTML = `<div class="pf-search-empty"><i class="fas fa-search me-2"></i>${t.none(query)}</div>`;
       return;
     }
 

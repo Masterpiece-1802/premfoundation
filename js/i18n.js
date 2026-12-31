@@ -125,8 +125,15 @@
     if (window.PF_I18N_PAGES_LOADED) return Promise.resolve();
     if (pagesPackLoading) return pagesPackLoading;
     pagesPackLoading = new Promise((resolve) => {
+      if (!document.getElementById('pf-fonts-hi')) {
+        const lk = document.createElement('link');
+        lk.id = 'pf-fonts-hi';
+        lk.rel = 'stylesheet';
+        lk.href = '/css/fonts-hi.css?v=20261231h';
+        document.head.appendChild(lk);
+      }
       const s = document.createElement('script');
-      s.src = '/js/i18n-pages.js?v=20261231b';
+      s.src = '/js/i18n-pages.js?v=20261231h';
       s.async = true;
       s.onload = () => {
         window.PF_I18N_PAGES_LOADED = true;
@@ -207,6 +214,11 @@ Object.assign(window.PF_I18N.hi, {
   'nav.updates': 'ताज़ा अपडेट्स',
   'nav.premangan': 'प्रेमांगण वृद्धाश्रम',
   'nav.premangan_short': 'प्रेमांगण',
+  'nav.share_qr': 'साझा / QR',
+  'nav.share_donate_qr': 'दान पृष्ठ साझा करें / QR कोड',
+  'donate.rzp_me_btn': 'त्वरित भुगतान (Razorpay.me)',
+  'donate.print_80g': '80G सारांश प्रिंट करें',
+  'ty.print': 'प्रिंट करें',
   'nav.volunteer': 'स्वयंसेवक बनें',
   'nav.contact': 'संपर्क',
   'nav.donate': 'दान करें',
@@ -511,6 +523,11 @@ Object.assign(window.PF_I18N.mr, {
   'nav.updates': 'ताज्या घडामोडी',
   'nav.premangan': 'प्रेमांगण वृद्धाश्रम',
   'nav.premangan_short': 'प्रेमांगण',
+  'nav.share_qr': 'शेअर / QR',
+  'nav.share_donate_qr': 'देणगी पृष्ठ शेअर करा / QR कोड',
+  'donate.rzp_me_btn': 'त्वरित पेमेंट (Razorpay.me)',
+  'donate.print_80g': '80G सारांश प्रिंट करा',
+  'ty.print': 'प्रिंट करा',
   'nav.volunteer': 'स्वयंसेवक व्हा',
   'nav.contact': 'संपर्क',
   'nav.donate': 'देणगी द्या',

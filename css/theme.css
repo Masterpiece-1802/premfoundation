@@ -885,6 +885,12 @@ html[data-pf-page="thank-you"] .pf-ab-4 { background: radial-gradient(circle, rg
   padding: 6px;
 }
 
+@media print {
+  .pf-navbar, .pf-fab-stack, .pf-bg-fx, .pf-scroll-thumb, .prem-footer, .donate-jump-bar, .pf-btn, .pf-copy-btn { display: none !important; }
+  body { background: #fff !important; color: #000 !important; padding-top: 0 !important; }
+  .pf-80g-checklist, .bank-panel { border: 1px solid #333 !important; box-shadow: none !important; background: #fff !important; }
+}
+
 /* Buttons with Shimmer Hover */
 .pf-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;

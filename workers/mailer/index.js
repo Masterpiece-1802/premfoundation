@@ -1,9 +1,11 @@
 // Private companion Worker for Prem Foundation Nashik (Workers Free tier).
 // Exposed ONLY via Cloudflare Service Binding `MAILER` from Pages Functions (no public workers.dev route).
-// Sends transactional inquiry emails to the verified destination address via Cloudflare Email Service.
+// Sends transactional inquiry emails (+ optional base64 attachments up to 5 MB each) to the verified destination address.
 
 const DEFAULT_TO = 'premfoundation2012@gmail.com';
 const DEFAULT_FROM = 'noreply@premfoundation.co.in';
+const MAX_ATTACHMENTS = 3;
+const MAX_ATT_B64_LEN = 7 * 1024 * 1024; // ~5 MB binary
 
 function cleanStr(v, maxLen = 4000) {
   return String(v ?? '').trim().slice(0, maxLen);
@@ -26,7 +28,8 @@ export default {
       return jsonResponse({
         ok: true,
         service: 'premfoundation-mailer',
-        emailBound: Boolean(env.EMAIL && typeof env.EMAIL.send === 'function')
+        emailBound: Boolean(env.EMAIL && typeof env.EMAIL.send === 'function'),
+        supportsAttachments: true
       });
     }
 
@@ -57,6 +60,22 @@ export default {
       return jsonResponse({ ok: false, error: 'EMAIL binding unavailable' }, 503);
     }
 
+    const safeAttachments = [];
+    if (Array.isArray(body.attachments)) {
+      for (const att of body.attachments.slice(0, MAX_ATTACHMENTS)) {
+        if (!att || typeof att.content !== 'string' || !att.content) continue;
+        if (att.content.length > MAX_ATT_B64_LEN) continue;
+        const filename = cleanStr(att.filename || 'attachment', 140).replace(/[^\w.\- ()]/g, '_');
+        const type = cleanStr(att.type || 'application/octet-stream', 100);
+        safeAttachments.push({
+          content: att.content,
+          filename,
+          type,
+          disposition: 'attachment'
+        });
+      }
+    }
+
     try {
       const msg = {
         to,
@@ -66,10 +85,11 @@ export default {
         html: html || `<pre>${text}</pre>`
       };
       if (replyTo) msg.replyTo = replyTo;
+      if (safeAttachments.length) msg.attachments = safeAttachments;
 
       const res = await env.EMAIL.send(msg);
-      console.log(JSON.stringify({ event: 'email_sent', subject, messageId: res && res.messageId }));
-      return jsonResponse({ ok: true, messageId: (res && res.messageId) || null });
+      console.log(JSON.stringify({ event: 'email_sent', subject, attachments: safeAttachments.length, messageId: res && res.messageId }));
+      return jsonResponse({ ok: true, messageId: (res && res.messageId) || null, attachmentsSent: safeAttachments.length });
     } catch (err) {
       const code = err && err.code ? String(err.code) : 'SEND_ERROR';
       const message = err && err.message ? String(err.message) : String(err);
